@@ -57,3 +57,7 @@ Note: the 16-item to-do list posted in chat could not be read from this run, so 
 | I16 | No blue Marian mantle; authentic first-century clothing | PR, KB | done | kept in all regenerations |
 | I17 | v3 / Visitation hyrax-size candidate (rev3_animals_r2) | BQ v3 item 8 | done now | used for Lk 1,39-45 (J14) |
 | I18 | Batch 2 (11 Dec 20:02): Lk 1,57-66, Mt 1,1-17, Lk 9,57-62, Lk 14,25-33, Iz 6, Iz 7, Lk 1,5-25, Lk 1,26-38, Mt 1,18-25 reimagined | BQ | done | see DECISIONS B1–B16 and image_review "Batch 2" |
+
+## After batch 3 (11 Dec 2026)
+- Florian to review C1–C7 in DECISIONS.md and `/workspace/personal/batch3/old_vs_new.jpg`.
+- Optional: soften the Iz 6 seraph cut-out edges; repaint the Lk 1,46-56 roof/sky seam; Kol 1,9-23 Lycus valley and Iz 11 if he wants them distinct too.

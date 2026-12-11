@@ -6,7 +6,7 @@
  ],
  "images": {
   "ps-121": {
-   "alt": "Romar na prašni poti v judejskih gričih dviga oči h goram",
+   "alt": "Romar na stari poti, ki se iz Jerihe vzpenja skozi golo Judejsko puščavo, dviga oči h goram; daleč na grebenu obzidje Jeruzalema",
    "subject": {
     "x": 40,
     "y": 33,
@@ -21,10 +21,10 @@
    },
    "keep": [
     {
-     "x": 38,
-     "y": 22,
+     "x": 58,
+     "y": 18,
      "w": 22,
-     "h": 14
+     "h": 8
     }
    ],
    "quiet": [
@@ -51,10 +51,10 @@
     }
    ],
    "file": "img/ps-121.jpg",
-   "status": "generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series"
   },
   "ps-126": {
-   "alt": "Vesele družine se vračajo domov, mož nosi snop ječmena, potok v suhi strugi spet teče",
+   "alt": "Vesele družine se vračajo domov skozi Negev, mož nosi snop ječmena, potok v suhi strugi spet teče",
    "subject": {
     "x": 39,
     "y": 20,
@@ -85,7 +85,11 @@
     }
    ],
    "file": "img/ps-126.jpg",
-   "status": "generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 48,
+    "w": 22
+   }
   },
   "ps-131": {
    "alt": "Mati na rogoznici na dvorišču, odstavljeni otrok mirno počiva v njenem naročju",
@@ -190,7 +194,7 @@
    "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
   },
   "flp-3-7-16": {
-   "alt": "Mož teče po prašni poti proti vzhajajočemu soncu, za seboj pušča plašč, usnjeno mošnjo in zvitke",
+   "alt": "Mož teče po rimski cesti čez ravnino pri Filipih proti vzhajajočemu soncu, za seboj pušča plašč, usnjeno mošnjo in zvitke",
    "subject": {
     "x": 32,
     "y": 10,
@@ -228,7 +232,7 @@
     }
    ],
    "file": "img/flp-3-7-16.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series"
   },
   "kol-1-9-23": {
    "alt": "Skupnost v Kolosah pod figovcem posluša branje pisma, za njimi široka dolina reke Likos in beli skalni pragovi Hierapolisa",
@@ -255,10 +259,14 @@
     }
    ],
    "file": "img/kol-1-9-23.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
+   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md",
+   "main": {
+    "x": 55,
+    "w": 14
+   }
   },
   "iz-6-1-8": {
-   "alt": "Izaija kleči v svetišču, polnem dima; ognjeni seraf z žarečim ogljem v kleščah se dotakne njegovih ustnic",
+   "alt": "Izaija kleči v svetišču, polnem kadila; seraf s šestimi krili (z dvema si zakriva obraz, z dvema noge, z dvema leti) se z žarečim ogljem v kleščah dotakne njegovih ustnic",
    "subject": {
     "x": 30,
     "y": 45,
@@ -273,10 +281,10 @@
    },
    "keep": [
     {
-     "x": 46,
-     "y": 0,
-     "w": 54,
-     "h": 80
+     "x": 39,
+     "y": 5,
+     "w": 43,
+     "h": 78
     },
     {
      "x": 65,
@@ -302,10 +310,14 @@
     }
    ],
    "file": "img/iz-6-1-8.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: new six-winged seraph composited next to the unchanged original Isaiah; previous version in img/originals/iz-6-1-8_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 38,
+    "w": 24
+   }
   },
   "lk-9-57-62": {
-   "alt": "Jezus hodi po poti proti Jeruzalemu in se obrne k mladeniču ob sebi; v daljavi orač z volom gleda nazaj, v skalah lisica in gnezdo",
+   "alt": "Jezus hodi po poti skozi pomladne samarijske griče proti Jeruzalemu in se obrne k mladeniču ob sebi; v daljavi orač z volom gleda nazaj, v skalah lisica in gnezdo",
    "subject": {
     "x": 10,
     "y": 25,
@@ -355,10 +367,14 @@
     }
    ],
    "file": "img/lk-9-57-62.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 30,
+    "w": 18
+   }
   },
   "lk-14-25-33": {
-   "alt": "Jezus se na poti obrne k veliki množici, ki gre za njim; na griču stoji začet, nedokončan stolp z odrom",
+   "alt": "Jezus se na poti po suhi Jordanski dolini obrne k veliki množici, ki gre za njim; ob reki tamariske, na griču začet, nedokončan stolp z odrom",
    "subject": {
     "x": 37,
     "y": 30,
@@ -373,10 +389,10 @@
    },
    "keep": [
     {
-     "x": 68,
-     "y": 3,
-     "w": 17,
-     "h": 25
+     "x": 70,
+     "y": 12,
+     "w": 16,
+     "h": 20
     }
    ],
    "quiet": [
@@ -396,10 +412,14 @@
     }
    ],
    "file": "img/lk-14-25-33.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 46,
+    "w": 12
+   }
   },
   "mt-1-1-17": {
-   "alt": "Jožef drži novorojenega Jezusa, Marija se sklanja k njemu; za njima kot bled spomin vrsta prednikov",
+   "alt": "Jožef drži novorojenega Jezusa, Marija se sklanja k njemu; za njima se v dolgi urejeni vrsti bližajo predniki, spredaj kralj David s harfo in Ruta s snopi, zadaj se vrsta rodov izgublja čez griče do obzorja",
    "subject": {
     "x": 29,
     "y": 13,
@@ -414,10 +434,16 @@
    },
    "keep": [
     {
-     "x": 68,
-     "y": 5,
-     "w": 32,
-     "h": 40
+     "x": 64,
+     "y": 4,
+     "w": 36,
+     "h": 36
+    },
+    {
+     "x": 5,
+     "y": 40,
+     "w": 20,
+     "h": 22
     }
    ],
    "quiet": [
@@ -437,7 +463,11 @@
     }
    ],
    "file": "img/mt-1-1-17.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 52,
+    "w": 18
+   }
   },
   "lk-1-5-25": {
    "alt": "Zaharija se v svetišču ob kadilnem oltarju prestraši, angel Gabriel ga mirno nagovori; skozi vrata moli ljudstvo",
@@ -490,10 +520,14 @@
     }
    ],
    "file": "img/lk-1-5-25.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md",
+   "main": {
+    "x": 34,
+    "w": 14
+   }
   },
   "lk-1-26-38": {
-   "alt": "Marija kleči na rogoznici z vretenom in košaro volne, angel Gabriel ji spregovori v preprosti hiši v Nazaretu",
+   "alt": "Marija kleči na rogoznici z vretenom in košaro volne, angel Gabriel ji spregovori v preprosti hiši v Nazaretu; skozi okno zeleni galilejski griči in široka Jezreelska ravnina z goro Tabor",
    "subject": {
     "x": 32,
     "y": 4,
@@ -524,10 +558,14 @@
     }
    ],
    "file": "img/lk-1-26-38.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 43,
+    "w": 14
+   }
   },
   "iz-7-10-14": {
-   "alt": "Izaija ob vodovodu pred Jeruzalemom ponuja kralju Ahazu znamenje, kralj prekriža roke; na nebu bled odsev mlade matere z otrokom",
+   "alt": "Izaija ob vodovodu pred Jeruzalemom ponuja kralju Ahazu znamenje, kralj prekriža roke; za njimi obzidano mesto s templjem nad dolino Kidron, levo Oljska gora, v daljavi puščava; na nebu bled odsev mlade matere z otrokom",
    "subject": {
     "x": 39,
     "y": 36,
@@ -565,10 +603,14 @@
     }
    ],
    "file": "img/iz-7-10-14.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 56,
+    "w": 16
+   }
   },
   "mt-1-18-25": {
-   "alt": "Jožef spi na rogoznici, v sanjah mu angel spregovori; ob zori pri vratih sprejme Marijo",
+   "alt": "Jožef spi na rogoznici, v sanjah mu angel spregovori; ob zori pri vratih sprejme Marijo; skozi dvorišče pogled z nazareškega grebena na Jezreelsko ravnino in goro Tabor",
    "subject": {
     "x": 57,
     "y": 15,
@@ -612,10 +654,10 @@
     }
    ],
    "file": "img/mt-1-18-25.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series"
   },
   "lk-1-39-45": {
-   "alt": "Marija prihaja po prašni poti in objame Elizabeto pred hišo v Ajn Karemu",
+   "alt": "Marija prihaja po stezi skozi zeleno dolino Ajn Karema, mimo studenca in cipres, in objame Elizabeto pred hišo",
    "subject": {
     "x": 56,
     "y": 16,
@@ -630,16 +672,16 @@
    },
    "keep": [
     {
-     "x": 29,
-     "y": 19,
-     "w": 27,
-     "h": 20
+     "x": 22,
+     "y": 54,
+     "w": 12,
+     "h": 32
     },
     {
-     "x": 16,
-     "y": 53,
-     "w": 10,
-     "h": 29
+     "x": 39,
+     "y": 49,
+     "w": 14,
+     "h": 36
     }
    ],
    "quiet": [
@@ -673,10 +715,10 @@
     }
    ],
    "file": "img/lk-1-39-45.jpg",
-   "status": "rev3_animals_r2 (smaller hyrax and gecko) 11 Dec 2026; previous authorized merge rev2 in img/originals/"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series"
   },
   "lk-1-46-56": {
-   "alt": "Marija z dvignjenimi rokami poje hvalnico, Elizabeta sedi ob njej, Zaharija gleda z vrat",
+   "alt": "Marija z dvignjenimi rokami poje hvalnico, Elizabeta sedi ob njej, Zaharija gleda z vrat; za njimi se ozka zelena dolina Ajn Karema s cipresami izgublja v večernem mraku",
    "subject": {
     "x": 36,
     "y": 17,
@@ -691,10 +733,10 @@
    },
    "keep": [
     {
-     "x": 30,
-     "y": 20,
-     "w": 22,
-     "h": 20
+     "x": 5,
+     "y": 30,
+     "w": 20,
+     "h": 25
     }
    ],
    "quiet": [
@@ -721,7 +763,11 @@
     }
    ],
    "file": "img/lk-1-46-56.jpg",
-   "status": "local edit 11 Dec 2026 (large gecko replaced by wall, tiny faint gecko); original in img/originals/"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 45,
+    "w": 16
+   }
   },
   "iz-11-1-9": {
    "alt": "Iz štora požene zelena mladika; deček vodi leva, volk leži z jagnjetom",
@@ -771,7 +817,7 @@
    "status": "generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md"
   },
   "lk-1-57-66": {
-   "alt": "Zaharija z deščico v roki dviga obraz in hvali Boga, Elizabeta drži novorojenega Janeza, sosedje strmijo",
+   "alt": "Zaharija z deščico v roki dviga obraz in hvali Boga, Elizabeta drži novorojenega Janeza, sosedje strmijo; na dvorišču trta in figa, čez zid strmo pobočje s cipresami v zgodnjem poletju",
    "subject": {
     "x": 33,
     "y": 10,
@@ -809,7 +855,11 @@
     }
    ],
    "file": "img/lk-1-57-66.jpg",
-   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "main": {
+    "x": 40,
+    "w": 20
+   }
   }
  },
  "guidance": "quiet = calm areas sized for the DEFAULT passage panel (about one third of a PC screen; on phones the panel is nearly full width). The user may make the panel taller with the bottom-right resize handle (height only, up to about 85vh, never over the bottom navigation); enlarging is the user's choice and may cover part of the subject."

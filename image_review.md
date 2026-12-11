@@ -69,3 +69,6 @@ Previous versions: `img/originals/<id>_pre-batch2_2026-12-11.jpg`. Rejected trie
 | Lk 1,5-25 | Sheet Zechariah and Gabriel, box-shaped altar, no city towers. | The altar is carved. Gabriel's sash reads grey. Soft glow behind his head. |
 | Lk 1,26-38 | Sheet Gabriel (gold woven sash, gold-lined coat), spindle, round poles, same calm layout. | The poles are a bit beam-like. |
 | Mt 1,18-25 | Sleeping Joseph and the winged angel. Dawn welcome of Mary. No animals. | On phones the fit view centres on Mary and Joseph, so the dream is reached by panning. |
+
+## Batch 3 (11 Dec 2026)
+Background-only composites around the unchanged original figures for 11 pictures, a new six-winged seraph (face covered) in Iz 6, an ordered ancestor procession in Mt 1,1-17. See DECISIONS.md C1–C7 and `batch3/old_vs_new.jpg`.
