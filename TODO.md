@@ -61,3 +61,7 @@ Note: the 16-item to-do list posted in chat could not be read from this run, so 
 ## After batch 3 (11 Dec 2026)
 - Florian to review C1–C7 in DECISIONS.md and `/workspace/personal/batch3/old_vs_new.jpg`.
 - Optional: soften the Iz 6 seraph cut-out edges; repaint the Lk 1,46-56 roof/sky seam; Kol 1,9-23 Lycus valley and Iz 11 if he wants them distinct too.
+
+## After batch 3b (11 Dec 2026)
+- Florian to review C8–C15 in DECISIONS.md, `/workspace/personal/batch3/before_after_b3b.jpg` and `/workspace/personal/batch3/method_compare.jpg`.
+- Optional: Mt 1,1-17 pairs further back; Bathsheba without wheat; Kol 1,9-23 and Iz 11 distinct places.

@@ -886,6 +886,8 @@
     var y = anchor.indexOf('b') >= 0 ? zr.b - m - h : zr.t + m;
     return { l: x, t: y, r: x + w, b: y + h };
   }
+  function panelKey() { var t = passage.querySelector('.text'); return (POGLED.IMAGE_ID || '') + '|' + window.innerWidth + 'x' + window.innerHeight + '|' + (t ? getComputedStyle(t).fontSize : '') + '|' + (phoneMQ.matches ? 'p' : 'd'); }
+  POGLED.panelKey = panelKey;
   function layout() {
     var M = manifest(), phone = phoneMQ.matches;
     /* 1. phone: centre the subject horizontally (and vertically if the image is cropped that way) */
@@ -953,6 +955,15 @@
         /* user moved the panel: keep the user's position; measure the DEFAULT size (undo a saved height first) */
         if (phone) { var rw = passage.getBoundingClientRect(); passage.style.left = Math.round((window.innerWidth - rw.width) / 2) + 'px'; }   /* job 8 centre-lock */
         if (passage.classList.contains('user-sized')) { passage.style.height = ''; passage.style.maxHeight = ''; passage.classList.remove('user-sized'); }
+        /* C8 root cause (11 Dec 2026, 22:3x): a MOVED panel was measured with no height limit, so its "default" height became the
+           full text height (e.g. 736 px) instead of the calm-zone default; the resize handle then had a huge minimum, jumped to
+           the bottom and ignored the bottom controls. Re-apply the default height remembered from the last automatic layout. */
+        (function () {
+          var dk = POGLED.defaultPanel;
+          passage.style.height = '';
+          if (dk && dk.key === panelKey()) passage.style.maxHeight = dk.h + 'px';
+          else passage.style.maxHeight = Math.round(f.vh * 0.42) + 'px';
+        })();
         var r0 = passage.getBoundingClientRect(); place(r0.left, r0.top);
         placed = passage.getBoundingClientRect(); placed = { l: placed.left, t: placed.top, r: placed.right, b: placed.bottom };
       } else {
@@ -1168,7 +1179,7 @@
       var bottom = U.bottomLimit(passage);     /* F3: gap above the bottom controls under the panel's own span */
       var maxH = bottom - minTop;       /* U15: no 85dvh cap any more */
       var curTop = passage.getBoundingClientRect().top;
-      return { maxH: Math.max(b.h, maxH), reserve: window.innerHeight - bottom, m: m, minTop: minTop, bottom: bottom,
+      return { maxH: Math.max(60, maxH), reserve: window.innerHeight - bottom, m: m, minTop: minTop, bottom: bottom,
                maxFromTop: Math.max(60, bottom - curTop) };
     }
     POGLED.applyUserSize = function (phone) {
@@ -1176,13 +1187,14 @@
       var r = passage.getBoundingClientRect();
       if (!passage.classList.contains('user-sized')) {
         base = { w: r.width, h: r.height, l: r.left, t: r.top, collapsed: passage.classList.contains('collapsed') };
+        if (!passage.dataset.moved) POGLED.defaultPanel = { key: POGLED.panelKey(), h: Math.round(r.height) };   /* C8: remembered for a moved panel */
       }
       if (!base || base.collapsed || passage.classList.contains('collapsed')) { handle.hidden = !!passage.classList.contains('collapsed'); return null; }
       handle.hidden = false;
       var u = load(phone);
       if (!u) { passage.classList.remove('user-sized'); passage.style.height = ''; return null; }
       var L = limits(phone, base);
-      var h = Math.round(Math.min(L.maxH, Math.max(base.h, u)));
+      var h = Math.round(Math.min(L.maxH, Math.max(Math.min(base.h, L.maxH), u)));   /* C8: never taller than the limit above the bottom controls */
       var w = passage.getBoundingClientRect().width;          // width is never changed
       passage.classList.add('user-sized');
       passage.style.height = h + 'px';
@@ -1216,12 +1228,12 @@
       rs.moved = true;
       var L = limits(rs.phone, base);
       var r0 = passage.getBoundingClientRect();
-      var maxFromTop = Math.max(base.h, L.bottom - r0.top);
+      var minH = Math.min(base.h, L.maxH), maxFromTop = Math.max(minH, L.bottom - r0.top);
       var want = rs.h0 + dy;
       var h;
       if (POGLED.ui.snapped) {
         /* from full height: dragging up shrinks normally (top stays at the top) */
-        h = Math.round(Math.min(L.maxH, Math.max(base.h, want)));
+        h = Math.round(Math.min(L.maxH, Math.max(minH, want)));
         if (h < L.maxH - 1) POGLED.ui.snapped = false;
       } else if (want > maxFromTop) {
         var over = want - maxFromTop;
@@ -1231,6 +1243,7 @@
           POGLED.ui.snapped = true;
           rs.snappedNow = true;
           h = Math.round(L.maxH);
+          rs.h0 = h; rs.y0 = e.clientY;      /* C8: after the snap the drag continues 1:1 from the full height */
           passage.classList.remove('snap-hint');
           passage.classList.add('snap-anim');
           setTimeout(function () { passage.classList.remove('snap-anim'); if (POGLED.ui.dockTimer) POGLED.ui.dockTimer(true); }, 260);   /* U17: re-dock the timer after the snap animation ends */
@@ -1238,7 +1251,7 @@
           passage.classList.toggle('snap-hint', over >= POGLED.ui.SNAP_OVER * 0.4);
         }
       } else {
-        h = Math.round(Math.max(base.h, want));
+        h = Math.round(Math.max(minH, want));
         passage.classList.remove('snap-hint');
       }
       save(rs.phone, h);
@@ -1273,7 +1286,7 @@
       if (e.key === 'ArrowDown' && !POGLED.ui.snapped && r.height >= L.bottom - r.top - 1 && r.height < L.maxH - 1) {
         POGLED.ui.snapped = true; h = L.maxH;       /* keyboard: at the limit, ArrowDown again = full height */
       } else if (POGLED.ui.snapped && e.key === 'ArrowUp') POGLED.ui.snapped = false;
-      h = Math.round(Math.min(L.maxH, Math.max(base.h, h)));
+      h = Math.round(Math.min(L.maxH, Math.max(Math.min(base.h, L.maxH), h)));
       save(phone, h); relayout();
     });
     POGLED.resetPanelSize = reset;
@@ -2036,7 +2049,7 @@
         var m1 = mc[k];
         if (m1.l < g - 0.5) continue;
         var mr = rect(m1.l, m1.t, mw, mh), bad = false;
-        [icons, nav].forEach(function (el) { if (vis(el) && overlaps(mr, R(el), g)) bad = true; });
+        [icons, nav].forEach(function (el) { if (vis(el) && overlaps(mr, R(el), (pass === 1 && pVisible && p.t < top + 100) ? 4 : g)) bad = true; });
         if (vis(passage) && !passage.classList.contains('full') && overlaps(mr, R(passage), g)) bad = true;
         if (m1.t + mh > U.bottomLimit() + 0.5) bad = true;
         if (pass === 0 && !faceFree(m1.l, m1.t, mw, mh)) bad = true;
@@ -2044,6 +2057,15 @@
       }
       if (!pick) setMini(false);
       else if (wasOpen) timer.classList.add('mini-open');   /* keep an unfolded pill open across re-layouts */
+    }
+    if (!pick && !phone()) {
+      /* C8: still nothing (short windows, big faces box): a timer may touch a face, but it must never cover the passage text,
+         so take the first spot that is valid against panel and buttons and ignore the faces box */
+      for (var j = 0; j < cands.length && !pick; j++) if (valid(timer, cands[j].l, cands[j].t, tw, th)) pick = cands[j];
+      if (!pick) {
+        var n2 = U.nearest(timer, vw - g - tw, top);
+        if (valid(timer, n2[0], n2[1], tw, th)) pick = { l: n2[0], t: n2[1], why: 'nearest valid spot (may touch faces, never the panel)' };
+      }
     }
     if (!pick) {
       /* last resort: top-left corner in the top strip */
@@ -2087,10 +2109,15 @@
     timer.style.right = 'auto'; timer.style.bottom = 'auto';
   };
   var prevLayout = POGLED.layout;
-  var busy = false;
+  var busy = false, lastVp = '';
   POGLED.layout = function (opts) {
     U.noDockAnim = !!(opts && opts.noAnim);   /* F5: showing the timer again must not glide from the raw layout spot */
+    /* C8: the raw layout parks the timer "under the passage" for an instant; dockTimer then glided it from there across
+       the panel (over the resize handle). Keep the timer's last docked spot as the start of any glide. */
+    var ts = timer.style, keep = (!timer.classList.contains('user-placed') && !timer.classList.contains('joined') && ts.left && ts.top && lastVp === window.innerWidth + 'x' + window.innerHeight) ? [ts.left, ts.top] : null;
     prevLayout();
+    if (keep) { ts.left = keep[0]; ts.top = keep[1]; ts.right = 'auto'; ts.bottom = 'auto'; }
+    lastVp = window.innerWidth + 'x' + window.innerHeight;
     if (busy) return;
     busy = true;
     try {

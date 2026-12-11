@@ -72,3 +72,6 @@ Previous versions: `img/originals/<id>_pre-batch2_2026-12-11.jpg`. Rejected trie
 
 ## Batch 3 (11 Dec 2026)
 Background-only composites around the unchanged original figures for 11 pictures, a new six-winged seraph (face covered) in Iz 6, an ordered ancestor procession in Mt 1,1-17. See DECISIONS.md C1–C7 and `batch3/old_vs_new.jpg`.
+
+## Batch 3b (11 Dec 2026)
+Whole-scene regenerations (new method, one detailed prompt plus references): Ps 126, Lk 9,57-62, Lk 14,25-33, Mt 1,1-17 (3 tries), Mt 1,18-25, Lk 1,46-56, Lk 1,57-66. See DECISIONS.md C8–C15.

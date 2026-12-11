@@ -56,15 +56,15 @@
   "ps-126": {
    "alt": "Vesele družine se vračajo domov skozi Negev, mož nosi snop ječmena, potok v suhi strugi spet teče",
    "subject": {
-    "x": 39,
+    "x": 27,
     "y": 20,
-    "w": 48,
-    "h": 78
+    "w": 70,
+    "h": 80
    },
    "faces": {
-    "x": 40,
-    "y": 20,
-    "w": 46,
+    "x": 28,
+    "y": 22,
+    "w": 66,
     "h": 42
    },
    "keep": [],
@@ -72,31 +72,31 @@
     {
      "x": 0,
      "y": 0,
-     "w": 38,
-     "h": 50,
+     "w": 45,
+     "h": 32,
      "anchor": "tl"
     },
     {
      "x": 0,
-     "y": 62,
-     "w": 38,
-     "h": 38,
+     "y": 45,
+     "w": 24,
+     "h": 55,
      "anchor": "bl"
     }
    ],
    "file": "img/ps-126.jpg",
-   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "status": "batch 3b, 11 Dec 2026: whole scene regenerated from scratch with one detailed prompt + current picture as reference (new method, 1 try); sheaf, hand and neck complete; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+",
    "main": {
-    "x": 48,
-    "w": 22
+    "x": 62,
+    "w": 34
    }
   },
   "ps-131": {
    "alt": "Mati na rogoznici na dvorišču, odstavljeni otrok mirno počiva v njenem naročju",
    "subject": {
-    "x": 24,
+    "x": 27,
     "y": 22,
-    "w": 45,
+    "w": 42,
     "h": 76
    },
    "faces": {
@@ -317,7 +317,7 @@
    }
   },
   "lk-9-57-62": {
-   "alt": "Jezus hodi po poti skozi pomladne samarijske griče proti Jeruzalemu in se obrne k mladeniču ob sebi; v daljavi orač z volom gleda nazaj, v skalah lisica in gnezdo",
+   "alt": "Jezus hodi po poti skozi suhe, zlatorjave samarijske griče ob koncu pomladi proti Jeruzalemu in se obrne k mladeniču ob sebi; v daljavi orač z volom gleda nazaj, v skalah lisica in gnezdo",
    "subject": {
     "x": 10,
     "y": 25,
@@ -367,7 +367,7 @@
     }
    ],
    "file": "img/lk-9-57-62.jpg",
-   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "status": "batch 3b, 11 Dec 2026: whole scene regenerated (new method, 1 try): dry golden-brown rocky late-spring Samaria, ploughman, fox and nest visible; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+",
    "main": {
     "x": 30,
     "w": 18
@@ -376,73 +376,22 @@
   "lk-14-25-33": {
    "alt": "Jezus se na poti po suhi Jordanski dolini obrne k veliki množici, ki gre za njim; ob reki tamariske, na griču začet, nedokončan stolp z odrom",
    "subject": {
-    "x": 37,
-    "y": 30,
-    "w": 55,
-    "h": 70
-   },
-   "faces": {
-    "x": 48,
-    "y": 30,
-    "w": 40,
-    "h": 25
-   },
-   "keep": [
-    {
-     "x": 70,
-     "y": 12,
-     "w": 16,
-     "h": 20
-    }
-   ],
-   "quiet": [
-    {
-     "x": 0,
-     "y": 0,
-     "w": 62,
-     "h": 26,
-     "anchor": "tl"
-    },
-    {
-     "x": 0,
-     "y": 80,
-     "w": 36,
-     "h": 20,
-     "anchor": "bl"
-    }
-   ],
-   "file": "img/lk-14-25-33.jpg",
-   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
-   "main": {
-    "x": 46,
-    "w": 12
-   }
-  },
-  "mt-1-1-17": {
-   "alt": "Jožef drži novorojenega Jezusa, Marija se sklanja k njemu; za njima se v dolgi urejeni vrsti bližajo predniki, spredaj kralj David s harfo in Ruta s snopi, zadaj se vrsta rodov izgublja čez griče do obzorja",
-   "subject": {
-    "x": 29,
-    "y": 13,
-    "w": 60,
-    "h": 87
-   },
-   "faces": {
-    "x": 50,
+    "x": 33,
     "y": 15,
-    "w": 27,
-    "h": 42
+    "w": 62,
+    "h": 85
+   },
+   "faces": {
+    "x": 40,
+    "y": 18,
+    "w": 52,
+    "h": 45
    },
    "keep": [
     {
-     "x": 64,
-     "y": 4,
-     "w": 36,
-     "h": 36
-    },
-    {
-     "x": 5,
-     "y": 40,
-     "w": 20,
+     "x": 72,
+     "y": 10,
+     "w": 16,
      "h": 22
     }
    ],
@@ -450,23 +399,68 @@
     {
      "x": 0,
      "y": 0,
-     "w": 28,
-     "h": 48,
+     "w": 40,
+     "h": 42,
      "anchor": "tl"
     },
     {
      "x": 0,
-     "y": 52,
-     "w": 28,
-     "h": 48,
+     "y": 60,
+     "w": 30,
+     "h": 40,
+     "anchor": "bl"
+    }
+   ],
+   "file": "img/lk-14-25-33.jpg",
+   "status": "batch 3b, 11 Dec 2026: whole scene regenerated (new method, 1 try): clean faces, unfinished tower; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+",
+   "main": {
+    "x": 44,
+    "w": 14
+   }
+  },
+  "mt-1-1-17": {
+   "alt": "Jožef drži novorojenega Jezusa, Marija se sklanja k njemu; za njima po poti iz desne prihajajo predniki: spredaj kralj David s harfo in Batšeba, za njima v parih Boaz in Ruta, Salmon in Rahaba, Juda in Tamara, in dalje nazaj Abraham in Sara; rodovi se izgubljajo v zlati daljavi",
+   "subject": {
+    "x": 18,
+    "y": 12,
+    "w": 52,
+    "h": 88
+   },
+   "faces": {
+    "x": 38,
+    "y": 12,
+    "w": 26,
+    "h": 38
+   },
+   "keep": [
+    {
+     "x": 62,
+     "y": 15,
+     "w": 36,
+     "h": 45
+    }
+   ],
+   "quiet": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 20,
+     "h": 40,
+     "anchor": "tl"
+    },
+    {
+     "x": 0,
+     "y": 55,
+     "w": 16,
+     "h": 45,
      "anchor": "bl"
     }
    ],
    "file": "img/mt-1-1-17.jpg",
-   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "status": "batch 3b, 11 Dec 2026: whole scene regenerated (new method, 3 tries): David and Bathsheba lead the ancestors from the right, left side empty; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+",
    "main": {
-    "x": 52,
-    "w": 18
+    "x": 50,
+    "w": 24
    }
   },
   "lk-1-5-25": {
@@ -654,7 +648,7 @@
     }
    ],
    "file": "img/mt-1-18-25.jpg",
-   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series"
+   "status": "batch 3b, 11 Dec 2026: whole scene regenerated (new method, 1 try): Gabriel looks at sleeping Joseph; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+"
   },
   "lk-1-39-45": {
    "alt": "Marija prihaja po stezi skozi zeleno dolino Ajn Karema, mimo studenca in cipres, in objame Elizabeto pred hišo",
@@ -763,7 +757,7 @@
     }
    ],
    "file": "img/lk-1-46-56.jpg",
-   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "status": "batch 3b, 11 Dec 2026: whole scene regenerated (new method, 1 try): same setting as Lk 1,39-45 at dusk, Mary matched to Lk 1,39-45; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+",
    "main": {
     "x": 45,
     "w": 16
@@ -855,7 +849,7 @@
     }
    ],
    "file": "img/lk-1-57-66.jpg",
-   "status": "batch 3, 11 Dec 2026: background replaced around the unchanged original figures (pixel composite); previous version in img/originals/<id>_pre-batch3_2026-12-11.jpg, see DECISIONS.md C-series",
+   "status": "batch 3b, 11 Dec 2026: whole scene regenerated (new method, 1 try): same setting as Lk 1,39-45 in morning light; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+",
    "main": {
     "x": 40,
     "w": 20
