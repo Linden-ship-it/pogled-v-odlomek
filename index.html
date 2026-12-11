@@ -19,7 +19,9 @@
     /* Per-image manifest, percentages of the image (x, y = top-left corner, w, h).
        subject = central figures (phone centres this), faces = never covered,
        keep = other things not to cover (Ein Karem, the walking Mary),
-       quiet = calm areas for panels, in order of preference; anchor = which corner the panel hugs. */
+       quiet = calm areas for panels, in order of preference; anchor = which corner the panel hugs.
+       The quiet zones fit the DEFAULT panel size (about one third of a PC screen). The user may make
+       the panel taller with the bottom-right resize handle (height only, up to about 85dvh); that is the user's choice. */
     MANIFEST: (window.DVZ && window.DVZ.manifest) || {}   /* per-image zones, from manifest.json via data.js */
   };
   /* Theme is explicit (data-theme on <html> + localStorage), never taken from the OS/browser.
@@ -79,6 +81,7 @@
     --serif: "EB Garamond Embedded", "EB Garamond", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { overscroll-behavior-x: none; }   /* job 8b: a rightward pan must not trigger the browser's back-swipe */
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #1a1410; overflow: hidden; }
   #scene { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; border: 0; user-select: none; -webkit-user-drag: none; }
 
@@ -193,6 +196,12 @@
     transition: opacity .6s ease, transform .6s ease;
   }
   #timer.hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  /* draggable timer (11 Dec 2026): sits above the passage panel (z 20) and the bottom navigation (z 25) */
+  #timer:not(.joined) { z-index: 28; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #timer:not(.joined) button { cursor: pointer; }
+  #timer.tdragging { cursor: grabbing; }
+  #timer .tgrip { display: flex; justify-content: center; margin: -6px 0 2px; opacity: .45; }
+  #timer .tgrip svg { width: 26px; height: 8px; fill: var(--ink-soft); }
   #timer .label { font-size: 14px; letter-spacing: .12em; font-variant: small-caps; color: var(--ink-soft); margin-bottom: 4px; }
   #timer .row { display: flex; align-items: center; justify-content: center; gap: 10px; }
   #timer .time { font-size: 44px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; min-width: 118px; }
@@ -243,9 +252,16 @@
   #icons {
     position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
     display: flex; gap: 6px; z-index: 30;
-    opacity: 0; transition: opacity .5s ease; pointer-events: none;
+    opacity: 1; transition: opacity .6s ease; pointer-events: auto;   /* job 7: visible by default, fades to .14 when idle */
   }
   body.show-icons #icons { opacity: 1; pointer-events: auto; }
+  /* job 7: after ~4.5 s idle the icons and bottom navigation fade to .14 (never fully hidden); passage and timer never fade */
+  #icons { transition: opacity .6s ease; }
+  #nav { transition: opacity .6s ease; }
+  body.ui-idle #icons { opacity: .14; pointer-events: auto; }
+  body.ui-idle #nav { opacity: .14; }
+  body.ui-idle.touring #icons, body.ui-idle.touring #nav { opacity: 1; }
+  #helpBtn svg { width: 19px; height: 19px; }
   #icons button {
     appearance: none; border: 0; background: rgba(30, 20, 10, 0.18);
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
@@ -301,6 +317,32 @@
     font-family: var(--serif); font-size: 17px; padding: 9px 14px; min-height: 44px; border-radius: 10px; cursor: pointer; }
   #list button:hover, #list button[aria-current="true"] { background: rgba(201, 150, 70, .18); }
   #list button .r { font-variant: small-caps; letter-spacing: .04em; margin-right: 8px; color: var(--ink-soft); }
+  /* chapter headings in the list + bottom selector label (11 Dec 2026): like a printed table of contents */
+  #list h4.chap { display: flex; align-items: baseline; gap: 10px; margin: 16px 14px 6px; padding: 0 0 5px;
+    border-bottom: 1px solid rgba(120, 84, 40, .32); color: var(--ink); font-variant: normal; letter-spacing: normal; }
+  #list h4.chap:first-child { margin-top: 6px; }
+  .chap-name { font-family: var(--serif); font-variant: small-caps; font-weight: 600; letter-spacing: .14em; font-size: 19px; color: var(--ink); }
+  .chap-date { font-size: 13px; font-weight: 400; letter-spacing: .03em; color: var(--ink-soft); font-variant: normal; white-space: nowrap; }
+  #list .chap-latest { margin-left: auto; font-size: 12px; font-variant: small-caps; letter-spacing: .08em; color: var(--ink-soft); }
+  #list button { padding-left: 30px; }   /* passage entries indented under their chapter */
+  html[data-theme="dark"] #list h4.chap { border-bottom-color: rgba(241, 230, 208, .22); }
+  /* job 10: each session/date group is a distinct band, headed by a book-style chapter divider */
+  #list .grp { margin: 0 4px 12px; padding: 4px 2px 6px; border-radius: 12px; background: rgba(120, 84, 40, .07); border: 1px solid rgba(120, 84, 40, .12); }
+  #list .grp:last-child { margin-bottom: 2px; }
+  #list .grp h4.chap { margin-top: 6px; }
+  html[data-theme="dark"] #list .grp { background: rgba(241, 230, 208, .05); border-color: rgba(241, 230, 208, .10); }
+  /* hover / focus: stronger ink, the same soft -> full ink change the icon buttons use */
+  #nav .chip, #nav .navbtn, #nav .when, #list button, #list h4.chap { transition: color .15s ease, background-color .15s ease; }
+  #list button:hover, #list button:focus-visible { color: var(--ink); }
+  #list button:hover .r, #list button:focus-visible .r { color: var(--ink); }
+  #list h4.chap:hover .chap-name, #list h4.chap:hover .chap-date { color: var(--ink); }
+  #nav .chip:hover, #nav .chip:focus-visible, #nav .navbtn:hover:not(:disabled), #nav .navbtn:focus-visible,
+  #nav .when:hover, #nav .when:focus-visible { color: var(--ink); opacity: 1; }
+  #nav .when:hover .chap-date, #nav .when:focus-visible .chap-date, #nav .when:hover .latest { color: var(--ink); }
+  #nav .chip { color: var(--ink-soft); }
+  #nav .chip[aria-current="true"] { color: var(--ink); }
+  #nav .when .chap-name { font-size: 17px; }
+  #nav .when .chap-date { font-size: 13px; }
   #icons { bottom: calc(14px + env(safe-area-inset-bottom)); }
   @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
     #nav .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: calc(100vw - 24px); padding: 2px 2px 4px; scrollbar-width: none; }
@@ -317,11 +359,76 @@
   #sceneBg { position: fixed; inset: -40px; width: calc(100vw + 80px); height: calc(100dvh + 80px); object-fit: cover; filter: blur(22px) saturate(.9) brightness(.82); pointer-events: none; }
   #scene.fit { inset: auto; object-fit: fill; border-radius: 0; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
   #passage .grace { margin: -.1em 0 .7em; font-size: .86em; line-height: 1.4; color: var(--ink); }
+  /* job 9: Prošnja za milost visually secondary (still at the top, still readable) */
+  #passage .grace, #passage .place { opacity: .76; }   /* secondary: Prošnja za milost + Kraj/place line */
+  /* job 9: tap affordance for the scripture reference (folds / unfolds the passage) */
+  #passage .ref { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--ink-soft); }
+  #passage .refhint { position: static; white-space: nowrap; align-self: center; flex-shrink: 1; overflow: hidden; z-index: 4; font-family: var(--serif); font-size: 13px; font-style: italic;
+    color: var(--ink); background: var(--parchment-strong); border: 1px solid var(--edge); border-radius: 8px; padding: 3px 9px; pointer-events: none;
+    box-shadow: 0 3px 10px rgba(30,18,8,.18); opacity: 0; transition: opacity .4s ease; }
+  #passage .refhint.show { opacity: .95; }
+  /* mobile note: one-time gentle pulse on the reference (the "pillar" tap), phones / touch only */
+  @keyframes refPulse { 0%, 100% { text-shadow: none; opacity: 1; } 50% { text-shadow: 0 0 10px rgba(170, 120, 50, .75); opacity: .7; } }
+  #passage .ref.pulse { animation: refPulse 1.6s ease-in-out 3; }
+  @media (prefers-reduced-motion: reduce) { #passage .ref.pulse { animation: none; text-decoration-thickness: 2px; } }
+  /* finger-only touch devices: no hover cues; make sure tap targets are at least 44px */
+  @media (hover: none) {
+    #passage .rsz { opacity: .7; }
+    #passage .rsz::before { content: ""; position: absolute; inset: -10px; }
+    #timer .tgrip { opacity: .6; }
+    #passage .ref { text-decoration-thickness: 1.5px; }
+    /* finger-only (Florian, 11 Dec 2026): touch targets at least 44px. Visual size unchanged; the hit area is
+       extended with an invisible ::after. Elements whose neighbours are far enough grow to 44px instead. */
+    #icons button { width: 44px; height: 44px; }
+    #passage .bar .icon-btn { position: relative; }
+    #passage .bar .icon-btn::after { content: ""; position: absolute; inset: -6px -5px; }
+    #timer .steps button { position: relative; }
+    #timer .steps button::after { content: ""; position: absolute; left: -8px; right: -8px; top: -1px; bottom: -1px; }
+    #timer #up::after { top: -10px; bottom: -1px; }
+    #timer #down::after { top: -1px; bottom: -10px; }
+    #timer .txt { position: relative; }
+    #timer .txt::after { content: ""; position: absolute; inset: -6px -4px; }
+    #passage .rsz::before { inset: -14px -8px; }
+    #passage .rsz::after { content: ""; position: absolute; inset: -14px -8px; }   /* touch: hit area about 46px tall */
+  }
+  @media (pointer: coarse) {
+    #passage .ref { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; }
+    #passage .bar { min-height: 44px; }
+  }
   #passage .grace b { font-weight: 500; font-variant: small-caps; letter-spacing: .05em; color: var(--ink-soft); margin-right: .3em; }
   #passage .grace span + span::before { content: " "; }
   #passage .place { margin: -.2em 0 .5em; font-size: .82em; color: var(--ink-soft); font-style: italic; }
   #passage .place b { font-weight: 500; font-style: normal; font-variant: small-caps; letter-spacing: .05em; }
   #passage .src { margin-top: 1em; font-size: .72em; color: var(--ink-soft); }
+  /* passage footer (11 Dec 2026): Father Janez's note + quiet source line, after the text, thin rule above */
+  #passage .foot { margin-top: 1.1em; padding-top: .65em; border-top: 1px solid rgba(120, 84, 40, .28); }
+  #passage .foot .note { margin: 0; }
+  #passage .foot .src { margin: 0; font-size: .68em; letter-spacing: .03em; opacity: .85; }
+  #passage .foot .note + .src { margin-top: .45em; }
+  /* collapsed (title only): hide the footer too */
+  #passage.collapsed .text .foot { display: none; }
+  /* resize handle (11 Dec 2026). Florian, later: moved from the bottom-right corner to the CENTRE of the bottom edge,
+     PC and mobile. Height only. Styled as the same six-dot grip as the drag handle at the top, so the two read as a pair. */
+  #passage .rsz {
+    position: absolute; left: 50%; right: auto; bottom: 0; transform: translateX(-50%); width: 48px; height: 16px; z-index: 3;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+    cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+    opacity: .55; color: var(--ink-soft);
+  }
+  #passage .rsz:hover, #passage .rsz:focus-visible, #passage.resizing .rsz { opacity: .95; }
+  #passage .rsz svg { width: 26px; height: 12px; fill: var(--ink-soft); }
+  #passage.user-sized .text { flex: 1 1 auto; min-height: 0; }
+  #passage.collapsed .rsz, #passage.full .rsz { display: none; }
+  /* grip overlap fix (11 Dec 2026): the centred bottom grip gets its own slim strip below the scroll area,
+     so text never sits under it (before, it was laid over the bottom of the text). */
+  #passage .rsz { position: static; transform: none; left: auto; align-self: center; flex: 0 0 auto; height: 18px; margin: 0 0 1px; }
+  #passage .text { padding-bottom: 4px; }
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+    #passage .rsz { height: 20px; }
+  }
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+    #passage .rsz { width: 56px; height: 18px; cursor: ns-resize; opacity: .6; }
+  }
   #method { position: fixed; z-index: 46; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: min(82dvh, 720px);
     overflow-y: auto; padding: 18px 22px 20px; font-size: 16px; line-height: 1.5; }
   #method[hidden] { display: none; }
@@ -354,6 +461,19 @@
     #passage .grace.open { display: block; }
     #icons button { width: 40px; height: 40px; }
   }
+  /* finger-only touch devices (Florian, 11 Dec 2026): 44px targets; placed last so later phone rules don't shrink them */
+  @media (hover: none), (pointer: coarse) {
+    #icons button { width: 44px; height: 44px; }
+    #passage .ref { position: relative; }
+    #passage .ref::after { content: ""; position: absolute; left: -6px; right: -6px; top: -4px; bottom: -4px; }
+    #timer .steps { gap: 6px; }
+    #timer .steps button { width: 44px; height: 44px; border-radius: 10px; }
+    #timer #up::after, #timer #down::after { top: -3px; bottom: -3px; left: -6px; right: -6px; }
+    #timer .start { width: 52px; height: 52px; }
+    #passage .bar .icon-btn { width: 38px; height: 38px; }
+    #passage .tools { gap: 6px; }
+    #passage .bar .icon-btn::after { inset: -4px -3px; }
+  }
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -365,6 +485,7 @@
 <section id="passage" class="frost" aria-label="Odlomek">
   <div class="bar" id="dragHandle">
     <span class="ref" id="refLabel"></span>
+    <div class="refhint" id="refHint" hidden aria-hidden="true">Tapni sklic za zlaganje</div>
     <span class="grip" title="Povleci za premik" aria-hidden="true">
       <svg viewBox="0 0 26 12"><circle cx="5" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="21" cy="3" r="1.5"/><circle cx="5" cy="9" r="1.5"/><circle cx="13" cy="9" r="1.5"/><circle cx="21" cy="9" r="1.5"/></svg>
     </span>
@@ -380,10 +501,14 @@
     </span>
   </div>
   <div class="text" id="passageText" aria-live="polite"></div>
+    <div class="rsz" id="resizeHandle" role="button" tabindex="0" aria-label="Spremeni velikost plošče. Povlecite; dvoklik ali dvojni tap vrne privzeto velikost." title="Povleci za velikost · dvoklik vrne privzeto">
+    <svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="5" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="21" cy="3" r="1.5"/><circle cx="5" cy="9" r="1.5"/><circle cx="13" cy="9" r="1.5"/><circle cx="21" cy="9" r="1.5"/></svg>
+  </div>
 </section>
 
 <!-- Prayer timer -->
-<section id="timer" class="frost hidden" aria-label="Čas molitve">
+<section id="timer" class="frost" aria-label="Čas molitve">   <!-- ON by default (job 7, 11 Dec 2026) -->
+  <div class="tgrip" title="Povleci za premik · dvoklik vrne na samodejno mesto" aria-hidden="true"><svg viewBox="0 0 26 8"><circle cx="5" cy="4" r="1.5"/><circle cx="13" cy="4" r="1.5"/><circle cx="21" cy="4" r="1.5"/></svg></div>
   <div class="label">Čas molitve</div>
   <div class="row">
     <div class="time" id="timeDisplay">30:00</div>
@@ -406,7 +531,7 @@
   <div class="chips" id="chips" role="tablist" aria-label="Odlomki tega gradiva"></div>
   <div class="row">
     <button class="navbtn" id="prevS" type="button" aria-label="Prejšnje gradivo" title="Prejšnje gradivo (starejše)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="when" id="openList" type="button" aria-haspopup="true" aria-expanded="false" title="Seznam vseh odlomkov"><span id="whenLabel"></span><span class="latest" id="latestTag">najnovejše</span>
+    <button class="when" id="openList" type="button" aria-haspopup="true" aria-expanded="false" title="Seznam vseh odlomkov"><span class="chap-name" id="whenName"></span><span class="latest" id="latestTag">najnovejše</span>
       <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:1.5"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
     <button class="navbtn" id="nextS" type="button" aria-label="Naslednje gradivo" title="Naslednje gradivo (novejše)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -435,6 +560,7 @@
   <p>Refleksijo kratko zapišem v svoj duhovni dnevnik. Refleksija posameznih molitev je glavna tema pogovora s tistim, ki daje duhovne vaje (oz. z duhovnim spremljevalcem/ko).</p>
   <h3>Ponavljanje odlomka</h3>
   <p>Pri ponavljanju je pomembno, da se ustavim tam, kjer sem v prejšnji vaji čutil/a večje duhovno okušanje (tolažbo, potrtost ali kakšen drug duhovni vzgib, npr. veselje, hvaležnost, upanje, odpor, strah, dvom in podobno). Ker „duše ne nasiti in ne zadovolji obilnost znanja, temveč notranje čutenje in okušanje stvari“ (Dv 2), je ponavljanje najboljše sredstvo poglabljanja tega čutenja in okušanja.</p>
+  <p class="credit" style="margin:1.2em 0 0; font-size:.75em; color:var(--ink-soft);">Svetopisemska besedila: Slovenski standardni prevod (SSP), © Svetopisemska družba Slovenije.</p>
   <div class="row2"><button class="pill" id="replayTour" type="button">Kako deluje stran</button><button class="pill primary" id="closeMethod" type="button">Zapri</button></div>
 </div>
 
@@ -452,8 +578,11 @@
   <button id="togglePassage" type="button" class="on" aria-label="Prikaži ali skrij odlomek" title="Odlomek">
     <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 4v13a3 3 0 0 0 3 3"/><path d="M11 9h5M11 12h5"/></svg>
   </button>
-  <button id="toggleTimer" type="button" aria-label="Prikaži ali skrij čas molitve" title="Čas molitve">
+  <button id="toggleTimer" type="button" class="on" aria-label="Prikaži ali skrij čas molitve" title="Čas molitve">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M10 3h4M12 3v3"/></svg>
+  </button>
+  <button id="helpBtn" type="button" aria-label="Pomoč: kako deluje stran" title="Pomoč: kako deluje stran">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2-2.4 3.6"/><path d="M12 17h.01"/></svg>
   </button>
   <button id="openMethod" type="button" aria-label="Potek molitve" title="Potek molitve" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>
@@ -517,6 +646,23 @@
   }
   toggleTimer.addEventListener('click', function () { setTimerPanel(timer.classList.contains('hidden')); showIcons(4000); });
 
+  /* ---------- job 8b: phone tap on the passage panel opens it full screen for reading ----------
+     Ignored when the tap is on a control or a tappable item inside the panel: buttons, the reference
+     (folds/unfolds), the Prošnja and the note (expand when clamped), links, the resize handle.
+     Also ignored after a drag or a text selection. In full screen the existing expand button (shows "pomanjšaj")
+     In full screen the existing expand button (shows "pomanjšaj") returns to normal. */
+  (function () {
+    var tapStart = null;
+    passage.addEventListener('pointerdown', function (e) { tapStart = { x: e.clientX, y: e.clientY, t: e.target }; });
+    passage.addEventListener('click', function (e) {
+      if (!phoneMQ.matches || passage.classList.contains('full')) return;
+      if (!tapStart || Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 8) return;
+      if (e.target.closest('button, a, .ref, .grace, .note, .rsz, input, select')) return;
+      var sel = window.getSelection && window.getSelection(); if (sel && String(sel).length > 0) return;
+      expand.click();
+    });
+  })();
+
   /* ---------- phone full screen ---------- */
   var expand = document.getElementById('expand');
   var savedPos = null;
@@ -551,7 +697,7 @@
   }
   passage.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button') || e.target.closest('.rsz')) return;
     if (passage.classList.contains('full')) return;
     var inText = !!e.target.closest('.text');
     if (inText && e.pointerType !== 'mouse') return;   // finger on text = scroll the text
@@ -574,7 +720,11 @@
       try { passage.setPointerCapture(e.pointerId); } catch (err) {}
       passage.classList.add('dragging');
     }
-    place(e.clientX - drag.dx, e.clientY - drag.dy);
+    if (phoneMQ.matches) {
+      /* job 8: mobile centre-lock. The panel stays horizontally centred; a drag only moves it vertically. */
+      var rr = passage.getBoundingClientRect();
+      place((window.innerWidth - rr.width) / 2, e.clientY - drag.dy);
+    } else place(e.clientX - drag.dx, e.clientY - drag.dy);
     passage.dataset.moved = '1';      // user placed it: automatic layout leaves the position alone
     e.preventDefault();
   });
@@ -617,6 +767,7 @@
   }
   function naturalSize(el) {   // size the panel wants without our inline limits
     el.style.width = ''; el.style.maxHeight = '';
+    if (el === passage) { el.style.height = ''; el.classList.remove('user-sized'); }   /* measure the default size */
     return { w: el.offsetWidth, h: el.offsetHeight };
   }
   function inZone(zr, w, h, anchor, m) {   // panel rect inside a zone rect, hugging the anchor corner
@@ -662,6 +813,7 @@
       if (f0.dh > f0.vh + 1) py = Math.min(1, Math.max(0, (f0.dh * cy - f0.vh / 2) / (f0.dh - f0.vh)));
     }
     scene.style.objectPosition = (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
+    POGLED.panBase = { px: px, py: py };   /* job 8: subject-centred start; pan is an offset from this */
     var f = frame(px, py), m = phone ? 12 : 16, iconsReserve = (POGLED.bottomReserve ? POGLED.bottomReserve() : 60);
     var avoid = [];
     if (M) {
@@ -675,6 +827,9 @@
     if (!passage.classList.contains('full')) {
       if (!userCollapsed) passage.classList.remove('collapsed');
       if (passage.dataset.moved) {
+        /* user moved the panel: keep the user's position; measure the DEFAULT size (undo a saved height first) */
+        if (phone) { var rw = passage.getBoundingClientRect(); passage.style.left = Math.round((window.innerWidth - rw.width) / 2) + 'px'; }   /* job 8 centre-lock */
+        if (passage.classList.contains('user-sized')) { passage.style.height = ''; passage.style.maxHeight = ''; passage.classList.remove('user-sized'); }
         var r0 = passage.getBoundingClientRect(); place(r0.left, r0.top);
         placed = passage.getBoundingClientRect(); placed = { l: placed.left, t: placed.top, r: placed.right, b: placed.bottom };
       } else {
@@ -717,6 +872,8 @@
         placed = { l: rp.left, t: rp.top, r: rp.right, b: rp.bottom };
       }
     }
+    /* 2b. user size from the corner resize handle (11 Dec 2026) */
+    if (POGLED.applyUserSize) { var up2 = POGLED.applyUserSize(phone); if (up2) placed = up2; }
     /* 3. separate timer: next calm zone that is free of the passage, faces and kept areas */
     if (!joined) {
       var tw = timer.offsetWidth, th = timer.offsetHeight, tp = null;
@@ -752,10 +909,202 @@
       if (tp) setBox(timer, tp.l, tp.t, null, null);
       else { timer.style.left = ''; timer.style.top = ''; timer.style.right = ''; timer.style.bottom = ''; }
     }
+    /* 3a. job 7: default timer spot = directly under the passage panel, aligned to the panel's side.
+       Supersedes the per-image quiet-zone placement above (which still runs first as a fallback when the passage is hidden). */
+    if (!joined && POGLED.timerUnderPassage) { var tu = POGLED.timerUnderPassage(placed, phone, f, m, iconsReserve); if (tu) setBox(timer, tu.l, tu.t, null, null); }
+    /* 3b. timer dragged by the user: keep it where the user put it for this image (11 Dec 2026) */
+    if (POGLED.applyTimerPos) POGLED.applyTimerPos();
+    if (POGLED.afterLayout) POGLED.afterLayout();   /* phone icons avoid a top-placed panel */
   }
   POGLED.layout = layout;
   if (scene.complete) layout(); else scene.addEventListener('load', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+  /* ---------- draggable timer (11 Dec 2026) ----------
+     Start = the automatic quiet-zone placement for each image (unchanged).
+     Drag with mouse or finger (Pointer Events + setPointerCapture), anywhere in the viewport, fully on screen.
+     Controls (buttons) never start a drag; elsewhere a drag starts after a small movement (6 px).
+     The position is remembered per image for this session only; double-click / double-tap on the grip or the
+     timer edge resets it to the automatic spot; another image uses its own automatic spot. */
+  (function () {
+    if (joined) return;
+    var pos = {};          // image id -> {l, t}
+    var td = null, suppressClick = false;
+    function pid() { return POGLED.IMAGE_ID || (location.hash || '').slice(1) || 'x'; }
+    function clampT(l, t) {
+      var w = timer.offsetWidth, h = timer.offsetHeight;
+      return [Math.min(Math.max(0, l), Math.max(0, window.innerWidth - w)), Math.min(Math.max(0, t), Math.max(0, window.innerHeight - h))];
+    }
+    POGLED.timerUnderPassage = function (placed, phone, f, m, reserve) {
+      if (!placed || passage.classList.contains('hidden') || passage.classList.contains('full') || timer.classList.contains('hidden')) return null;
+      var tw = timer.offsetWidth, th = timer.offsetHeight, gap = phone ? 8 : 10;
+      var navTop = f.vh - reserve;
+      var leftSide = (placed.l + placed.r) / 2 <= f.vw / 2;
+      var l = leftSide ? placed.l : placed.r - tw;
+      l = Math.min(Math.max(m, l), f.vw - m - tw);
+      var t = placed.b + gap;
+      if (t + th <= navTop) return { l: l, t: t };                 /* room directly under the panel */
+      /* no room under the panel (typical on phones, where the panel sits low):
+         try directly above the panel, else the free strip on the other side of the faces, never over the bottom navigation */
+      var ta = placed.t - gap - th;
+      var minTop = phone ? 58 : m;
+      if (ta >= minTop) return { l: l, t: ta };
+      var tb = Math.max(minTop, Math.min(navTop - th, placed.b + gap));
+      return { l: l, t: tb };
+    };
+    POGLED.applyTimerPos = function () {
+      var u = pos[pid()];
+      if (!u || timer.classList.contains('hidden')) { timer.classList.remove('user-placed'); return; }
+      var c = clampT(u.l, u.t);
+      timer.style.left = Math.round(c[0]) + 'px'; timer.style.top = Math.round(c[1]) + 'px';
+      timer.style.right = 'auto'; timer.style.bottom = 'auto';
+      timer.classList.add('user-placed');
+    };
+    function reset() { delete pos[pid()]; timer.classList.remove('user-placed'); if (POGLED.layout) POGLED.layout(); }
+    timer.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target.closest('button')) return;            // controls keep working
+      var r = timer.getBoundingClientRect();
+      td = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, active: false };
+      try { timer.setPointerCapture(e.pointerId); } catch (err) {}   /* mouse moves leave the timer at once; capture keeps them coming */
+    });
+    timer.addEventListener('pointermove', function (e) {
+      if (!td || e.pointerId !== td.id) return;
+      if (!td.active) {
+        if (Math.hypot(e.clientX - td.x0, e.clientY - td.y0) < 6) return;
+        td.active = true;
+        try { timer.setPointerCapture(e.pointerId); } catch (err) {}
+        timer.classList.add('tdragging');
+      }
+      var c = clampT(e.clientX - td.dx, e.clientY - td.dy);
+      pos[pid()] = { l: c[0], t: c[1] };
+      timer.style.left = Math.round(c[0]) + 'px'; timer.style.top = Math.round(c[1]) + 'px';
+      timer.style.right = 'auto'; timer.style.bottom = 'auto';
+      timer.classList.add('user-placed');
+      e.preventDefault();
+    });
+    function endT(e) {
+      if (!td || e.pointerId !== td.id) return;
+      if (td.active) suppressClick = true;
+      td = null; timer.classList.remove('tdragging');
+    }
+    timer.addEventListener('pointerup', endT);
+    timer.addEventListener('pointercancel', endT);
+    timer.addEventListener('lostpointercapture', endT);
+    timer.addEventListener('click', function (e) { if (suppressClick) { suppressClick = false; if (!e.target.closest('button')) { e.stopPropagation(); } } }, true);
+    timer.addEventListener('dblclick', function (e) { if (e.target.closest('button')) return; e.preventDefault(); reset(); });
+    var lastTap = 0;
+    timer.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+      if (td && td.active) return;
+      var now = Date.now();
+      if (now - lastTap < 400) { reset(); lastTap = 0; } else lastTap = now;
+    });
+    POGLED.resetTimerPos = reset;
+  })();
+
+  /* ---------- resize handle (bottom-right corner), 11 Dec 2026 ----------
+     Default = the automatic size from the layout (PC about 340 px wide, phone full width).
+     Height only (Florian, 11 Dec 2026): the width always stays the default panel width.
+     Limits: min = default height; max about 85dvh, and never over the bottom navigation (then it grows upward).
+     The height is saved in localStorage per passage (pogled.panelH.<phone|pc>.<id>).
+     Double-click / double-tap on the handle (or Home / Backspace key) returns to the default. */
+  (function () {
+    var handle = document.getElementById('resizeHandle');
+    if (!handle) return;
+    var KEYP = 'pogled.panelH.';
+    var base = null;          // default size + position from the last automatic layout
+    var rs = null;
+    function pid() { return POGLED.IMAGE_ID || (location.hash || '').slice(1) || 'x'; }
+    function key(phone) { return KEYP + (phone ? 'phone' : 'pc') + '.' + pid(); }
+    function load(phone) { try { var v = parseFloat(localStorage.getItem(key(phone))); return v > 0 ? v : null; } catch (e) { return null; } }
+    function save(phone, v) { try { if (v) localStorage.setItem(key(phone), JSON.stringify(v)); else localStorage.removeItem(key(phone)); } catch (e) {} }
+    function limits(phone, b) {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var reserve = POGLED.bottomReserve ? POGLED.bottomReserve() : 60;
+      var m = phone ? 12 : 16;
+      var minTop = phone ? 58 : m;   /* phone: keep clear of the icon row at the top */
+      /* the panel may grow down; if it would reach the bottom navigation it grows upward instead */
+      var maxH = Math.min(Math.round(vh * 0.85), vh - reserve - minTop);
+      return { maxH: Math.max(b.h, maxH), reserve: reserve, m: m, minTop: minTop };
+    }
+    POGLED.applyUserSize = function (phone) {
+      if (passage.classList.contains('full') || passage.classList.contains('hidden')) return null;
+      var r = passage.getBoundingClientRect();
+      if (!passage.classList.contains('user-sized')) {
+        base = { w: r.width, h: r.height, l: r.left, t: r.top, collapsed: passage.classList.contains('collapsed') };
+      }
+      if (!base || base.collapsed || passage.classList.contains('collapsed')) { handle.hidden = !!passage.classList.contains('collapsed'); return null; }
+      handle.hidden = false;
+      var u = load(phone);
+      if (!u) { passage.classList.remove('user-sized'); passage.style.height = ''; return null; }
+      var L = limits(phone, base);
+      var h = Math.round(Math.min(L.maxH, Math.max(base.h, u)));
+      var w = passage.getBoundingClientRect().width;          // width is never changed
+      passage.classList.add('user-sized');
+      passage.style.height = h + 'px';
+      passage.style.maxHeight = h + 'px';
+      // keep the left edge and, if possible, the top edge; move up only if it would cover the bottom navigation
+      var l = passage.getBoundingClientRect().left, t = base.t;
+      if (passage.dataset.moved) { var rc = passage.getBoundingClientRect(); t = rc.top; }
+      if (t + h > window.innerHeight - L.reserve) t = window.innerHeight - L.reserve - h;
+      t = Math.max(L.minTop, t);
+      passage.style.top = Math.round(t) + 'px';
+      return { l: l, t: t, r: l + w, b: t + h };
+    };
+    function relayout() { if (POGLED.layout) POGLED.layout(); }
+    function reset() { var phone = phoneMQ.matches; save(phone, null); passage.classList.remove('user-sized'); passage.style.height = ''; relayout(); }
+    handle.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      e.stopPropagation(); e.preventDefault();
+      var phone = phoneMQ.matches;
+      var r = passage.getBoundingClientRect();
+      if (!base) base = { w: r.width, h: r.height, l: r.left, t: r.top };
+      rs = { id: e.pointerId, x0: e.clientX, y0: e.clientY, w0: r.width, h0: r.height, phone: phone, moved: false };
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      passage.classList.add('resizing');
+    });
+    handle.addEventListener('pointermove', function (e) {
+      if (!rs || e.pointerId !== rs.id) return;
+      var dy = e.clientY - rs.y0;
+      if (!rs.moved && Math.abs(dy) < 3) return;
+      rs.moved = true;
+      var L = limits(rs.phone, base);
+      var h = Math.round(Math.min(L.maxH, Math.max(base.h, rs.h0 + dy)));
+      save(rs.phone, h);
+      relayout();
+      e.preventDefault();
+    });
+    function endResize(e) {
+      if (!rs || e.pointerId !== rs.id) return;
+      rs = null; passage.classList.remove('resizing');
+    }
+    handle.addEventListener('pointerup', endResize);
+    handle.addEventListener('pointercancel', endResize);
+    handle.addEventListener('lostpointercapture', endResize);
+    handle.addEventListener('dblclick', function (e) { e.preventDefault(); e.stopPropagation(); reset(); });
+    handle.addEventListener('click', function (e) { e.stopPropagation(); });
+    // double-tap for touch (dblclick is not reliable on phones)
+    var lastTap = 0;
+    handle.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'mouse') return;
+      var now = Date.now();
+      if (now - lastTap < 400 && !(rs && rs.moved)) { reset(); lastTap = 0; } else lastTap = now;
+    });
+    handle.addEventListener('keydown', function (e) {
+      var phone = phoneMQ.matches, r = passage.getBoundingClientRect(), step = e.shiftKey ? 60 : 24;
+      var L = limits(phone, base || { w: r.width, h: r.height, t: r.top });
+      var h = r.height, used = true;
+      if (e.key === 'ArrowDown') h += step; else if (e.key === 'ArrowUp') h -= step;
+      else if (e.key === 'Home' || e.key === 'Backspace' || e.key === 'Delete') { reset(); e.preventDefault(); return; }
+      else used = false;
+      if (!used) return;
+      e.preventDefault();
+      h = Math.round(Math.min(L.maxH, Math.max(base.h, h)));
+      save(phone, h); relayout();
+    });
+    POGLED.resetPanelSize = reset;
+  })();
 
   /* ---------- passage text size (A- / A+) ---------- */
   var SIZES = [14, 16, 19, 22, 26], DEFAULT_SIZE = 16;
@@ -919,13 +1268,16 @@
     POGLED.current = P;
     document.getElementById('refLabel').textContent = P.ref;
     var gr = (P.grace && P.grace.length) ? '<p class="grace" title="Prošnja za milost (p. Janez, ' + esc(s.label) + ')"><b>Prošnja za milost:</b>' + P.grace.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</p>' : '';
-    var pl = P.place ? '<p class="place"><b>Kraj:</b> ' + esc(P.place) + '</p>' : '';
-    document.getElementById('passageText').innerHTML = '<h2>' + esc(P.title) + '</h2>' + pl + gr + (P.note ? '<p class="note">' + esc(P.note) + '</p>' : '') + P.html
-      + '<p class="src">' + esc(s.label + ' · ' + s.date) + ' · SSP</p>';
+    var pl = P.place ? '<p class="place"><b>Kraj:</b> ' + esc(P.place) + '</p>' : '';   /* Kraj: kept (Florian reversed the removal, 11 Dec 2026) */
+    /* footer (11 Dec 2026): Father Janez's note closes the passage; final correction: note only, no source/session line */
+    /* footer correction (Florian, 11 Dec 2026): no session/date line. Only the italic note, where a passage has one; otherwise no footer. */
+    var foot = P.note ? '<footer class="foot"><p class="note">' + esc(P.note) + '</p></footer>' : '';
+    document.getElementById('passageText').innerHTML = '<h2>' + esc(P.title) + '</h2>' + pl + gr + P.html + foot;
     var gEl = document.querySelector('#passageText .grace'); if (gEl) gEl.addEventListener('click', function () { gEl.classList.toggle('open'); });
     document.getElementById('passageText').scrollTop = 0;
     var nt = document.querySelector('#passageText .note');
     if (nt) nt.addEventListener('click', function () { nt.classList.toggle('open'); });
+    if (POGLED.resetPan) POGLED.resetPan();    // job 8: pan resets when the passage changes
     delete passage.dataset.moved;              // each image gets its own calm-area placement
     passage.classList.remove('collapsed');
     var bg = document.getElementById('sceneBg'); if (bg && P.img && bg.getAttribute('src') !== P.img) bg.src = P.img;
@@ -941,7 +1293,7 @@
       chips.appendChild(b);
     });
     var act = chips.querySelector('[aria-current="true"]'); if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
-    document.getElementById('whenLabel').textContent = s.label + ' · ' + s.date;
+    document.getElementById('whenName').textContent = s.label;
     document.getElementById('latestTag').hidden = si !== S.length - 1;
     prevS.disabled = si === 0; nextS.disabled = si === S.length - 1;
     if (!opts.noHash) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
@@ -953,11 +1305,12 @@
   function buildList() {
     var h = '';
     for (var i = S.length - 1; i >= 0; i--) {
-      h += '<h4>' + esc(S[i].label + ' · ' + S[i].date) + (i === S.length - 1 ? ' · najnovejše' : '') + '</h4>';
+      h += '<section class="grp"><h4 class="chap"><span class="chap-name">' + esc(S[i].label) + '</span><span class="chap-date">' + esc(S[i].date) + '</span>' + (i === S.length - 1 ? '<span class="chap-latest">najnovejše</span>' : '') + '</h4>';
       S[i].passages.forEach(function (pid, k) {
         var P = D.passages[pid];
         h += '<button type="button" data-s="' + i + '" data-p="' + k + '"' + (i === cur.s && k === cur.p ? ' aria-current="true"' : '') + '><span class="r">' + esc(P.ref) + '</span>' + esc(P.title) + '</button>';
       });
+      h += '</section>';
     }
     list.innerHTML = h;
   }
@@ -985,6 +1338,7 @@
   scene.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   scene.addEventListener('touchend', function (e) {
     if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)').matches) return;   /* job 8: on phones the pan/flick handler below decides */
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) {
       var g = order.indexOf(S[cur.s].passages[cur.p]);
       var t = dx < 0 ? order[g + 1] : order[g - 1]; if (t) { var n = find(t); show(n.s, n.p); }
@@ -1069,6 +1423,184 @@
   if (window.ResizeObserver) { var lastW = 0; new ResizeObserver(function () { var t = document.getElementById('timer'); if (t.offsetWidth !== lastW) { lastW = t.offsetWidth; if (POGLED.layout) POGLED.layout(); } }).observe(document.getElementById('timer')); }
   var seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (!seen) setTimeout(start, 900);
+})();
+</script>
+<script>
+/* ===== job 7 (11 Dec 2026): help button + fading controls ===== */
+(function () {
+  var body = document.body;
+  var help = document.getElementById('helpBtn');
+  var replay = document.getElementById('replayTour');
+  if (help && replay) help.addEventListener('click', function (e) {
+    if (body.classList.contains('ui-idle')) return;   /* first tap only wakes the controls */
+    e.stopPropagation(); replay.click();
+  });
+  var IDLE_MS = 4500, idleT = null;
+  function schedule() { clearTimeout(idleT); idleT = setTimeout(function () {
+    if (body.classList.contains('touring')) { schedule(); return; }
+    body.classList.add('ui-idle');
+  }, IDLE_MS); }
+  function wake() { body.classList.remove('ui-idle'); schedule(); }
+  var fading = '#nav, #icons';
+  var swallow = false;
+  /* a tap/click on a faded control only wakes it */
+  document.addEventListener('pointerdown', function (e) {
+    if (body.classList.contains('ui-idle') && e.target.closest && e.target.closest(fading)) { swallow = true; e.preventDefault(); e.stopPropagation(); }
+    else swallow = false;
+    wake();
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (swallow && e.target.closest && e.target.closest(fading)) { swallow = false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  ['pointermove', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { document.addEventListener(t, function (e) {
+    if (t === 'pointermove' && e.pointerType && e.pointerType !== 'mouse') return;
+    wake();
+  }, true); });
+  document.addEventListener('focusin', function () { wake(); }, true);
+  schedule();
+})();
+</script>
+<script>
+/* ===== job 8 revised (11 Dec 2026, "job 8b"): mobile horizontal pan only, no segment swipes =====
+   Phone only. A one-finger left/right drag on the picture pans it at 0.5x the finger distance (plus a slow gain
+   for long drags), with gentle inertia on release, clamped to the image edges. It never changes passage.
+   Switching passages on phones happens only with the bottom chips / arrows, as on PC.
+   Vertical gestures are ignored; scrolling inside the panel is unaffected. Pan resets when the passage changes.
+   Start position = the existing subject-centred framing. */
+(function () {
+  var scene = document.getElementById('scene');
+  var phoneMQ = window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)');
+  var RATE = 0.5;
+  var pan = 0, anim = null, g = null;
+  function geom() {
+    var iw = scene.naturalWidth || 1280, ih = scene.naturalHeight || 720, vw = window.innerWidth, vh = window.innerHeight;
+    if (scene.classList.contains('fit')) return { min: 0, max: 0 };
+    var sc = Math.max(vw / iw, vh / ih), dw = iw * sc;
+    var px = POGLED.panBase ? POGLED.panBase.px : 0.5;
+    var base = (vw - dw) * px;
+    return { min: Math.min(0, vw - dw - base), max: Math.max(0, -base) };
+  }
+  function apply() {
+    var G = geom();
+    pan = Math.min(G.max, Math.max(G.min, pan));
+    /* shift the crop via object-position (transform would move the <img> box and uncover the blurred backdrop) */
+    var b = POGLED.panBase || { px: 0.5, py: 0.5 };
+    if (!pan) { scene.style.objectPosition = (b.px * 100).toFixed(2) + '% ' + (b.py * 100).toFixed(2) + '%'; return; }
+    var iw = scene.naturalWidth || 1280, ih = scene.naturalHeight || 720, vw = window.innerWidth, vh = window.innerHeight;
+    var sc = Math.max(vw / iw, vh / ih), dw = iw * sc;
+    var px = dw > vw ? b.px - pan / (dw - vw) : b.px;
+    scene.style.objectPosition = (px * 100).toFixed(2) + '% ' + (b.py * 100).toFixed(2) + '%';
+  }
+  function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = null; } }
+  function inertia(v) {
+    stopAnim();
+    var last = performance.now();
+    function step(now) {
+      var dt = Math.min(40, now - last); last = now;
+      pan += v * dt; v *= Math.pow(0.94, dt / 16);     /* slow, calm glide */
+      var before = pan; apply();
+      if (pan !== before) v = 0;
+      if (Math.abs(v) > 0.01) anim = requestAnimationFrame(step); else anim = null;
+    }
+    anim = requestAnimationFrame(step);
+  }
+  scene.addEventListener('touchstart', function (e) {
+    if (!phoneMQ.matches || e.touches.length !== 1) { g = null; return; }
+    stopAnim();
+    g = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, pan0: pan, horiz: null, lx: e.touches[0].clientX, lt: performance.now(), v: 0 };
+  }, { passive: true });
+  scene.addEventListener('touchmove', function (e) {
+    if (!g || e.touches.length !== 1) return;
+    var x = e.touches[0].clientX, y = e.touches[0].clientY, dx = x - g.x0, dy = y - g.y0;
+    if (g.horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) g.horiz = Math.abs(dx) > Math.abs(dy) * 1.2;
+    if (!g.horiz) return;
+    var now = performance.now(); if (now > g.lt) { g.v = (x - g.lx) / (now - g.lt); g.lx = x; g.lt = now; }
+    pan = g.pan0 + dx * RATE; apply();
+  }, { passive: true });
+  scene.addEventListener('touchend', function (e) {
+    if (!g) return;
+    var gg = g; g = null;
+    if (!gg.horiz) return;
+    inertia(gg.v * RATE * 6);
+  }, { passive: true });
+  function resetPan() { stopAnim(); pan = 0; apply(); }
+  POGLED.resetPan = resetPan;
+  POGLED.panState = function () { var G = geom(); return { pan: pan, min: G.min, max: G.max }; };
+  window.addEventListener('hashchange', resetPan);
+  window.addEventListener('resize', function () { apply(); });
+})();
+</script>
+<script>
+/* ===== job 9 (11 Dec 2026): one-time hint for the reference tap ===== */
+(function () {
+  var hint = document.getElementById('refHint'); if (!hint) return;
+  var seen = null; try { seen = localStorage.getItem('pogled.refHintSeen'); } catch (e) {}
+  if (seen) return;
+  var touchOnly = false; try { touchOnly = window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)').matches;   /* phone breakpoint */ } catch (e) {}
+  function showHint() {
+    if (touchOnly) {   /* mobile: gentle pulse instead of the tooltip */
+      var ref = document.getElementById('refLabel');
+      ref.classList.add('pulse');
+      try { localStorage.setItem('pogled.refHintSeen', '1'); } catch (e) {}
+      setTimeout(function () { ref.classList.remove('pulse'); }, 5200);
+      return;
+    }
+    hint.hidden = false;
+    if (hint.scrollWidth > hint.clientWidth + 1) { hint.hidden = true; }   /* no room in the bar: the dotted underline is the cue */
+    else requestAnimationFrame(function () { hint.classList.add('show'); });
+    try { localStorage.setItem('pogled.refHintSeen', '1'); } catch (e) {}
+    setTimeout(function () { hint.classList.remove('show'); setTimeout(function () { hint.hidden = true; }, 500); }, 6000);
+  }
+  /* show after the welcome tour is gone */
+  var tries = 0;
+  (function wait() {
+    var tour = document.getElementById('tour');
+    if ((tour && !tour.hidden) && tries++ < 120) { setTimeout(wait, 500); return; }
+    setTimeout(showHint, 800);
+  })();
+  document.getElementById('refLabel').addEventListener('click', function () { hint.classList.remove('show'); hint.hidden = true; });
+})();
+</script>
+<script>
+/* ===== finger-only fix (11 Dec 2026): on phones the corner icons sit top right. When the passage panel is placed at the
+   top (e.g. Ps 131), the icons covered the panel's A-/A+/full-screen/close buttons (already so in the original site, worse
+   with the new "?" button and 44px icons). The panel position is kept; instead the icons move to the free strip just above
+   the bottom navigation, centred, only while they would overlap the panel. ===== */
+(function () {
+  var icons = document.getElementById('icons'), passage = document.getElementById('passage'), timer = document.getElementById('timer');
+  if (!icons || !POGLED.layout) return;
+  var phoneMQ = window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)');
+  function R(el) { var r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }
+  function hit(a, b, pad) { pad = pad || 0; return a.l < b.r + pad && b.l < a.r + pad && a.t < b.b + pad && b.t < a.b + pad; }
+  function visible(el) { return el && !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none'; }
+  function fix() {
+    icons.classList.remove('icons-low'); icons.style.top = ''; icons.style.left = ''; icons.style.right = ''; icons.style.bottom = '';
+    if (!phoneMQ.matches) return;
+    var ic = R(icons);
+    if (visible(passage) && hit(ic, R(passage))) {
+      var nav = POGLED.navRect ? POGLED.navRect() : R(document.getElementById('nav'));
+      var w = ic.r - ic.l, h = ic.b - ic.t, vw = window.innerWidth;
+      var cands = [];
+      var y = Math.round(nav.t - 8 - h);
+      cands.push({ l: Math.round((vw - w) / 2), t: y });
+      cands.push({ l: 10, t: y }, { l: vw - 10 - w, t: y });
+      var blocks = [];
+      if (visible(passage)) blocks.push(R(passage));
+      if (visible(timer) && !timer.classList.contains('joined')) blocks.push(R(timer));
+      blocks.push(nav);
+      for (var i = 0; i < cands.length; i++) {
+        var c = { l: cands[i].l, t: cands[i].t, r: cands[i].l + w, b: cands[i].t + h };
+        if (c.t < 8) continue;
+        if (blocks.some(function (b) { return hit(c, b, 4); })) continue;
+        icons.classList.add('icons-low');
+        icons.style.top = c.t + 'px'; icons.style.bottom = 'auto'; icons.style.left = c.l + 'px'; icons.style.right = 'auto';
+        return;
+      }
+    }
+  }
+  POGLED.afterLayout = function () { try { fix(); } catch (e) {} };
+  window.addEventListener('resize', function () { setTimeout(fix, 50); });
+  setTimeout(fix, 0);
 })();
 </script>
 </body>

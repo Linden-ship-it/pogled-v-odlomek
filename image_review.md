@@ -40,3 +40,16 @@ Florian approved deciding and fixing the images. Originals are in `img/originals
 - **Local edit:** Lk 1,46-56 (large gecko replaced by wall, tiny faint gecko).
 - **Kept after attempts that were not better:** Iz 11,1-9 (2 tries), Ps 126 (1 try), Iz 7,10-14 (1 try).
 - **Not attempted:** Ps 121, Ps 131, Ef 1,3-14, Lk 14,25-33, Mt 1,1-17.
+
+## Update 11 Dec 2026, evening: prompt rules for characters and clothing
+- Shared prompt rules above say "undyed or earth-toned clothing". Florian's palette note (11 Dec 2026) widens this: ordinary people wore dyed wool and linen in browns, blues, reds and greys as well as undyed tones; white linen was for the wealthy, priests and ritual purity. Use realistic period colours, not everyone in white or cream, unless the character sheet says otherwise.
+- Before writing any image prompt, check `characters.md` / `characters.json`: paste the existing canonical block (for Christ, the persona matching his age), or write the full block for a new named character and add it to the sheet first.
+
+## Update 11 Dec 2026, evening: Lk 1,46-56, older Mary
+- Request: Mary (young figure on the left, raised arms, white headscarf) should look mid-to-late teens (about 16–17), not a small child; everything else unchanged.
+- Original kept: `img/originals/lk-1-46-56_pre-older-mary_2026-12-11.jpg`.
+- Try 1 (rejected, `img/rejected/2026-12-11/lk-1-46-56_older-mary_try1.jpg`): only slightly older.
+- Try 2 (chosen, now `img/lk-1-46-56.jpg`): longer, more mature teenage face and neck; same pose, expression, composition.
+- Mary did not move; manifest boxes unchanged. Quiet zones stayed calm (edge/std before → after: 18.26/39.26 → 18.43/40.24; 9.69/8.12 → 10.23/8.5; 25.97/27.05 → 24.76/27.23).
+- Flaws: the whole image was re-rendered, so Elizabeth, Zechariah, robe folds and texture differ slightly; file size about 250 KB → about 456 KB.
+- Before/after: `/workspace/personal/screens/mary_before_after.png`.

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# !!! WARNING (11 Dec 2026, interface batch): do NOT run this build on the current site.
+# index.html in this folder was edited directly (panel resize, note-only footer, chapters/list bands,
+# selector "DVŽ 2 - 5", draggable timer under the panel, help button, idle fade, mobile centre-lock/pan/
+# tap-to-fullscreen, secondary Prošnja, pillar hint, finger-only touch rules). A rebuild regenerates
+# index.html from template_v3.html and would UNDO all of those changes. Update index.html by hand instead.
 """Build the DVŽ site (/workspace/personal/dvz_site/index.html + data.js) from a COPY of the v3 template.
 v3 files are only read, never written. Images stay separate files (img/*.jpg) referenced by manifest.json."""
 import base64, html, json, pathlib, re
@@ -38,8 +43,8 @@ data = {'sessions': [], 'passages': {}, 'manifest': {}}
 # short labels from ../prayer-map/odlomki.md; no label for psalms, letters and prophecies without a place
 PLACES = {'iz-6-1-8': 'Jeruzalem, tempelj', 'lk-9-57-62': 'na poti v Jeruzalem', 'lk-14-25-33': 'na poti',
           'lk-1-5-25': 'Jeruzalem, tempelj', 'lk-1-26-38': 'Nazaret v Galileji', 'iz-7-10-14': 'Jeruzalem',
-          'mt-1-18-25': 'Nazaret (tradicija)', 'lk-1-39-45': 'Ajn Karem (tradicija); »v gričevje, v mesto na Judovem« (Lk 1,39)',
-          'lk-1-46-56': 'Ajn Karem (tradicija)', 'lk-1-57-66': 'Ajn Karem (tradicija)'}
+          'mt-1-18-25': 'Nazaret', 'lk-1-39-45': 'Ajn Karem; »v gričevje, v mesto na Judovem« (Lk 1,39)',
+          'lk-1-46-56': 'Ajn Karem', 'lk-1-57-66': 'Ajn Karem'}
 for s in sessions:
     d = s['meeting'].split('-')
     data['sessions'].append({'id': s['id'], 'label': s['label'], 'date': f"{int(d[2])}. {int(d[1])}. {d[0]}",

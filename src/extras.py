@@ -1,3 +1,8 @@
+# !!! WARNING (11 Dec 2026, interface batch): do NOT run this build on the current site.
+# index.html in this folder was edited directly (panel resize, note-only footer, chapters/list bands,
+# selector "DVŽ 2 - 5", draggable timer under the panel, help button, idle fade, mobile centre-lock/pan/
+# tap-to-fullscreen, secondary Prošnja, pillar hint, finger-only touch rules). A rebuild regenerates
+# index.html from template_v3.html and would UNDO all of those changes. Update index.html by hand instead.
 # Patches applied by build.py after the v3 template + DVŽ navigation (exec'd with build.py's globals: s, rep).
 # 1) phone "fit faces" framing  2) timer never on faces  3) grace + method panel  4) onboarding tour
 # 5) colloquy line when the timer ends  6) accessibility  7) favicon, sceneBg

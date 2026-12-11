@@ -772,5 +772,6 @@
    "file": "img/lk-1-57-66.jpg",
    "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
   }
- }
+ },
+ "guidance": "quiet = calm areas sized for the DEFAULT passage panel (about one third of a PC screen; on phones the panel is nearly full width). The user may make the panel taller with the bottom-right resize handle (height only, up to about 85vh, never over the bottom navigation); enlarging is the user's choice and may cover part of the subject."
 }

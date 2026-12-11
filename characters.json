@@ -1,0 +1,461 @@
+{
+  "title": "Pogled v odlomek character sheet",
+  "created": "2026-12-11",
+  "rule": "Every new image prompt must paste the character's prompt block from this sheet, including clothing.",
+  "shared_base": "First-century Galilean/Judean Jews: olive to olive-brown skin, dark brown to black hair, brown eyes; men shortish hair and short trimmed beard; wool/linen tunics and mantles in period colours: dyed browns, blues, reds and greys plus undyed cream, oatmeal, beige, light brown; white linen for priests, the wealthy and ritual purity; no bright ultramarine Marian blue.",
+  "characters": [
+    {
+      "id": "mary",
+      "name_en": "Mary",
+      "name_sl": "Marija",
+      "appears_in": [
+        "lk-1-26-38",
+        "lk-1-39-45",
+        "mt-1-18-25",
+        "mt-1-1-17",
+        "lk-1-46-56",
+        "iz-7-10-14 (vision of the mother and child)"
+      ],
+      "age": "late teens, about 17-18, \"a bit older than 15-16\"; not a small child",
+      "hair": "dark brown, long, softly wavy, loose under the veil, over the shoulders",
+      "face": "oval, soft youthful face, dark arched brows, large dark brown eyes, small straight nose",
+      "skin": "warm olive",
+      "build": "slender, average height",
+      "clothing": "undyed cream wool mantle pulled over the head as a veil; long loose undyed oatmeal or cream tunic with wide sleeves; no sash or belt; simple leather sandals or barefoot",
+      "signature": "cream veil with the soft-blue woven border",
+      "reference_images": [
+        "img/lk-1-39-45.jpg",
+        "img/lk-1-26-38.jpg",
+        "img/lk-1-46-56.jpg"
+      ],
+      "rule_source": "Florian 11 Dec 2026: late teens, about 17-18, a bit older than 15-16, so adult women feel comfortable relating to her",
+      "prompt_block": "Mary, a young Jewish woman in her late teens (about 17-18), a bit older than 15-16, not a child: oval, soft youthful face with dark arched eyebrows, large dark brown eyes and a small straight nose, warm olive skin, long softly wavy dark brown hair loose under her veil and falling over her shoulders, slender build; wearing an undyed cream wool mantle pulled over her head as a veil, and a long loose undyed oatmeal or cream tunic with wide sleeves; no sash or belt; her one recognizable detail: a narrow woven border, about two fingers wide, along the front edge of her cream veil where it frames her face, in soft muted dusty-blue thread with a small repeating diamond-and-dot pattern; no blue mantle.",
+      "palette": "undyed cream veil-mantle, undyed oatmeal or cream tunic, soft muted dusty-blue thread in the veil border (rust sash removed 11 Dec 2026)",
+      "age_status": "provisional: Florian may consult his spiritual director, p. Janez, about Mary's age before it is final (11 Dec 2026)",
+      "recognizable_detail": "a narrow woven border, about two fingers wide, along the front edge of her cream veil where it frames her face, in soft muted dusty-blue thread with a small repeating diamond-and-dot pattern"
+    },
+    {
+      "id": "elizabeth",
+      "name_en": "Elizabeth",
+      "name_sl": "Elizabeta",
+      "appears_in": [
+        "lk-1-39-45",
+        "lk-1-46-56",
+        "lk-1-57-66"
+      ],
+      "age": "about 45-55",
+      "hair": "dark hair strongly streaked with grey, grey at temples and forehead, loosely tied back",
+      "face": "round, full, warm face with laugh lines, kind dark eyes",
+      "skin": "warm olive, slightly weathered",
+      "build": "full, sturdy, motherly; pregnant in lk-1-39-45 and lk-1-46-56",
+      "clothing": "off-white linen headscarf; cream shawl over the shoulders; rust-brown terracotta wool mantle; cream dress with fine vertical stripes; rust sash",
+      "signature": "grey-streaked temples, rust mantle with cream shoulder shawl",
+      "reference_images": [
+        "img/originals/lk-1-46-56_pre-older-mary_2026-12-11.jpg",
+        "img/lk-1-39-45.jpg"
+      ],
+      "rule_source": "Florian: unify to the older Magnificat look",
+      "prompt_block": "Elizabeth, a Jewish woman of about 45-55, clearly older than Mary: round, full, warm face with laugh lines around the eyes and mouth, kind dark eyes, warm olive skin slightly weathered, dark hair strongly streaked with grey at the temples and forehead, loosely tied back; full, sturdy, motherly build; wearing an off-white linen headscarf over her hair, a cream shawl draped loosely over her shoulders, a rust-brown terracotta wool mantle, and a cream dress with fine vertical stripes tied with a rust sash.",
+      "palette": "rust-brown/terracotta mantle, cream shawl and striped dress, off-white headscarf (kept)"
+    },
+    {
+      "id": "zechariah",
+      "name_en": "Zechariah",
+      "name_sl": "Zaharija",
+      "appears_in": [
+        "lk-1-5-25",
+        "lk-1-46-56",
+        "lk-1-57-66"
+      ],
+      "age": "older priest, about 70",
+      "hair": "white, wavy, medium length to the collar, showing at the sides and back under the head wrap",
+      "face": "long narrow face with a high forehead, lined brow and deep smile lines, straight prominent nose, kind eyes; long full white beard reaching the upper chest, white moustache",
+      "skin": "warm olive, lined",
+      "build": "slim, slightly stooped, average height",
+      "clothing": "always an off-white linen head wrap; Temple (lk-1-5-25): plain white linen priestly vestments with a brown sash; at home (lk-1-46-56, lk-1-57-66): undyed cream or oatmeal tunic under a brown or muted blue-grey wool mantle",
+      "signature": "long white beard, off-white head wrap",
+      "reference_images": [
+        "img/lk-1-5-25.jpg"
+      ],
+      "prompt_block": "Zechariah, an older Jewish priest of about 70: long narrow face with a high forehead, lined brow and deep smile lines, straight prominent nose and kind eyes, long full white beard reaching the upper chest and a white moustache, white wavy hair of medium length to the collar showing under his head wrap, warm olive lined skin, slim slightly stooped build of average height; always wearing the same off-white cream linen head covering as in the Temple image: a cloth wrapped closely around the head like a low rounded turban-cap, smooth on top with soft folds and a rolled edge across the forehead and above the ears, with white wavy hair showing below it at the sides and back; in the Temple wearing plain white linen priestly vestments with a brown sash, at home wearing an undyed cream or oatmeal tunic under a brown or muted blue-grey wool mantle; a well-kept, prosperous priestly household: slightly finer, softly finished wool and linen, a narrow woven border in muted ochre-brown along the edges of his mantle or vestments, and well-kept, good-quality brown leather sandals.",
+      "head_wrap": "Canonical head covering from the Temple image lk-1-5-25: an off-white/cream linen cloth wrapped closely around the head like a low, rounded turban-cap, smooth on top with a few soft folds, a rolled lower edge across the forehead and above the ears, covering the crown and back of the head; white wavy hair showing below it at the sides and back down to the collar. Not a tall mitre, not a hood. Same covering in the Temple and at home.",
+      "clothing_variants": {
+        "temple": "plain white linen priestly vestments with a brown sash, slightly finer fabric, narrow woven border in muted ochre-brown along the edges",
+        "home": "undyed cream or oatmeal tunic under a brown or muted blue-grey wool mantle with a narrow woven border in muted ochre-brown along the edges"
+      },
+      "palette": "Temple: white linen priestly vestments (allowed exception: priests); at home: brown or muted blue-grey wool mantle over undyed cream/oatmeal tunic; off-white head wrap",
+      "beard": "one fixed length: long, full white beard reaching the upper chest, with a white moustache",
+      "recognizable_detail": "slightly finer, softly finished wool and linen; a narrow woven border in muted ochre-brown along the edges of his mantle (at home) or of his priestly vestments (in the Temple); well-kept, good-quality brown leather sandals",
+      "household": "He and Elizabeth read as a nicer household: slightly finer fabric, well-kept sandals, modest good-quality trim. Beard, turban-cap and colours unchanged."
+    },
+    {
+      "id": "joseph",
+      "name_en": "Joseph",
+      "name_sl": "Jožef",
+      "appears_in": [
+        "mt-1-18-25",
+        "mt-1-1-17"
+      ],
+      "age": "about 25-30",
+      "hair": "dark brown, curly, short to medium, full on top",
+      "face": "oval, neat short dark beard and moustache, straight nose, gentle dark eyes",
+      "skin": "warm olive-brown",
+      "build": "lean, strong, average height",
+      "clothing": "muted blue-grey wool long-sleeved tunic; sleeveless earth-brown/tan wool outer garment; a wrapped brown cloth sash tied at the waist with the ends hanging down, worn over the blue-grey tunic (Florian, 11 Dec 2026: the brown cloth-sash version, not a leather belt); barefoot at home",
+      "signature": "brown sleeveless outer garment over a blue-grey tunic, curly hair, wooden carpenter's square at his sash",
+      "reference_images": [
+        "img/mt-1-18-25.jpg",
+        "img/mt-1-1-17.jpg"
+      ],
+      "prompt_block": "Joseph, a Jewish carpenter of about 25-30: oval face with a neat short dark beard and moustache, straight nose and gentle dark eyes, warm olive-brown skin, dark brown curly hair, short to medium and full on top, lean strong build of average height; wearing a muted blue-grey wool long-sleeved tunic under a sleeveless earth-brown tan wool outer garment, with a wrapped brown cloth sash tied at the waist with the ends hanging down, worn over the blue-grey tunic; his one recognizable detail: a small wooden carpenter's square, an L-shaped tool of plain light-brown wood with two flat arms joined at a right angle, tucked behind his brown cloth sash at the hip, about halfway hidden, with one arm of the L going down under the sash, so it looks naturally carried, not floating on top, the visible part of the square with rough measurement markings etched or carved into the wood as simple evenly spaced notches; barefoot at home.",
+      "palette": "muted blue-grey wool tunic, earth-brown/tan wool outer garment, brown sash (changed 11 Dec 2026 from cream tunic)",
+      "recognizable_detail": "small wooden carpenter's square, an L-shaped tool of plain light-brown wood, tucked behind his brown cloth sash at the hip, about halfway hidden, with one arm of the L going down under the sash, so it looks naturally carried, not floating on top; or held in one hand; the visible part has rough measurement markings etched or carved into the wood as simple evenly spaced notches or lines (Florian, 11 Dec 2026)"
+    },
+    {
+      "id": "isaiah",
+      "name_en": "Isaiah",
+      "name_sl": "Izaija",
+      "appears_in": [
+        "iz-6-1-8",
+        "iz-7-10-14"
+      ],
+      "age": "about 35-40",
+      "hair": "dark brown, thick, wavy, medium length to collar/shoulders, no grey",
+      "face": "longish face, straight prominent nose, full but trimmed dark beard and moustache",
+      "skin": "olive-brown",
+      "build": "lean, average height",
+      "clothing": "loose undyed beige/light oatmeal wool robe, wide sleeves, V-neck, brown sash; bareheaded",
+      "signature": "wavy shoulder-length dark hair, plain beige robe",
+      "reference_images": [
+        "img/iz-7-10-14.jpg",
+        "img/iz-6-1-8.jpg"
+      ],
+      "rule_source": "Florian: keep his current consistent look",
+      "prompt_block": "Isaiah the prophet, a Jewish man of about 35-40: longish face with a straight prominent nose, full but trimmed dark beard and moustache, earnest dark eyes, olive-brown skin, thick wavy dark brown hair of medium length reaching the collar and shoulders, no grey, lean build; wearing a loose undyed beige light-oatmeal wool robe with wide sleeves and a V-neck, tied with a brown sash; bareheaded.",
+      "palette": "undyed beige/light oatmeal robe, brown sash (kept: Florian wants his current look; natural undyed tones are fine)"
+    },
+    {
+      "id": "gabriel",
+      "name_en": "Angel Gabriel",
+      "name_sl": "angel Gabrijel",
+      "appears_in": [
+        "lk-1-5-25",
+        "lk-1-26-38",
+        "mt-1-18-25 (unnamed angel of the Lord)"
+      ],
+      "age": "appears about 20-25",
+      "hair": "light brown / honey-brown, softly wavy, chin to collar length",
+      "face": "gentle youthful clean-shaven face, calm kind expression",
+      "skin": "light warm olive, softly lit",
+      "build": "tall, slender",
+      "clothing": "long flowing off-white/cream robe with wide sleeves; a woven gold-thread sash at the waist, made of gold threads woven into a narrow band (not solid metal, not plate), that softly catches the light; over the robe, an open white over-coat (mantle) with wide sleeves, with a thin golden lining showing on the sleeve cuffs and along the bottom hem; restrained gold, not flashy; large soft white feathered wings",
+      "signature": "honey-brown wavy hair, white wings",
+      "reference_images": [
+        "img/lk-1-26-38.jpg"
+      ],
+      "prompt_block": "The angel Gabriel, appearing as a gentle young man of about 20-25: youthful clean-shaven face with a calm kind expression, light warm olive skin softly lit, light brown honey-brown softly wavy hair to the chin and collar, no beard, tall slender build; wearing a long flowing off-white cream robe with wide sleeves, with a woven gold-thread sash at the waist, made of gold threads woven into a narrow band (not solid metal, not plate), that softly catches the light; over the robe, an open white over-coat (mantle) with wide sleeves, with a thin golden lining showing on the sleeve cuffs and along the bottom hem; restrained gold, not flashy, and large soft white feathered wings.",
+      "palette": "luminous off-white/cream robe, white wings (kept: angel, not ordinary clothing)",
+      "recognizable_detail": "the woven gold-thread sash at the waist plus the gold-lined edges of his open white over-coat (thin golden lining on the sleeve cuffs and along the bottom hem) (Florian's choice, 11 Dec 2026: an exception to the one-detail rule)"
+    },
+    {
+      "id": "christ_infant",
+      "name_en": "Christ as a baby or newborn",
+      "name_sl": "Kristus kot dojenček / novorojenček",
+      "appears_in": [
+        "mt-1-1-17"
+      ],
+      "age": "newborn",
+      "hair": "fine, dark, softly wavy wisps at the forehead and crown (aged down from the adult's dark-brown loose waves)",
+      "face": "tiny newborn face with the adult's brow shape and eye line, eyes often closed",
+      "skin": "warm olive",
+      "build": "tiny newborn",
+      "clothing": "undyed cream linen swaddling cloth",
+      "signature": "",
+      "reference_images": [
+        "img/mt-1-1-17.jpg"
+      ],
+      "prompt_block": "Christ as a newborn (persona christ_infant): a tiny newborn baby with fine, dark, softly wavy wisps of hair at the forehead and crown, warm olive skin, a tiny newborn face with the adult Christ's brow shape and eye line, wrapped snugly in an undyed cream linen swaddling cloth.",
+      "persona_of": "christ",
+      "status": "in use",
+      "palette": "undyed cream linen swaddling (kept)"
+    },
+    {
+      "id": "christ_child",
+      "name_en": "Christ as a toddler or young child",
+      "name_sl": "Kristus kot malček / majhen otrok",
+      "persona_of": "christ",
+      "status": "defined, not yet used",
+      "appears_in": [],
+      "age": "toddler or young child, about 2-5",
+      "hair": "the same dark-brown loose S-waves and the same soft, slightly off-centre part as the adult, only shorter (ear to jaw length) and a touch lighter; not frizzy or tight curls sticking out",
+      "face": "the adult's eye shape, brows and nose line, softened into child roundness: round, soft child face with full cheeks",
+      "skin": "warm olive",
+      "build": "small, sturdy toddler build, short legs",
+      "clothing": "simple knee-length tunic of muted madder-brown/russet wool with short sleeves, narrow undyed cord belt; barefoot or small leather sandals",
+      "signature": "",
+      "reference_images": [],
+      "prompt_block": "Christ as a toddler or young child (persona christ_child), about 2-5 years old: the adult Christ's eye shape, brows and nose line, softened into child roundness, with a round, soft child face and full cheeks, warm olive skin, the same dark-brown loose S-waves and the same soft, slightly off-centre part as the adult, only shorter, ear to jaw length, and a touch lighter, not frizzy or tight curls sticking out, small sturdy toddler build; wearing a simple knee-length tunic of muted madder-brown russet wool with short sleeves and a narrow undyed cord belt, barefoot or in small leather sandals.",
+      "palette": "muted madder-brown/russet wool tunic, undyed cord belt (period dyed colour)"
+    },
+    {
+      "id": "christ_adult",
+      "name_en": "Christ as an adult",
+      "name_sl": "Kristus kot odrasel",
+      "appears_in": [
+        "lk-9-57-62",
+        "lk-14-25-33"
+      ],
+      "age": "about 30",
+      "hair": "dark brown, medium-thick, loose natural S-shaped waves and soft curls, fuller toward the ends; soft slightly off-centre part; falls on both sides covering the tops of the ears and frames the face with loose waves beside the temples and cheeks; at the sides the ends reach the jawline to the base of the neck, at the back they rest on the nape and end just above the shoulders, never touching or passing the shoulders (in the style of Jesus, played by Jonathan Roumie, in \"The Chosen\", slightly shorter)",
+      "face": "oval, full but neatly trimmed dark brown beard joined to a full moustache, following the jaw and chin, about a finger to two fingers long below the chin, warm dark eyes",
+      "skin": "olive-brown",
+      "build": "lean, average height (~1.66 m)",
+      "clothing": "undyed cream tunic; cream mantle with thin vertical brown stripes; brown sash; leather sandals",
+      "signature": "striped cream mantle",
+      "reference_images": [
+        "img/lk-9-57-62.jpg",
+        "img/lk-14-25-33.jpg"
+      ],
+      "prompt_block": "Christ as an adult (persona christ_adult), a Jewish man of about 30: oval face with a full but neatly trimmed dark brown beard joined to a full moustache, following the jaw and chin and about a finger to two fingers long below the chin, warm dark eyes, olive-brown skin, dark brown hair with loose natural S-shaped waves and soft curls, a soft slightly off-centre part, falling on both sides and covering the tops of the ears, framing the face with loose waves beside the temples and cheeks, reaching the jawline to the base of the neck at the sides and resting on the nape at the back, ending just above the shoulders and never touching them, lean build of average height; wearing an undyed cream tunic, a cream mantle with thin vertical brown stripes over his shoulders, a brown sash and leather sandals.",
+      "persona_of": "christ",
+      "status": "in use",
+      "palette": "undyed cream tunic and cream mantle with brown stripes (kept: current consistent look)",
+      "official_portrait": "characters/portraits/christ_adult.jpg: the shorter-haired version (hair ending just above the shoulders), official adult Christ portrait (11 Dec 2026)",
+      "retired_portraits": [
+        "/workspace/personal/characters_work/portraits/christ_adult_v4_past-shoulders.jpg (past-the-shoulders hair, retired 11 Dec 2026)"
+      ]
+    },
+    {
+      "id": "infant_john",
+      "name_en": "Infant John",
+      "name_sl": "novorojeni Janez",
+      "appears_in": [
+        "lk-1-57-66"
+      ],
+      "age": "newborn",
+      "hair": "fine dark hair",
+      "face": "newborn",
+      "skin": "warm olive",
+      "build": "tiny newborn",
+      "clothing": "off-white linen cloth",
+      "signature": "",
+      "reference_images": [
+        "img/lk-1-57-66.jpg"
+      ],
+      "prompt_block": "The newborn John: a tiny newborn baby with fine dark hair and warm olive skin, wrapped in an off-white linen cloth.",
+      "palette": "off-white linen cloth (kept)"
+    }
+  ],
+  "audit": [
+    {
+      "image": "ps-121.jpg",
+      "figures": [],
+      "deviations": "no tracked figure",
+      "regenerate": "no"
+    },
+    {
+      "image": "ps-126.jpg",
+      "figures": [],
+      "deviations": "no tracked figure",
+      "regenerate": "no"
+    },
+    {
+      "image": "ps-131.jpg",
+      "figures": [],
+      "deviations": "no tracked figure",
+      "regenerate": "no"
+    },
+    {
+      "image": "ef-1-3-14.jpg",
+      "figures": [],
+      "deviations": "unnamed reader, not identified",
+      "regenerate": "no"
+    },
+    {
+      "image": "ef-3-14-21.jpg",
+      "figures": [
+        "paul"
+      ],
+      "deviations": "only appearance of Paul",
+      "regenerate": "no"
+    },
+    {
+      "image": "flp-3-7-16.jpg",
+      "figures": [],
+      "deviations": "no tracked figure",
+      "regenerate": "no"
+    },
+    {
+      "image": "kol-1-9-23.jpg",
+      "figures": [],
+      "deviations": "unnamed reader, not identified",
+      "regenerate": "no"
+    },
+    {
+      "image": "iz-6-1-8.jpg",
+      "figures": [
+        "isaiah"
+      ],
+      "deviations": "matches",
+      "regenerate": "no"
+    },
+    {
+      "image": "lk-9-57-62.jpg",
+      "figures": [
+        "christ_adult"
+      ],
+      "deviations": "matches",
+      "regenerate": "no"
+    },
+    {
+      "image": "lk-14-25-33.jpg",
+      "figures": [
+        "christ_adult"
+      ],
+      "deviations": "matches; hair slightly curlier",
+      "regenerate": "no"
+    },
+    {
+      "image": "mt-1-1-17.jpg",
+      "figures": [
+        "joseph",
+        "mary",
+        "christ_infant"
+      ],
+      "deviations": "Mary reads about 13-15 and paler than warm olive; Joseph matches (sheet age now late teens, about 17-18)",
+      "regenerate": "yes",
+      "palette_note": "Joseph's tunic is cream in the image; the sheet now gives him a blue-grey tunic for future prompts only"
+    },
+    {
+      "image": "lk-1-5-25.jpg",
+      "figures": [
+        "zechariah",
+        "gabriel"
+      ],
+      "deviations": "Zechariah ok (reference look); Gabriel lighter/fairer skin and longish hair",
+      "regenerate": "minor",
+      "zechariah": "ok"
+    },
+    {
+      "image": "lk-1-26-38.jpg",
+      "figures": [
+        "mary",
+        "gabriel"
+      ],
+      "deviations": "both match",
+      "regenerate": "no"
+    },
+    {
+      "image": "iz-7-10-14.jpg",
+      "figures": [
+        "isaiah",
+        "mary (vision)"
+      ],
+      "deviations": "Isaiah matches; vision mother pale European-looking, older than 16-17",
+      "regenerate": "minor"
+    },
+    {
+      "image": "mt-1-18-25.jpg",
+      "figures": [
+        "joseph",
+        "gabriel (unnamed angel)",
+        "mary"
+      ],
+      "deviations": "Joseph and Mary match; angel curly-haired, no visible wings",
+      "regenerate": "minor",
+      "palette_note": "Joseph's tunic is cream in the image; the sheet now gives him a blue-grey tunic for future prompts only"
+    },
+    {
+      "image": "lk-1-39-45.jpg",
+      "figures": [
+        "mary",
+        "elizabeth"
+      ],
+      "deviations": "both match",
+      "regenerate": "no"
+    },
+    {
+      "image": "lk-1-46-56.jpg",
+      "figures": [
+        "mary",
+        "elizabeth",
+        "zechariah"
+      ],
+      "deviations": "Elizabeth matches; Zechariah REDO (strict re-audit: shorter, greyer beard, rounder face, looks younger than about 70; same in the older-Mary version and the saved original); Mary older-Mary edit done by parallel job",
+      "regenerate": "yes",
+      "zechariah": "redo"
+    },
+    {
+      "image": "iz-11-1-9.jpg",
+      "figures": [],
+      "deviations": "children not identified as tracked figures (?)",
+      "regenerate": "no"
+    },
+    {
+      "image": "lk-1-57-66.jpg",
+      "figures": [
+        "elizabeth",
+        "infant_john",
+        "zechariah"
+      ],
+      "deviations": "Elizabeth looks about 30-35 with dark ungreyed hair; Zechariah REDO (strict re-audit: no head wrap, shorter rounded beard, broader face, fuller wavy grey hair)",
+      "regenerate": "yes",
+      "zechariah": "redo"
+    }
+  ],
+  "new_character_rule": "The first time a new named character appears in a passage, the image prompt must contain a full visual description: age, hair, face, build and clothing (with colours). Save that description to the character sheet, in both characters.md and characters.json, as that character's canonical prompt block. Every later image must reuse the same block verbatim or near-verbatim, so viewers can follow the character across pictures, like a film or cartoon character.",
+  "checklist_before_prompt": [
+    "Open the character sheet (characters.md / characters.json).",
+    "If the character exists, paste its canonical prompt block (for Christ, the block of the persona matching his age).",
+    "If it does not exist, write the full block (age, hair, face, build, clothing and colours) and add it to the sheet first, in both md and json.",
+    "Check clothing against the palette note and the character's own palette."
+  ],
+  "palette_note": "In 1st-century Judea clothing was not only white. Ordinary people wore dyed wool and linen in browns, blues, reds and greys, plus undyed natural tones. White linen was typical for the wealthy, for priests and for ritual purity. Future prompts should use realistic period colours instead of putting everyone in white or cream robes, unless a character's sheet says otherwise (e.g. Zechariah's white priestly vestments in the Temple). Natural undyed tones are fine; keep loved looks such as Mary's oatmeal tunic with the rust sash and her cream veil. Ordinary neighbours and crowds: a mix of dyed colours.",
+  "christ_personas": {
+    "ids": [
+      "christ_infant",
+      "christ_child",
+      "christ_adult"
+    ],
+    "rule": "Christ has three separate personas: christ_infant (baby or newborn), christ_child (toddler or young child, about 2-5) and christ_adult (about 30). They look different and must never be mixed. Every future prompt reuses, word for word, the persona block matching his age in that passage.",
+    "legacy_ids": {
+      "infant_jesus": "christ_infant",
+      "jesus_adult": "christ_adult"
+    },
+    "same_face_across_ages_rule": "Christ's adult portrait (characters/portraits/christ_adult.jpg) is the master. The child and the newborn are aged down from the adult, so all three ages read as the same person, like an anime character sheet: the same eye shape, brow shape and nose line, softened into baby or child roundness, and the same dark-brown loose S-waves and soft, slightly off-centre part, shorter and finer at younger ages. Never frizzy or tight curls sticking out."
+  },
+  "unnamed_groups": {
+    "ordinary_neighbours_and_crowds": "mix of dyed period colours: brown, muted blue or blue-grey, madder red or russet, grey, with undyed cream and oatmeal; not everyone in white or cream"
+  },
+  "zechariah_strict_audit": {
+    "compare_image": "/workspace/personal/characters_work/zechariah_compare.jpg",
+    "results": [
+      {
+        "image": "lk-1-5-25.jpg",
+        "verdict": "ok",
+        "notes": "reference: about 70, long full white beard to upper chest, long narrow face, head wrap, slim"
+      },
+      {
+        "image": "lk-1-46-56.jpg (older-Mary version, current)",
+        "verdict": "redo",
+        "notes": "about 60-65, shorter rounded white-grey beard, rounder face with fuller cheeks"
+      },
+      {
+        "image": "img/originals/lk-1-46-56_pre-older-mary_2026-12-11.jpg",
+        "verdict": "redo",
+        "notes": "same Zechariah as the current version"
+      },
+      {
+        "image": "lk-1-57-66.jpg",
+        "verdict": "redo",
+        "notes": "no head wrap, shorter rounded grey-white beard, broader face, fuller wavy grey hair"
+      }
+    ],
+    "redo": [
+      "lk-1-46-56.jpg",
+      "lk-1-57-66.jpg"
+    ]
+  },
+  "updated": "2026-12-11",
+  "recognizable_detail_rule": "Each main character gets ONE recognizable detail (a fixed costume detail that makes them recognizable at a glance). Keep every flourish restrained. Secondary male figures should vary slightly in tunic length, fabric weight or trim, instead of all wearing identical robes."
+}
