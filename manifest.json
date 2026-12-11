@@ -258,120 +258,125 @@
    "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
   },
   "iz-6-1-8": {
-   "alt": "Izaija kleči v svetišču, polnem dima; nad prestolom je samo svetloba, iz nje teče rob oblačila, nad njim serafa",
+   "alt": "Izaija kleči v svetišču, polnem dima; ognjeni seraf z žarečim ogljem v kleščah se dotakne njegovih ustnic",
    "subject": {
-    "x": 33,
-    "y": 50,
+    "x": 30,
+    "y": 45,
     "w": 30,
-    "h": 46
+    "h": 55
    },
    "faces": {
-    "x": 40,
-    "y": 54,
-    "w": 10,
-    "h": 10
-   },
-   "keep": [
-    {
-     "x": 44,
-     "y": 0,
-     "w": 42,
-     "h": 44
-    }
-   ],
-   "quiet": [
-    {
-     "x": 0,
-     "y": 0,
-     "w": 33,
-     "h": 52,
-     "anchor": "tl"
-    },
-    {
-     "x": 0,
-     "y": 58,
-     "w": 32,
-     "h": 42,
-     "anchor": "bl"
-    }
-   ],
-   "file": "img/iz-6-1-8.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
-  },
-  "lk-9-57-62": {
-   "alt": "Jezus hodi po poti z mladeničem in se obrne k njemu; v daljavi orač z volom, majhna lisica v skalah",
-   "subject": {
-    "x": 25,
-    "y": 26,
-    "w": 31,
-    "h": 72
-   },
-   "faces": {
-    "x": 32,
-    "y": 27,
-    "w": 17,
-    "h": 13
-   },
-   "keep": [
-    {
-     "x": 62,
-     "y": 37,
-     "w": 13,
-     "h": 13
-    },
-    {
-     "x": 67,
-     "y": 81,
-     "w": 7,
-     "h": 8
-    }
-   ],
-   "quiet": [
-    {
-     "x": 0,
-     "y": 0,
-     "w": 50,
-     "h": 25,
-     "anchor": "tl"
-    },
-    {
-     "x": 0,
-     "y": 72,
-     "w": 24,
-     "h": 28,
-     "anchor": "bl"
-    },
-    {
-     "x": 58,
-     "y": 48,
-     "w": 42,
-     "h": 30,
-     "anchor": "tr"
-    }
-   ],
-   "file": "img/lk-9-57-62.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
-  },
-  "lk-14-25-33": {
-   "alt": "Jezus se na poti obrne k veliki množici; na griču stoji nedokončan stolp",
-   "subject": {
-    "x": 36,
-    "y": 28,
-    "w": 28,
-    "h": 72
-   },
-   "faces": {
-    "x": 47,
-    "y": 30,
-    "w": 10,
+    "x": 38,
+    "y": 46,
+    "w": 9,
     "h": 14
    },
    "keep": [
     {
+     "x": 46,
+     "y": 0,
+     "w": 54,
+     "h": 80
+    },
+    {
+     "x": 65,
+     "y": 82,
+     "w": 22,
+     "h": 18
+    }
+   ],
+   "quiet": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 36,
+     "h": 46,
+     "anchor": "tl"
+    },
+    {
+     "x": 0,
+     "y": 60,
+     "w": 28,
+     "h": 40,
+     "anchor": "bl"
+    }
+   ],
+   "file": "img/iz-6-1-8.jpg",
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+  },
+  "lk-9-57-62": {
+   "alt": "Jezus hodi po poti proti Jeruzalemu in se obrne k mladeniču ob sebi; v daljavi orač z volom gleda nazaj, v skalah lisica in gnezdo",
+   "subject": {
+    "x": 10,
+    "y": 25,
+    "w": 45,
+    "h": 75
+   },
+   "faces": {
+    "x": 14,
+    "y": 26,
+    "w": 35,
+    "h": 16
+   },
+   "keep": [
+    {
+     "x": 58,
+     "y": 35,
+     "w": 17,
+     "h": 17
+    },
+    {
+     "x": 66,
+     "y": 82,
+     "w": 6,
+     "h": 7
+    },
+    {
+     "x": 64,
+     "y": 66,
+     "w": 7,
+     "h": 6
+    }
+   ],
+   "quiet": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 48,
+     "h": 30,
+     "anchor": "tl"
+    },
+    {
+     "x": 72,
+     "y": 55,
+     "w": 28,
+     "h": 45,
+     "anchor": "br"
+    }
+   ],
+   "file": "img/lk-9-57-62.jpg",
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+  },
+  "lk-14-25-33": {
+   "alt": "Jezus se na poti obrne k veliki množici, ki gre za njim; na griču stoji začet, nedokončan stolp z odrom",
+   "subject": {
+    "x": 37,
+    "y": 30,
+    "w": 55,
+    "h": 70
+   },
+   "faces": {
+    "x": 48,
+    "y": 30,
+    "w": 40,
+    "h": 25
+   },
+   "keep": [
+    {
      "x": 68,
-     "y": 2,
-     "w": 18,
-     "h": 24
+     "y": 3,
+     "w": 17,
+     "h": 25
     }
    ],
    "quiet": [
@@ -379,153 +384,166 @@
      "x": 0,
      "y": 0,
      "w": 62,
-     "h": 24,
+     "h": 26,
      "anchor": "tl"
     },
     {
      "x": 0,
-     "y": 75,
+     "y": 80,
      "w": 36,
-     "h": 25,
+     "h": 20,
      "anchor": "bl"
     }
    ],
    "file": "img/lk-14-25-33.jpg",
-   "status": "generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md"
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
   },
   "mt-1-1-17": {
-   "alt": "Jožef drži novorojenega Jezusa, Marija ob njem; na večernem nebu bleda vrsta prednikov",
-   "subject": {
-    "x": 40,
-    "y": 32,
-    "w": 46,
-    "h": 68
-   },
-   "faces": {
-    "x": 54,
-    "y": 35,
-    "w": 24,
-    "h": 22
-   },
-   "keep": [
-    {
-     "x": 10,
-     "y": 3,
-     "w": 85,
-     "h": 36
-    }
-   ],
-   "quiet": [
-    {
-     "x": 0,
-     "y": 44,
-     "w": 30,
-     "h": 30,
-     "anchor": "tl"
-    },
-    {
-     "x": 0,
-     "y": 70,
-     "w": 40,
-     "h": 30,
-     "anchor": "bl"
-    }
-   ],
-   "file": "img/mt-1-1-17.jpg",
-   "status": "generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md"
-  },
-  "lk-1-5-25": {
-   "alt": "Zaharija se v svetišču ob zlatem kadilnem oltarju prestraši angela; zunaj moli množica",
+   "alt": "Jožef drži novorojenega Jezusa, Marija se sklanja k njemu; za njima kot bled spomin vrsta prednikov",
    "subject": {
     "x": 29,
-    "y": 8,
-    "w": 71,
-    "h": 92
+    "y": 13,
+    "w": 60,
+    "h": 87
    },
    "faces": {
-    "x": 41,
-    "y": 10,
-    "w": 44,
-    "h": 28
+    "x": 50,
+    "y": 15,
+    "w": 27,
+    "h": 42
    },
    "keep": [
     {
-     "x": 49,
-     "y": 64,
-     "w": 28,
-     "h": 36
-    },
-    {
-     "x": 12,
-     "y": 40,
-     "w": 16,
-     "h": 33
+     "x": 68,
+     "y": 5,
+     "w": 32,
+     "h": 40
     }
    ],
    "quiet": [
     {
      "x": 0,
      "y": 0,
-     "w": 29,
-     "h": 38,
+     "w": 28,
+     "h": 48,
      "anchor": "tl"
     },
     {
      "x": 0,
-     "y": 80,
+     "y": 52,
      "w": 28,
-     "h": 20,
+     "h": 48,
      "anchor": "bl"
     }
    ],
-   "file": "img/lk-1-5-25.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
+   "file": "img/mt-1-1-17.jpg",
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
   },
-  "lk-1-26-38": {
-   "alt": "Marija kleči na rogoznici z volno in vretenom, angel Gabriel ji spregovori v preprosti hiši v Nazaretu",
+  "lk-1-5-25": {
+   "alt": "Zaharija se v svetišču ob kadilnem oltarju prestraši, angel Gabriel ga mirno nagovori; skozi vrata moli ljudstvo",
    "subject": {
-    "x": 44,
-    "y": 15,
-    "w": 56,
-    "h": 85
+    "x": 26,
+    "y": 6,
+    "w": 74,
+    "h": 94
    },
    "faces": {
-    "x": 56,
-    "y": 22,
-    "w": 30,
-    "h": 32
+    "x": 29,
+    "y": 7,
+    "w": 54,
+    "h": 34
+   },
+   "keep": [
+    {
+     "x": 42,
+     "y": 66,
+     "w": 31,
+     "h": 34
+    },
+    {
+     "x": 0,
+     "y": 48,
+     "w": 11,
+     "h": 42
+    },
+    {
+     "x": 12,
+     "y": 44,
+     "w": 8,
+     "h": 28
+    }
+   ],
+   "quiet": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 27,
+     "h": 44,
+     "anchor": "tl"
+    },
+    {
+     "x": 38,
+     "y": 0,
+     "w": 30,
+     "h": 30,
+     "anchor": "tl"
+    }
+   ],
+   "file": "img/lk-1-5-25.jpg",
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
+  },
+  "lk-1-26-38": {
+   "alt": "Marija kleči na rogoznici z vretenom in košaro volne, angel Gabriel ji spregovori v preprosti hiši v Nazaretu",
+   "subject": {
+    "x": 32,
+    "y": 4,
+    "w": 68,
+    "h": 96
+   },
+   "faces": {
+    "x": 48,
+    "y": 4,
+    "w": 34,
+    "h": 52
    },
    "keep": [],
    "quiet": [
     {
      "x": 0,
      "y": 0,
-     "w": 40,
-     "h": 66,
+     "w": 37,
+     "h": 62,
      "anchor": "tl"
+    },
+    {
+     "x": 0,
+     "y": 62,
+     "w": 22,
+     "h": 38,
+     "anchor": "bl"
     }
    ],
    "file": "img/lk-1-26-38.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
   },
   "iz-7-10-14": {
-   "alt": "Izaija govori kralju Ahazu ob vodovodu pred Jeruzalemom; kralj prekriža roke",
+   "alt": "Izaija ob vodovodu pred Jeruzalemom ponuja kralju Ahazu znamenje, kralj prekriža roke; na nebu bled odsev mlade matere z otrokom",
    "subject": {
-    "x": 10,
-    "y": 15,
-    "w": 80,
-    "h": 85
+    "x": 39,
+    "y": 36,
+    "w": 61,
+    "h": 64
    },
    "faces": {
-    "x": 20,
-    "y": 17,
-    "w": 58,
-    "h": 26
+    "x": 41,
+    "y": 36,
+    "w": 57,
+    "h": 20
    },
    "keep": [
     {
-     "x": 35,
-     "y": 0,
+     "x": 61,
+     "y": 1,
      "w": 18,
      "h": 30
     }
@@ -534,40 +552,47 @@
     {
      "x": 0,
      "y": 0,
-     "w": 34,
-     "h": 22,
+     "w": 58,
+     "h": 38,
      "anchor": "tl"
+    },
+    {
+     "x": 0,
+     "y": 40,
+     "w": 38,
+     "h": 60,
+     "anchor": "bl"
     }
    ],
    "file": "img/iz-7-10-14.jpg",
-   "status": "generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md"
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
   },
   "mt-1-18-25": {
-   "alt": "Jožef spi na rogoznici, angel v sanjah; ob zori sprejme Marijo pri vratih",
+   "alt": "Jožef spi na rogoznici, v sanjah mu angel spregovori; ob zori pri vratih sprejme Marijo",
    "subject": {
-    "x": 58,
+    "x": 57,
     "y": 15,
     "w": 37,
     "h": 85
    },
    "faces": {
     "x": 64,
-    "y": 18,
-    "w": 22,
-    "h": 22
+    "y": 17,
+    "w": 25,
+    "h": 24
    },
    "keep": [
     {
-     "x": 8,
-     "y": 52,
-     "w": 14,
-     "h": 20
+     "x": 26,
+     "y": 6,
+     "w": 24,
+     "h": 70
     },
     {
-     "x": 25,
-     "y": 8,
-     "w": 24,
-     "h": 48
+     "x": 5,
+     "y": 54,
+     "w": 45,
+     "h": 46
     }
    ],
    "quiet": [
@@ -575,19 +600,19 @@
      "x": 0,
      "y": 0,
      "w": 26,
-     "h": 50,
+     "h": 52,
      "anchor": "tl"
     },
     {
-     "x": 49,
+     "x": 50,
      "y": 0,
-     "w": 16,
-     "h": 24,
+     "w": 25,
+     "h": 22,
      "anchor": "tl"
     }
    ],
    "file": "img/mt-1-18-25.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
   },
   "lk-1-39-45": {
    "alt": "Marija prihaja po prašni poti in objame Elizabeto pred hišo v Ajn Karemu",
@@ -746,31 +771,45 @@
    "status": "generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md"
   },
   "lk-1-57-66": {
-   "alt": "Elizabeta drži novorojenega Janeza, Zaharija drži prazno deščico in hvali Boga, sosedje se čudijo",
+   "alt": "Zaharija z deščico v roki dviga obraz in hvali Boga, Elizabeta drži novorojenega Janeza, sosedje strmijo",
    "subject": {
-    "x": 34,
-    "y": 20,
-    "w": 52,
-    "h": 80
+    "x": 33,
+    "y": 10,
+    "w": 67,
+    "h": 90
    },
    "faces": {
-    "x": 46,
-    "y": 22,
-    "w": 28,
-    "h": 30
+    "x": 42,
+    "y": 12,
+    "w": 58,
+    "h": 45
    },
-   "keep": [],
+   "keep": [
+    {
+     "x": 37,
+     "y": 53,
+     "w": 13,
+     "h": 18
+    }
+   ],
    "quiet": [
     {
      "x": 0,
      "y": 0,
-     "w": 40,
-     "h": 32,
+     "w": 32,
+     "h": 60,
      "anchor": "tl"
+    },
+    {
+     "x": 0,
+     "y": 62,
+     "w": 32,
+     "h": 38,
+     "anchor": "bl"
     }
    ],
    "file": "img/lk-1-57-66.jpg",
-   "status": "regenerated 11 Dec 2026 under Florian's decision method; original in img/originals/, see DECISIONS.md"
+   "status": "regenerated 11 Dec 2026 (batch 2) under Florian's decision method; previous version in img/originals/<id>_pre-batch2_2026-12-11.jpg, see DECISIONS.md"
   }
  },
  "guidance": "quiet = calm areas sized for the DEFAULT passage panel (about one third of a PC screen; on phones the panel is nearly full width). The user may make the panel taller with the bottom-right resize handle (height only, up to about 85vh, never over the bottom navigation); enlarging is the user's choice and may cover part of the subject."

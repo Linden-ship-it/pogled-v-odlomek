@@ -102,14 +102,14 @@
       "skin": "warm olive-brown",
       "build": "lean, strong, average height",
       "clothing": "muted blue-grey wool long-sleeved tunic; sleeveless earth-brown/tan wool outer garment; a wrapped brown cloth sash tied at the waist with the ends hanging down, worn over the blue-grey tunic (Florian, 11 Dec 2026: the brown cloth-sash version, not a leather belt); barefoot at home",
-      "signature": "brown sleeveless outer garment over a blue-grey tunic, curly hair, wooden carpenter's square at his sash",
+      "signature": "brown sleeveless outer garment over a blue-grey tunic, curly hair, wrapped brown cloth sash with fringed hanging ends",
       "reference_images": [
         "img/mt-1-18-25.jpg",
         "img/mt-1-1-17.jpg"
       ],
-      "prompt_block": "Joseph, a Jewish carpenter of about 25-30: oval face with a neat short dark beard and moustache, straight nose and gentle dark eyes, warm olive-brown skin, dark brown curly hair, short to medium and full on top, lean strong build of average height; wearing a muted blue-grey wool long-sleeved tunic under a sleeveless earth-brown tan wool outer garment, with a wrapped brown cloth sash tied at the waist with the ends hanging down, worn over the blue-grey tunic; his one recognizable detail: a small wooden carpenter's square, an L-shaped tool of plain light-brown wood with two flat arms joined at a right angle, tucked behind his brown cloth sash at the hip, about halfway hidden, with one arm of the L going down under the sash, so it looks naturally carried, not floating on top, the visible part of the square with rough measurement markings etched or carved into the wood as simple evenly spaced notches; barefoot at home.",
+      "prompt_block": "Joseph, a Jewish carpenter of about 25-30: oval face with a neat short dark beard and moustache, straight nose and gentle dark eyes, warm olive-brown skin, dark brown curly hair, short to medium and full on top, lean strong build of average height; wearing a muted blue-grey wool long-sleeved tunic under a sleeveless earth-brown tan wool outer garment, with a wrapped brown cloth sash tied at the waist with the ends hanging down, worn over the blue-grey tunic; his one recognizable detail: the wrapped brown cloth sash with fringed hanging ends, tied at the waist over the blue-grey tunic; barefoot at home.",
       "palette": "muted blue-grey wool tunic, earth-brown/tan wool outer garment, brown sash (changed 11 Dec 2026 from cream tunic)",
-      "recognizable_detail": "small wooden carpenter's square, an L-shaped tool of plain light-brown wood, tucked behind his brown cloth sash at the hip, about halfway hidden, with one arm of the L going down under the sash, so it looks naturally carried, not floating on top; or held in one hand; the visible part has rough measurement markings etched or carved into the wood as simple evenly spaced notches or lines (Florian, 11 Dec 2026)"
+      "recognizable_detail": "the wrapped brown cloth sash with fringed hanging ends, tied at the waist over the blue-grey tunic. No carpenter's square. Note: a wooden carpenter's square tucked behind the sash was tried and dropped on 11 Dec 2026, because the image tool can't tuck objects behind cloth smoothly (Florian: smooth or not at all)."
     },
     {
       "id": "isaiah",

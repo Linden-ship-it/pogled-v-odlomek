@@ -457,3 +457,51 @@ Backups suffix `.bak-2026-12-11l`: `characters.md`, `characters.json`, `CHARACTE
 - **Newborn try 1** (`christ_infant_same_face_try1.jpg`): sleeping newborn in the cream swaddle, fine dark softly wavy hair at the forehead and crown, soft brow line. Accepted without using the redo; installed as `characters/portraits/christ_infant.jpg`. Limit: the eyes are closed, so the eye line cannot be compared directly.
 - Side-by-side of the three heads: `/workspace/personal/characters_work/portraits/christ_ages_compare.jpg` (newborn, child, adult). First-try comparison: `ages_try1_heads.jpg`.
 - `_grid.jpg` and `_costume_update_2x2.jpg` rebuilt (also picking up Joseph's cloth sash with the square and Gabriel's coat). Sheet files, log, portraits, grids and archives mirrored to `/workspace/personal/dvz_site/`.
+
+## 11 Dec 2026, 19:01 onwards: Joseph's carpenter's square redone from references
+
+Florian (19:01): "josephs tool doesnt look good enough. please redo. Try to find some reference how it would look". Clarification (19:02): the reference does not have to be historical; any photo or painting of anyone carrying a carpenter's square tucked behind their belt is fine; don't spend long on archaeology. Goal: the square sits directly behind the sash at the hip, the way a real carpenter tucks it, one arm down behind the sash and the corner sticking up. Natural, solid look over historical detail.
+
+Backups in `/workspace/personal/backups/`, suffix `.bak-2026-12-11m`: `characters.md`, `characters.json`, `CHARACTERS_LOG.md`, the dvz_site copies, `portrait_joseph`, `portrait__grid`, `portrait__costume_update_2x2`. Nothing committed or pushed; site files not touched.
+
+### References (saved in `/workspace/personal/characters_work/refs/`, details and URLs in `joseph_square_refs.md`)
+- `joseph_square_ref_met_wooden_square_egypt.jpg`: https://commons.wikimedia.org/wiki/File:Carpenter%27s_Square_MET_20.3.90.jpeg (MET 20.3.90, CC0). Ancient wooden L-square, 15.1 x 11.5 cm; thin flat arms of similar width joined by an overlapping lap joint; no brace; no markings.
+- `joseph_square_ref_wooden_try_square.jpg`: https://commons.wikimedia.org/wiki/File:2016-07-17-Holzwinkel-5972.jpg (CC BY-SA 4.0). Wooden try square: thick stock with a thinner blade set into it.
+- `joseph_square_ref_wooden_angle_square.jpg`: https://commons.wikimedia.org/wiki/File:Wooden-angle-gauge-90-degrees-01.jpg (CC BY-SA 3.0). Two flat wooden arms joined at the corner.
+- `joseph_square_ref_cabinetmakers_try_square.jpg`: https://commons.wikimedia.org/wiki/File:Trysquare.jpg (CC BY-SA 2.0 ca). Wooden stock, steel blade.
+- `joseph_square_ref_apron_tools_in_pocket.jpg`: https://commons.wikimedia.org/wiki/File:Woodworking_apron.webp (CC0). Tools carried at the waist in apron pockets; not a square tucked behind a belt.
+- `joseph_square_ref_aquincum_carpenter_tools.jpg`: https://commons.wikimedia.org/wiki/File:Aquincum_BHM_carpenter_tools_IMG_0619.jpg (CC BY-SA 4.0). Roman carpenter tools, no square clearly visible.
+- Read, no open image saved: Ulrich, "Roman Woodworking" (https://archive.org/details/RomanWoodworking): Pompeii bronze normae, two arms at a right angle, equal arms about 16 cm, arm widths about 1.2-1.9 cm, one with a flange; squares on tomb reliefs. Penn Museum MS3634 reproduction of the Pompeii square (https://www.penn.museum/collections/object/99842, page fetch got a 403). Smith 1873 "Norma" (https://etc.usf.edu/clipart/16700/16731/norma_16731.htm).
+- No image of a square actually tucked behind a belt was found in the short search; the placement follows Florian's own description.
+
+### Sheet change (md and json word for word)
+- Joseph recognizable-detail row and prompt block now describe: "a plain wooden L-shaped carpenter's square, a realistic size for a hand tool (the longer arm about a forearm long), made of two solid, flat arms of plain light-brown wood of similar width, joined firmly at a right angle, with simple carved or incised measurement notches spaced evenly along one arm, carried tucked directly behind his brown cloth sash at the hip, the way a real carpenter tucks a square behind his belt: one arm goes straight down behind the sash and is hidden by it, while the corner and part of the other arm stick up above the sash; the square lies flat against his body, solid and natural, not floating on top and not on the chest".
+- Alternatives considered: (1) keep "small" and "about halfway hidden" from the 18:41 wording: dropped, because "small" produced odd proportions and the earlier result sat on the chest; (2) a try-square shape with a thick stock: not chosen, because the references and the sheet already use a plain L of two flat arms, and a plain L reads clearly at portrait size; (3) bronze Roman norma: not chosen, Joseph's tool is wooden in the sheet and a wooden tool fits a village carpenter. Size "about a forearm long" chosen as a realistic hand-tool size (the Pompeii bronze square is about 16-22 cm).
+- All 10 prompt blocks in json appear verbatim in md.
+
+### Portrait
+- Previous `joseph.jpg` (hand-edited square on the chest) archived as `/workspace/personal/characters_work/portraits/joseph_v-manual-square-chest.jpg`.
+- Base for all tries: `joseph_costume_try2.jpg` (cloth-sash version) as identity, costume and pose reference.
+- **Try 1** (`joseph_square_ref_try1.jpg`, object reference: MET wooden square): failed. Joseph's left hand moved to his hip, and the tool became a long straight ruler-like board with a small triangular piece, not an L; it lies in front.
+- **Try 2** (`joseph_square_ref_try2.jpg`, object reference: wooden angle square): good solid wooden L-square with a mitred corner and carved notches, same face, pose and costume; but the vertical arm hangs down IN FRONT of the sash and below it.
+- **Try 3** (`joseph_square_ref_try3.jpg`, edit of try 2 asking only for the depth order): essentially the same as try 2; the arm is still in front of the sash. All 3 allowed tries used.
+- **Chosen:** a manual finishing step on try 2 (`joseph_square_tuck_manual2.jpg`, script `joseph_square_tuck2.py`). Because try 2 matches the base `joseph_costume_try2.jpg` almost pixel for pixel outside the square, the part of the vertical arm below the top edge of the sash (and its shadow) was replaced with the original base pixels: the sash and garment as they were before the square. The result is seamless: the corner and the horizontal arm with notches stick up above the sash at the hip, and the downward arm disappears behind the sash. A first mask attempt (`joseph_square_tuck_manual.jpg`) left a ghost of the arm and was discarded. Installed as `characters/portraits/joseph.jpg`.
+- Close-up: `/workspace/personal/characters_work/portraits/joseph_square_tucked_closeup.jpg`. Before/after: `joseph_square_before_after.jpg` (close-ups) and `joseph_square_before_after_full.jpg`. Close-ups of tries: `joseph_square_ref_try{1,2,3}_closeup.jpg`.
+- Limits: the visible part is mostly the horizontal arm and the corner, so the L shape is only partly visible (the downward arm is hidden, as intended); the lower edge of the horizontal arm touches the sash top, so it looks slightly resting on the sash rather than clearly rising from behind it; the notches are thin lines.
+- `_grid.jpg` and `_costume_update_2x2.jpg` rebuilt; sheet files, log, portraits, grids, archives and references mirrored to `/workspace/personal/dvz_site/`.
+
+## 11 Dec 2026, 19:09 onwards: Joseph's carpenter's square dropped; clean cloth-sash portrait restored
+
+Florian (19:09): "Why it cant be nicelybleded behind the cloths? If you cant do it smooth than we rather not do it". Decision relayed: if the square can't be blended smoothly behind the sash, don't do it, so drop the square.
+
+Backups in `/workspace/personal/backups/`, suffix `.bak-2026-12-11n`: `characters.md`, `characters.json`, `CHARACTERS_LOG.md`, the dvz_site copies, `portrait_joseph`, `portrait__grid`, `portrait__costume_update_2x2`. Nothing committed or pushed; site files not touched.
+
+- Archived the current `joseph.jpg` (square at the hip, manual fix) as `/workspace/personal/characters_work/portraits/joseph_v-square-hip-manual.jpg`.
+- Restored the clean cloth-sash version `/workspace/personal/characters_work/portraits/joseph_costume_try2.jpg` as `pogled-repo/characters/portraits/joseph.jpg` (identical, checked by md5).
+- Why it can't be blended smoothly: the image tool kept drawing the square ON TOP of the sash (all generation tries, including the 3 reference-based tries at 19:01), because it does not reliably control which object is in front. The only way to get the arm behind the sash was a manual pixel edit, and that leaves a visible cut where the arm meets the sash and an unnatural edge. Florian's rule: smooth or not at all.
+- Sheet (md and json word for word):
+  - Joseph recognizable detail is now: "the wrapped brown cloth sash with fringed hanging ends, tied at the waist over the blue-grey tunic. No carpenter's square. Note: a wooden carpenter's square tucked behind the sash was tried and dropped on 11 Dec 2026, because the image tool can't tuck objects behind cloth smoothly (Florian: smooth or not at all)." The earlier history note (leather cord belt, cloth sash chosen at 18:40) is kept after it.
+  - Joseph prompt block: "his one recognizable detail: the wrapped brown cloth sash with fringed hanging ends, tied at the waist over the blue-grey tunic;" replaces the square text.
+  - Joseph signature: "Brown sleeveless outer garment over a blue-grey tunic, curly hair, wrapped brown cloth sash with fringed hanging ends" (json signature updated to match).
+  - All 10 prompt blocks in json appear verbatim in md. No other "square" mention remains in characters.md except unrelated words ("squarer" face in the Zechariah table).
+- `_grid.jpg` and `_costume_update_2x2.jpg` rebuilt; sheet files, log, portraits, grids and the archive mirrored to `/workspace/personal/dvz_site/`.

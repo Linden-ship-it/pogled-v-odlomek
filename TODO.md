@@ -39,20 +39,21 @@ Note: the 16-item to-do list posted in chat could not be read from this run, so 
 ## Images (Florian approved fixing them himself on 11 Dec; originals in `img/originals/`)
 | # | Request | Source | Status | Note |
 |---|---|---|---|---|
-| I1 | Iz 6: God not a Jesus-like man; seraphim with 6 wings | IR | done now (partial) | God only as light ✓; **still 2 wings and Isaiah holds the tongs** after 2 tries → **needs Florian** (new approach or local edit) |
+| I1 | Iz 6: God not a Jesus-like man; seraphim with 6 wings | IR | done (batch 2, B5) | the seraph now holds the coal, Isaiah's hands are empty, God only as light; **4 visible wings, not 6** → Florian to review |
 | I2 | Kol 1: no explicit cross on the tree | IR | done now | |
 | I3 | Flp 3: run into the sunrise, no handbag, no cypresses | IR | done now | |
 | I4 | Animals small (about 1/5 of Mary) and soft | MEM 11 Dec | done now (mostly) | Lk 1,39-45 rev3 candidate in use; Mt 1,18-25 gecko removed; Lk 1,46-56 gecko locally replaced; Lk 9 ox smaller but still about 1/3 |
 | I5 | Iz 11: animals gentle (they belong to the passage), calf missing | IR | **needs Florian** | 2 tries were not better, so the original is kept (J7) |
 | I6 | Squared ceiling beams → round poles | IR, KB | done now (Lk 1,26-38); partial (Mt 1,18-25) | |
-| I7 | Fortress towns | IR | open | Ps 121 / Ps 126 / Lk 9 improved or kept; some new images have small tower towns (Lk 1,57-66, Ef 3,14-21, Lk 1,5-25) |
+| I7 | Fortress towns | IR | mostly done (batch 2) | Lk 1,57-66, Lk 1,5-25 and Lk 9 have no tower towns now; Iz 7 still has square towers on the right; Ef 3 unchanged |
 | I8 | Pseudo-letters on the tablet (Lk 1,57-66) | IR | done now | |
 | I9 | Repeated grinning faces | IR | done now (Lk 1,57-66); open (Ps 126, try 1 rejected) | |
 | I10 | Ef 3: modern lever handle | IR | done now | |
-| I11 | Lk 1,5-25: ornate altar, Western angel, towers | IR | done now (altar) | angel and towers remain |
-| I12 | Iz 7,10-14: no calm area | IR | open | try 1 rejected; the panel falls back between the men on PC (faces clear) |
-| I13 | Ps 131 bird, Ef 1 crowded, Lk 14 scaffolding, Mt 1,1-17 ancestors | IR | open | minor, not attempted (J13) |
+| I11 | Lk 1,5-25: ornate altar, Western angel, towers | IR | done (batch 2, B7) | sheet Gabriel, no towers; nits: carved altar, sash reads grey |
+| I12 | Iz 7,10-14: no calm area | IR | done (batch 2, B6) | left half calm; the vision mother still looks Western |
+| I13 | Ps 131 bird, Ef 1 crowded, Lk 14 scaffolding, Mt 1,1-17 ancestors | IR | partly done (batch 2) | Lk 14 scaffolding ✓, Mt 1,1-17 ancestors ✓; Ps 131 bird and Ef 1 still open |
 | I14 | Wooden door lintel is fine, don't flag | PR 11 Dec | done | not changed anywhere |
 | I15 | Joseph feedback (sleeping, vessel, small bird, no fig bowl, style C) | PR | done | in Mt 1,18-25 |
 | I16 | No blue Marian mantle; authentic first-century clothing | PR, KB | done | kept in all regenerations |
 | I17 | v3 / Visitation hyrax-size candidate (rev3_animals_r2) | BQ v3 item 8 | done now | used for Lk 1,39-45 (J14) |
+| I18 | Batch 2 (11 Dec 20:02): Lk 1,57-66, Mt 1,1-17, Lk 9,57-62, Lk 14,25-33, Iz 6, Iz 7, Lk 1,5-25, Lk 1,26-38, Mt 1,18-25 reimagined | BQ | done | see DECISIONS B1–B16 and image_review "Batch 2" |

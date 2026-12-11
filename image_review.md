@@ -53,3 +53,19 @@ Florian approved deciding and fixing the images. Originals are in `img/originals
 - Mary did not move; manifest boxes unchanged. Quiet zones stayed calm (edge/std before → after: 18.26/39.26 → 18.43/40.24; 9.69/8.12 → 10.23/8.5; 25.97/27.05 → 24.76/27.23).
 - Flaws: the whole image was re-rendered, so Elizabeth, Zechariah, robe folds and texture differ slightly; file size about 250 KB → about 456 KB.
 - Before/after: `/workspace/personal/screens/mary_before_after.png`.
+
+## Batch 2, 11 Dec 2026 (20:02–20:40): reimagined pictures
+
+Previous versions: `img/originals/<id>_pre-batch2_2026-12-11.jpg`. Rejected tries: `img/rejected/2026-12-11/*_batch2.jpg`. Contact sheet: `/workspace/personal/batch2/old_vs_new.jpg`. Decisions B1–B11 are in DECISIONS.md.
+
+| Picture | What changed | Still not perfect |
+|---|---|---|
+| Lk 1,57-66 | Zechariah per the sheet, praising with a blank tablet. Older Elizabeth with grey hair. 4 awed neighbours. Calm left side. | The roof edge looks like a sloped reed eave. |
+| Mt 1,1-17 | Family in focus, Joseph blue-grey with the brown sash, Mary 17-18. Ancestors softened locally into a ghostly memory. | Mary still looks quite young. The lyre is barely visible after softening. |
+| Lk 9,57-62 | Jesus turns to the young man. Ploughman and ox are small and look back. Tiny fox and nest. | The ox is mid-sized (smaller than before). |
+| Lk 14,25-33 | Unfinished tower with scaffolding. Jesus turned to a crowd in mixed colours. | No army camp. |
+| Iz 6,1-8 | A faceless flame seraph holds the tongs, Isaiah's hands are empty, God is shown only as light. | 4 visible wings, not 6. |
+| Iz 7,10-14 | Real calm area (left half). | The vision mother looks Western. Square towers on the right. |
+| Lk 1,5-25 | Sheet Zechariah and Gabriel, box-shaped altar, no city towers. | The altar is carved. Gabriel's sash reads grey. Soft glow behind his head. |
+| Lk 1,26-38 | Sheet Gabriel (gold woven sash, gold-lined coat), spindle, round poles, same calm layout. | The poles are a bit beam-like. |
+| Mt 1,18-25 | Sleeping Joseph and the winged angel. Dawn welcome of Mary. No animals. | On phones the fit view centres on Mary and Joseph, so the dream is reached by panning. |
