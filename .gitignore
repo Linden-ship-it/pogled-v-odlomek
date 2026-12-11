@@ -1,0 +1,6 @@
+# Working files that stay on the box and are not needed by the website
+shots/                 # screenshots from the automated check (rebuild: node src/check.mjs)
+img/rejected/          # rejected image attempts (kept on the box for review)
+img/originals/         # pre-11-Dec originals of replaced images (kept on the box for review)
+node_modules/
+.DS_Store

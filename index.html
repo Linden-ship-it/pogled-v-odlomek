@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="sl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1410">
+<meta name="color-scheme" content="only light" id="metaColorScheme">
+<script src="data.js"></script>
+<script>
+  /* ===== SETTINGS: Florian's decisions change only these constants ===== */
+  var POGLED = {
+    DEFAULT_THEME: 'system',        // 'system' (follow the device on first visit) | 'light' | 'dark'.
+                                    // After the user presses the toggle, the saved choice always wins.
+    PANEL_POSITION: 'auto',         // 'auto' = calm area from the image manifest (falls back to top-left)
+                                    // | 'top-left' | 'top-centre' | 'bottom-left'
+    TIMER_MODE: 'separate',         // 'separate' (Florian's choice) | 'joined' (compact row inside the passage panel; off)
+    PHONE_PANEL_MAX: 0.42,          // phone: passage panel at most this share of the screen height
+    IMAGE_ID: null,                 // set by the navigation (current passage id)
+    /* Per-image manifest, percentages of the image (x, y = top-left corner, w, h).
+       subject = central figures (phone centres this), faces = never covered,
+       keep = other things not to cover (Ein Karem, the walking Mary),
+       quiet = calm areas for panels, in order of preference; anchor = which corner the panel hugs. */
+    MANIFEST: (window.DVZ && window.DVZ.manifest) || {}   /* per-image zones, from manifest.json via data.js */
+  };
+  /* Theme is explicit (data-theme on <html> + localStorage), never taken from the OS/browser.
+     color-scheme is set per theme ("only light" / "only dark") so Chrome/Samsung forced dark
+     mode leaves the panels alone in both themes. Runs in <head> = no flash of the wrong theme. */
+  POGLED.setTheme = function (t) {
+    t = t === 'dark' ? 'dark' : 'light';
+    var root = document.documentElement;
+    root.setAttribute('data-theme', t);
+    root.style.colorScheme = t === 'dark' ? 'only dark' : 'only light';
+    var m = document.getElementById('metaColorScheme');
+    if (m) m.setAttribute('content', t === 'dark' ? 'only dark' : 'only light');
+    return t;
+  };
+  POGLED.savedTheme = function () {
+    try { var s = localStorage.getItem('pogled.theme'); if (s === 'light' || s === 'dark') return s; } catch (e) {}
+    return null;
+  };
+  POGLED.deviceTheme = function () {
+    try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  };
+  POGLED.initialTheme = function () {
+    var s = POGLED.savedTheme();
+    if (s) return s;
+    return POGLED.DEFAULT_THEME === 'system' ? POGLED.deviceTheme() : POGLED.DEFAULT_THEME;
+  };
+  POGLED.setTheme(POGLED.initialTheme());
+  /* until the user has chosen, follow live device changes too */
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      if (!POGLED.savedTheme() && POGLED.DEFAULT_THEME === 'system') POGLED.setTheme(POGLED.deviceTheme());
+    });
+  } catch (e) {}
+</script>
+<title>Pogled v odlomek</title>
+<!--
+  Passage texts: Slovenski standardni prevod (SSP), © 1996, 2023 Svetopisemska družba Slovenije, read on biblija.net 11 Dec 2026.
+  Readings: DVŽ 2 gradivo 1-5 (p. Janez Poljanšek, 16 Oct - 10 Dec 2026). Built from a copy of poc_pogled_v3 (pogled_v3_src/template.html).
+-->
+<style>
+  @font-face {
+    font-family: "EB Garamond Embedded";
+    src: url(fonts/eb-garamond.woff) format("woff");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+  /* Panel colours. Light = warm parchment glass, dark = smoky dark glass.
+     color-scheme: only light stops browsers' automatic dark mode (Chrome/Android,
+     Samsung Internet) from re-colouring the parchment panels into a dark/black bar. */
+  :root {
+    --parchment: rgba(246, 234, 208, 0.74);
+    --parchment-strong: rgba(246, 234, 208, 0.86);
+    --parchment-solid: #f3e6c9;
+    --ink: #3b2a1a;
+    --ink-soft: rgba(59, 42, 26, 0.62);
+    --edge: rgba(255, 248, 232, 0.45);
+    --serif: "EB Garamond Embedded", "EB Garamond", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #1a1410; overflow: hidden; }
+  #scene { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; border: 0; user-select: none; -webkit-user-drag: none; }
+
+  html[data-theme="light"] { color-scheme: only light; }
+  html[data-theme="dark"] {
+    color-scheme: only dark;
+    --parchment: rgba(30, 25, 21, 0.62);
+    --parchment-strong: rgba(30, 25, 21, 0.80);
+    --parchment-solid: #221d19;
+    --ink: #f1e6d0;
+    --ink-soft: rgba(241, 230, 208, 0.66);
+    --edge: rgba(255, 240, 214, 0.16);
+  }
+
+  /* --- frosted panels --- */
+  .frost {
+    background-color: var(--parchment-solid); /* fallback if translucency/blur is dropped */
+    background-color: var(--parchment);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(30, 18, 8, 0.22);
+    color: var(--ink);
+    font-family: var(--serif);
+  }
+
+  /* --- passage --- */
+  #passage {
+    --passage-size: 16px;
+    position: fixed; left: 16px; top: 16px; right: auto; bottom: auto;
+    width: calc(340px + (var(--passage-size) - 16px) * 12);   /* 340px at 16px text, 460px at 26px */
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    display: flex; flex-direction: column;
+    z-index: 20;
+    transition: opacity .6s ease;
+  }
+  #passage.hidden { opacity: 0; pointer-events: none; }
+  #passage .bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 8px 4px 16px;
+    cursor: grab; touch-action: none; user-select: none;
+    -webkit-user-select: none;
+  }
+  #passage { cursor: grab; }
+  #passage.dragging, #passage.dragging .bar { cursor: grabbing; }
+  #passage .grip {
+    flex: 1; display: flex; justify-content: center; align-items: center;
+    min-width: 28px; height: 22px; opacity: .55;
+  }
+  #passage .grip svg { width: 26px; height: 12px; fill: var(--ink-soft); }
+  #passage .bar:hover .grip, #passage.dragging .grip { opacity: .95; }
+  #passage .ref { white-space: nowrap; font-size: calc(var(--passage-size) * 0.9375); letter-spacing: .08em; color: var(--ink-soft); font-variant: small-caps; }
+  #passage .tools { display: flex; gap: 2px; flex-shrink: 0; }
+  #passage .grip { flex-shrink: 1; }
+  #passage .text {
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    touch-action: pan-y; cursor: auto;
+    padding: 2px 18px 16px 18px; font-size: var(--passage-size); line-height: 1.5;
+    scrollbar-width: thin;
+  }
+  /* title is relative to the text (em), so it follows A-/A+ and the phone full-screen boost proportionally */
+  #passage h2 { margin: 0 0 .4em; font-size: 1.25em; line-height: 1.25; font-weight: 500; }
+  #passage p { margin: 0; }
+  #passage sup { font-size: .62em; color: var(--ink-soft); margin-right: 2px; }
+  .icon-btn {
+    appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+    width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .icon-btn:hover { background: rgba(255, 250, 238, 0.35); color: var(--ink); }
+  .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  #passage .size-btn {
+    width: 30px; height: 30px; font-family: var(--serif); font-size: 15px; line-height: 1;
+    letter-spacing: -.02em; touch-action: manipulation;
+  }
+  #passage .size-btn.small { font-size: 12px; }
+  #passage .size-btn:disabled { opacity: .3; cursor: default; }
+  .icon-btn { touch-action: manipulation; }
+  #expand { display: none; }
+
+  /* phone: passage can go full screen */
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+    #expand { display: inline-flex; }
+    #passage:not(.full) { width: calc(100vw - 24px); max-height: 42dvh; }
+    #passage.full { max-height: none !important; width: 100vw !important; }
+    /* compact timer on phones (fits the strip above the faces) */
+    #timer:not(.joined) { width: auto; padding: 6px 12px 8px; }
+    #timer:not(.joined) .label { display: none; }
+    #timer:not(.joined) .time { font-size: 34px; min-width: 96px; }
+    #timer:not(.joined) .actions { margin-top: 2px; }
+    #timer:not(.joined) .start { width: 44px; height: 44px; font-size: 22px; }
+    #passage .bar { padding-left: 14px; }
+    /* keep the bar on one line at the largest sizes: reference grows, but stops at 19px */
+    #passage .ref { font-size: min(calc(var(--passage-size) * 0.9375), 19px); }
+    #passage .bar { gap: 2px; padding-right: 4px; }
+    #passage .grip { min-width: 0; }
+    #passage.full {
+      left: 0 !important; top: 0 !important; width: 100vw; height: 100dvh; max-height: none;
+      border-radius: 0; background: var(--parchment-strong); z-index: 40;
+    }
+    #passage.full .bar { padding-top: calc(12px + env(safe-area-inset-top)); }
+    #passage.full .text { font-size: calc(var(--passage-size) * 1.15); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  }
+
+  /* --- timer --- */
+  #timer {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+    left: auto; top: auto;
+    width: 210px; padding: 12px 14px 12px; z-index: 21; text-align: center;
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  #timer.hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  #timer .label { font-size: 14px; letter-spacing: .12em; font-variant: small-caps; color: var(--ink-soft); margin-bottom: 4px; }
+  #timer .row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  #timer .time { font-size: 44px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; min-width: 118px; }
+  #timer .steps { display: flex; flex-direction: column; gap: 2px; }
+  #timer .steps button {
+    appearance: none; border: 1px solid rgba(59,42,26,.25); background: rgba(255,250,238,.3);
+    width: 28px; height: 24px; border-radius: 7px; color: var(--ink); cursor: pointer; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  #timer .steps button:disabled { opacity: .3; cursor: default; }
+  #timer .steps svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #timer .actions { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+  #timer .start {
+    appearance: none; border: 1px solid rgba(59,42,26,.25); background: rgba(255,250,238,.45);
+    width: 52px; height: 52px; border-radius: 50%; font-size: 26px; cursor: pointer; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  #timer .txt {
+    appearance: none; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
+    font-family: var(--serif); font-size: 16px; padding: 6px 8px; border-radius: 8px;
+  }
+  #timer .txt:hover { color: var(--ink); background: rgba(255,250,238,.3); }
+  #timer .msg { margin-top: 8px; font-size: 16px; font-style: italic; color: var(--ink); min-height: 0; }
+  #timer .msg:empty { display: none; }
+
+  /* collapsed passage: title only (used on phones when there is little calm space) */
+  #passage.collapsed .text p { display: none; }
+  #passage.collapsed .text { padding-bottom: 10px; overflow: hidden; }
+  #passage .ref { cursor: pointer; }
+
+  /* joined mode (POGLED.TIMER_MODE = 'joined'): the timer is a compact row at the bottom of the passage */
+  #passage #timer.joined {
+    position: static; width: auto; margin: 0; transform: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 12px 10px 16px; border: 0; border-top: 1px solid var(--edge); border-radius: 0 0 14px 14px;
+    box-shadow: none; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+    flex-shrink: 0;
+  }
+  #passage #timer.joined.hidden { display: none; }
+  #timer.joined .label { display: none; }
+  #timer.joined .time { font-size: 28px; min-width: 76px; }
+  #timer.joined .actions { margin-top: 0; }
+  #timer.joined .start { width: 40px; height: 40px; font-size: 20px; }
+  #timer.joined .msg { flex-basis: 100%; }
+  #timer.joined { flex-wrap: wrap; }
+
+  /* --- muted corner icons --- */
+  #icons {
+    position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
+    display: flex; gap: 6px; z-index: 30;
+    opacity: 0; transition: opacity .5s ease; pointer-events: none;
+  }
+  body.show-icons #icons { opacity: 1; pointer-events: auto; }
+  #icons button {
+    appearance: none; border: 0; background: rgba(30, 20, 10, 0.18);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: rgba(255, 248, 235, 0.85); opacity: .55; transition: opacity .3s ease;
+  }
+  #icons button:hover, #icons button.on { opacity: .95; }
+  #icons svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  #toggleTheme .sun { display: none; }
+  html[data-theme="dark"] #toggleTheme .sun { display: block; }
+  html[data-theme="dark"] #toggleTheme .moon { display: none; }
+
+  /* buttons inside panels in dark mode */
+  html[data-theme="dark"] #timer .steps button,
+  html[data-theme="dark"] #timer .start { border-color: rgba(241,230,208,.28); background: rgba(255,244,224,.10); }
+  html[data-theme="dark"] .icon-btn:hover, html[data-theme="dark"] #timer .txt:hover { background: rgba(255,244,224,.12); }
+
+  /* ===== DVŽ navigation (sessions + passage toggles), added for dvz_site ===== */
+  #passage h3 { margin: .8em 0 .3em; font-size: 1em; font-weight: 500; font-style: italic; color: var(--ink-soft); }
+  #passage .note { margin: -.1em 0 .7em; font-size: .86em; line-height: 1.4; font-style: italic; color: var(--ink-soft); }
+  #passage .text p + p { margin-top: .6em; }
+  #nav {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 25; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    max-width: calc(100vw - 24px); font-family: var(--serif); color: var(--ink);
+  }
+  #nav .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  #nav .chip, #nav .navbtn, #nav .when {
+    appearance: none; border: 1px solid var(--edge); color: var(--ink);
+    background-color: var(--parchment-solid); background-color: var(--parchment);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(30, 18, 8, 0.18); font-family: var(--serif);
+  }
+  #nav .chip {
+    min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 22px; font-size: 16px; cursor: pointer;
+    font-variant: small-caps; letter-spacing: .04em; opacity: .82; touch-action: manipulation;
+  }
+  #nav .chip[aria-current="true"] { opacity: 1; background-color: var(--parchment-strong); border-color: rgba(120, 84, 40, .55); font-weight: 600; box-shadow: 0 0 0 2px rgba(201, 150, 70, .55), 0 4px 14px rgba(30,18,8,.2); }
+  #nav .row { display: flex; align-items: center; gap: 6px; }
+  #nav .navbtn { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; touch-action: manipulation; }
+  #nav .navbtn:disabled { opacity: .35; cursor: default; }
+  #nav .navbtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  #nav .when { height: 44px; border-radius: 22px; padding: 0 16px; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+  #nav .when .latest { font-size: 12px; letter-spacing: .08em; font-variant: small-caps; color: var(--ink-soft); }
+  #list {
+    position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: calc(118px + env(safe-area-inset-bottom));
+    width: min(420px, calc(100vw - 24px)); max-height: min(70dvh, 560px); overflow-y: auto; padding: 10px 6px 12px;
+  }
+  #list[hidden] { display: none; }
+  #list h4 { margin: 10px 14px 4px; font-weight: 500; font-size: 15px; letter-spacing: .06em; font-variant: small-caps; color: var(--ink-soft); }
+  #list button { display: block; width: 100%; text-align: left; appearance: none; border: 0; background: transparent; color: var(--ink);
+    font-family: var(--serif); font-size: 17px; padding: 9px 14px; min-height: 44px; border-radius: 10px; cursor: pointer; }
+  #list button:hover, #list button[aria-current="true"] { background: rgba(201, 150, 70, .18); }
+  #list button .r { font-variant: small-caps; letter-spacing: .04em; margin-right: 8px; color: var(--ink-soft); }
+  #icons { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+    #nav .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: calc(100vw - 24px); padding: 2px 2px 4px; scrollbar-width: none; }
+    #nav .chips::-webkit-scrollbar { display: none; }
+    #nav .chip { font-size: 14px; padding: 0 10px; flex-shrink: 0; }
+    #passage .note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+    #passage .note.open { display: block; }
+    #nav .when { font-size: 14px; padding: 0 12px; }
+    #icons { bottom: auto; top: calc(10px + env(safe-area-inset-top)); left: auto; right: 10px; }
+    body #icons { opacity: 1; pointer-events: auto; }
+  }
+
+  /* ===== dvz_site extras: phone fit mode, grace, method panel, tour, a11y ===== */
+  #sceneBg { position: fixed; inset: -40px; width: calc(100vw + 80px); height: calc(100dvh + 80px); object-fit: cover; filter: blur(22px) saturate(.9) brightness(.82); pointer-events: none; }
+  #scene.fit { inset: auto; object-fit: fill; border-radius: 0; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  #passage .grace { margin: -.1em 0 .7em; font-size: .86em; line-height: 1.4; color: var(--ink); }
+  #passage .grace b { font-weight: 500; font-variant: small-caps; letter-spacing: .05em; color: var(--ink-soft); margin-right: .3em; }
+  #passage .grace span + span::before { content: " "; }
+  #passage .place { margin: -.2em 0 .5em; font-size: .82em; color: var(--ink-soft); font-style: italic; }
+  #passage .place b { font-weight: 500; font-style: normal; font-variant: small-caps; letter-spacing: .05em; }
+  #passage .src { margin-top: 1em; font-size: .72em; color: var(--ink-soft); }
+  #method { position: fixed; z-index: 46; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 24px)); max-height: min(82dvh, 720px);
+    overflow-y: auto; padding: 18px 22px 20px; font-size: 16px; line-height: 1.5; }
+  #method[hidden] { display: none; }
+  #method h2 { margin: 0 0 .2em; font-weight: 500; font-size: 1.3em; }
+  #method .by { margin: 0 0 1em; font-size: .85em; color: var(--ink-soft); font-style: italic; }
+  #method h3 { margin: 1em 0 .2em; font-size: 1em; font-weight: 600; font-variant: small-caps; letter-spacing: .05em; }
+  #method p { margin: 0 0 .5em; }
+  #method ul { margin: .2em 0 .6em 1.1em; padding: 0; }
+  #method .row2 { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px; }
+  .pill { appearance: none; border: 1px solid var(--edge); background: var(--parchment-strong); color: var(--ink); font-family: var(--serif); font-size: 16px;
+    min-height: 44px; padding: 0 16px; border-radius: 22px; cursor: pointer; }
+  .pill.primary { background: rgba(201,150,70,.9); color: #2a1c0e; border-color: rgba(120,84,40,.5); }
+  /* onboarding tour */
+  #tourShade { position: fixed; inset: 0; z-index: 60; pointer-events: auto; }
+  #tourShade[hidden], #tour[hidden] { display: none; }
+  #tourRing { position: fixed; z-index: 61; border-radius: 14px; box-shadow: 0 0 0 3px rgba(240,190,100,.95), 0 0 0 9999px rgba(15,10,5,.55); transition: all .35s ease; pointer-events: none; }
+  #tour { position: fixed; z-index: 62; width: min(340px, calc(100vw - 24px)); padding: 14px 16px 12px; font-size: 17px; line-height: 1.45; }
+  #tour h3 { margin: 0 0 .3em; font-size: 1.1em; font-weight: 600; }
+  #tour p { margin: 0 0 .6em; }
+  #tour .tbar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  #tour .count { margin-right: auto; font-size: 14px; color: var(--ink-soft); }
+  body.touring #icons { opacity: 1 !important; pointer-events: auto; }
+  /* accessibility */
+  button:focus-visible, [tabindex]:focus-visible { outline: 3px solid rgba(240,180,80,.95); outline-offset: 2px; }
+  #icons:focus-within { opacity: 1; pointer-events: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+    #passage .grace { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+    #passage .grace.open { display: block; }
+    #icons button { width: 40px; height: 40px; }
+  }
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<img id="sceneBg" src="" alt="" aria-hidden="true">
+<img id="scene" src="" alt="">
+
+<!-- Passage panel (draggable, starts top-left) -->
+<section id="passage" class="frost" aria-label="Odlomek">
+  <div class="bar" id="dragHandle">
+    <span class="ref" id="refLabel"></span>
+    <span class="grip" title="Povleci za premik" aria-hidden="true">
+      <svg viewBox="0 0 26 12"><circle cx="5" cy="3" r="1.5"/><circle cx="13" cy="3" r="1.5"/><circle cx="21" cy="3" r="1.5"/><circle cx="5" cy="9" r="1.5"/><circle cx="13" cy="9" r="1.5"/><circle cx="21" cy="9" r="1.5"/></svg>
+    </span>
+    <span class="tools">
+      <button class="icon-btn size-btn small" id="fontDown" type="button" aria-label="Manjše besedilo" title="Manjše besedilo">A−</button>
+      <button class="icon-btn size-btn" id="fontUp" type="button" aria-label="Večje besedilo" title="Večje besedilo">A+</button>
+      <button class="icon-btn" id="expand" type="button" aria-label="Cel zaslon" title="Cel zaslon">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+      <button class="icon-btn" id="closePassage" type="button" aria-label="Skrij odlomek" title="Skrij odlomek">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </span>
+  </div>
+  <div class="text" id="passageText" aria-live="polite"></div>
+</section>
+
+<!-- Prayer timer -->
+<section id="timer" class="frost hidden" aria-label="Čas molitve">
+  <div class="label">Čas molitve</div>
+  <div class="row">
+    <div class="time" id="timeDisplay">30:00</div>
+    <div class="steps" id="steps">
+      <button id="up" type="button" aria-label="5 minut več"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button id="down" type="button" aria-label="5 minut manj"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="txt" id="reset" type="button">Ponastavi</button>
+    <button class="start" id="start" type="button" aria-label="Začni" title="Začni">🙏</button>
+    <button class="txt" id="pause" type="button" hidden>Pavza</button>
+  </div>
+  <div class="msg" id="endMsg" role="status" aria-live="polite"></div>
+</section>
+
+
+<!-- DVŽ navigation: passage toggles of the current gradivo + previous / list / next gradivo -->
+<nav id="nav" aria-label="Odlomki">
+  <div class="chips" id="chips" role="tablist" aria-label="Odlomki tega gradiva"></div>
+  <div class="row">
+    <button class="navbtn" id="prevS" type="button" aria-label="Prejšnje gradivo" title="Prejšnje gradivo (starejše)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="when" id="openList" type="button" aria-haspopup="true" aria-expanded="false" title="Seznam vseh odlomkov"><span id="whenLabel"></span><span class="latest" id="latestTag">najnovejše</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:1.5"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+    <button class="navbtn" id="nextS" type="button" aria-label="Naslednje gradivo" title="Naslednje gradivo (novejše)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</nav>
+<div id="list" class="frost" hidden role="dialog" aria-label="Vsi odlomki"></div>
+
+
+<!-- Potek molitve: p. Janez Poljanšek, DVŽ 2 - 3 (12. 11. 2026), verbatim -->
+<div id="method" class="frost" hidden role="dialog" aria-modal="true" aria-labelledby="methodTitle" tabindex="-1">
+  <h2 id="methodTitle">Kontemplacija v duhovnih vajah</h2>
+  <p class="by">p. Janez Poljanšek, DVŽ 2 - 3 (12. 11. 2026)</p>
+  <h3>(A) Priprava</h3>
+  <p>Čas in kraj molitve, telesna drža pri molitvi, „udomačevanje“ odlomka SP, priprava (zapis in gojitev) glavne prošnje/želje v molitvi.</p>
+  <h3>(B) Molitev (kontemplacija)</h3>
+  <p><b>Vstop:</b> V zavedanju, s kom se bomo srečali in družili. Tu smo, ker nas je Jezus povabil, da bi bili z njim. Priporočimo se Svetemu Duhu za pravi namen (Dv 46). S pomočjo domišljije kratko poglejmo kraj dogodka.</p>
+  <p><b>Glavna prošnja/želja:</b> Ta naj se ujema z odlomkom SP ter z željo po notranjem „čutenju in okušanju“. Kaj želim v tem času molitve?</p>
+  <p><b>Središče molitve:</b> Gledam osebe, ki so v odlomku, poslušam, kaj govorijo, opazujem, kaj delajo (pri ponavljanju lahko vključim tudi notranji čut okusa, voha in dotika). Pomembno: Glejmo tudi sebe, kako smo navzoči v dogodku, kot udeleženci. Oba z Jezusom sva tam. Oba se zavedava navzočnosti drug drugega. Jezus se zaveda in veseli moje navzočnosti tudi takrat, ko se posveča drugim ljudem v prizoru. Bodimo svobodni, da spontano kaj storimo v odnosu z Jezusom (kakšno gesto, vprašanje). Zavedajmo se, kaj se dogaja v nas, ko molimo, kaj odmeva, kaj se prebuja …</p>
+  <p><b>Pogovor:</b> Izrazim Bogu, kar me je nagovorilo, z zahvalo, prošnjo, češčenjem ... Končam z očenašem.</p>
+  <h3>(C) Refleksija molitve</h3>
+  <p>Refleksija je pomembna, ker nikoli ne izčrpamo izkustva medtem, ko se to še dogaja. Bistveno je vrniti se v izkustvo in ga izraziti. Če tega ne zmoremo ali ne storimo, se bo večina izkustva izgubila:</p>
+  <ul>
+    <li>Ali mi je bil čas, kraj molitve in telesna drža v pomoč? Je potrebno kaj spremeniti?</li>
+    <li>Kaj se je zgodilo v mojem srcu? Katera Božja beseda je odmevala v meni, kakšne duhovne vzgibe je bilo zaznati? Želje, odpor, veselje, hvaležnost, skesanost, tolažba, potrtost, strah, dvom ...</li>
+    <li>Morebitne skušnjave, raztresenosti …</li>
+  </ul>
+  <p>Refleksijo kratko zapišem v svoj duhovni dnevnik. Refleksija posameznih molitev je glavna tema pogovora s tistim, ki daje duhovne vaje (oz. z duhovnim spremljevalcem/ko).</p>
+  <h3>Ponavljanje odlomka</h3>
+  <p>Pri ponavljanju je pomembno, da se ustavim tam, kjer sem v prejšnji vaji čutil/a večje duhovno okušanje (tolažbo, potrtost ali kakšen drug duhovni vzgib, npr. veselje, hvaležnost, upanje, odpor, strah, dvom in podobno). Ker „duše ne nasiti in ne zadovolji obilnost znanja, temveč notranje čutenje in okušanje stvari“ (Dv 2), je ponavljanje najboljše sredstvo poglabljanja tega čutenja in okušanja.</p>
+  <div class="row2"><button class="pill" id="replayTour" type="button">Kako deluje stran</button><button class="pill primary" id="closeMethod" type="button">Zapri</button></div>
+</div>
+
+<!-- onboarding tour (first visit only; replay from "Potek molitve") -->
+<div id="tourShade" hidden></div>
+<div id="tourRing" hidden></div>
+<div id="tour" class="frost" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+  <h3 id="tourTitle"></h3>
+  <p id="tourText"></p>
+  <div class="tbar"><span class="count" id="tourCount"></span><button class="pill" id="tourSkip" type="button">Preskoči</button><button class="pill primary" id="tourNext" type="button">Naprej</button></div>
+</div>
+
+<!-- Small muted icons, shown on hover / after tap -->
+<div id="icons">
+  <button id="togglePassage" type="button" class="on" aria-label="Prikaži ali skrij odlomek" title="Odlomek">
+    <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 4v13a3 3 0 0 0 3 3"/><path d="M11 9h5M11 12h5"/></svg>
+  </button>
+  <button id="toggleTimer" type="button" aria-label="Prikaži ali skrij čas molitve" title="Čas molitve">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M10 3h4M12 3v3"/></svg>
+  </button>
+  <button id="openMethod" type="button" aria-label="Potek molitve" title="Potek molitve" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>
+  </button>
+  <button id="toggleTheme" type="button" aria-label="Temni ali svetli paneli" title="Temni / svetli paneli">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+  </button>
+</div>
+
+<script>
+(function () {
+  var body = document.body;
+  var passage = document.getElementById('passage');
+  var timer = document.getElementById('timer');
+  var togglePassage = document.getElementById('togglePassage');
+  var toggleTimer = document.getElementById('toggleTimer');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  /* ---------- muted icons: hover (mouse) / a few seconds after tap (touch) ---------- */
+  var hideIconsTimer = null;
+  function showIcons(ms) {
+    body.classList.add('show-icons');
+    clearTimeout(hideIconsTimer);
+    if (ms) hideIconsTimer = setTimeout(function () {
+      if (!iconsHovered) body.classList.remove('show-icons');
+    }, ms);
+  }
+  function hideIcons() { clearTimeout(hideIconsTimer); body.classList.remove('show-icons'); }
+  var icons = document.getElementById('icons');
+  var iconsHovered = false;
+  icons.addEventListener('pointerenter', function () { iconsHovered = true; });
+  icons.addEventListener('pointerleave', function () { iconsHovered = false; if (finePointer.matches) hideIcons(); });
+
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse') showIcons(3000);
+  });
+  document.documentElement.addEventListener('mouseleave', function () { if (!iconsHovered) hideIcons(); });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' && e.target.id === 'scene') showIcons(4000);
+  });
+
+  /* ---------- passage show / hide ---------- */
+  function setPassage(on) {
+    passage.classList.toggle('hidden', !on);
+    togglePassage.classList.toggle('on', on);
+  }
+  togglePassage.addEventListener('click', function () { setPassage(passage.classList.contains('hidden')); layout(); showIcons(4000); });
+  /* tap the reference (Lk 1,39–45) to fold the panel to its title, tap again to open */
+  passage.querySelector('.ref').addEventListener('click', function () {
+    passage.classList.toggle('collapsed'); userCollapsed = passage.classList.contains('collapsed'); layout();
+  });
+  document.getElementById('closePassage').addEventListener('click', function () { setPassage(false); });
+
+  /* ---------- timer panel show / hide ---------- */
+  function setTimerPanel(on) {
+    timer.classList.toggle('hidden', !on);
+    toggleTimer.classList.toggle('on', on);
+    if (on && joined && passage.classList.contains('hidden')) setPassage(true);
+    layout();
+  }
+  toggleTimer.addEventListener('click', function () { setTimerPanel(timer.classList.contains('hidden')); showIcons(4000); });
+
+  /* ---------- phone full screen ---------- */
+  var expand = document.getElementById('expand');
+  var savedPos = null;
+  expand.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var full = !passage.classList.contains('full');
+    if (full) { savedPos = { left: passage.style.left, top: passage.style.top }; }
+    passage.classList.toggle('full', full);
+    if (!full && savedPos) { passage.style.left = savedPos.left; passage.style.top = savedPos.top; }
+    if (!full) layout();
+    expand.setAttribute('aria-label', full ? 'Pomanjšaj' : 'Cel zaslon');
+  });
+
+  /* ---------- dragging: whole panel, mouse + finger (pointer events) ----------
+     - title bar (with grip) always drags
+     - text area: a mouse can drag it too; with a finger, vertical swipes scroll the
+       text natively (touch-action: pan-y), so a finger drags the panel from the bar
+     - buttons never start a drag */
+  var textEl = passage.querySelector('.text');
+  var drag = null;
+  function clampPos(x, y) {
+    var w = passage.offsetWidth, h = passage.offsetHeight;
+    return [Math.min(Math.max(0, x), Math.max(0, window.innerWidth - w)),
+            Math.min(Math.max(0, y), Math.max(0, window.innerHeight - h))];
+  }
+  function place(x, y) {
+    var c = clampPos(x, y);
+    passage.style.left = c[0] + 'px';
+    passage.style.top = c[1] + 'px';
+    passage.style.right = 'auto';
+    passage.style.bottom = 'auto';
+  }
+  passage.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    if (e.target.closest('button')) return;
+    if (passage.classList.contains('full')) return;
+    var inText = !!e.target.closest('.text');
+    if (inText && e.pointerType !== 'mouse') return;   // finger on text = scroll the text
+    var r = passage.getBoundingClientRect();
+    drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top,
+             x0: e.clientX, y0: e.clientY, pending: inText };
+    if (!inText) {
+      try { passage.setPointerCapture(e.pointerId); } catch (err) {}
+      passage.classList.add('dragging');
+      e.preventDefault();
+    }
+  });
+  passage.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.pending) {
+      // mouse pressed on the text: only become a drag after a small movement,
+      // so a plain click can still select / do nothing
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return;
+      drag.pending = false;
+      try { passage.setPointerCapture(e.pointerId); } catch (err) {}
+      passage.classList.add('dragging');
+    }
+    place(e.clientX - drag.dx, e.clientY - drag.dy);
+    passage.dataset.moved = '1';      // user placed it: automatic layout leaves the position alone
+    e.preventDefault();
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null; passage.classList.remove('dragging');
+  }
+  passage.addEventListener('pointerup', endDrag);
+  passage.addEventListener('pointercancel', endDrag);
+  passage.addEventListener('lostpointercapture', endDrag);
+  window.addEventListener('resize', function () { layout(); });
+
+  /* ---------- layout engine: image manifest -> subject centring + calm-area placement ---------- */
+  var scene = document.getElementById('scene');
+  var phoneMQ = window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)');
+  var joined = POGLED.TIMER_MODE === 'joined';
+  var userCollapsed = false;
+  if (joined) { timer.classList.add('joined'); timer.classList.remove('frost'); passage.appendChild(timer); }
+  function manifest() { return (POGLED.MANIFEST || {})[POGLED.IMAGE_ID] || null; }
+  /* where the image is drawn (object-fit: cover) for a given object-position */
+  var fitBox = null;   /* phone "fit faces" mode: the image is drawn smaller than the screen (set in layout) */
+  function frame(px, py) {
+    if (fitBox) return fitBox;
+    var iw = scene.naturalWidth || 1280, ih = scene.naturalHeight || 720;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s = Math.max(vw / iw, vh / ih), dw = iw * s, dh = ih * s;
+    return { vw: vw, vh: vh, dw: dw, dh: dh, ox: (vw - dw) * px, oy: (vh - dh) * py };
+  }
+  function toView(f, z) {   // image-% box -> viewport px rect, clipped to the screen
+    var l = f.ox + z.x / 100 * f.dw, t = f.oy + z.y / 100 * f.dh;
+    var r = l + z.w / 100 * f.dw, b = t + z.h / 100 * f.dh;
+    return { l: Math.max(0, l), t: Math.max(0, t), r: Math.min(f.vw, r), b: Math.min(f.vh, b) };
+  }
+  function hit(a, b) { var e = 1; return a.l < b.r - e && b.l < a.r - e && a.t < b.b - e && b.t < a.b - e; }   /* 1px tolerance */
+  function setBox(el, x, y, w, maxH) {
+    el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px';
+    el.style.right = 'auto'; el.style.bottom = 'auto';
+    if (w != null) el.style.width = Math.round(w) + 'px';
+    if (maxH != null) el.style.maxHeight = Math.round(maxH) + 'px';
+  }
+  function naturalSize(el) {   // size the panel wants without our inline limits
+    el.style.width = ''; el.style.maxHeight = '';
+    return { w: el.offsetWidth, h: el.offsetHeight };
+  }
+  function inZone(zr, w, h, anchor, m) {   // panel rect inside a zone rect, hugging the anchor corner
+    var x = anchor.indexOf('r') >= 0 ? zr.r - m - w : zr.l + m;
+    var y = anchor.indexOf('b') >= 0 ? zr.b - m - h : zr.t + m;
+    return { l: x, t: y, r: x + w, b: y + h };
+  }
+  function layout() {
+    var M = manifest(), phone = phoneMQ.matches;
+    /* 1. phone: centre the subject horizontally (and vertically if the image is cropped that way) */
+    var px = 0.5, py = 0.5;
+    fitBox = null; scene.classList.remove('fit');
+    scene.style.left = scene.style.top = scene.style.width = scene.style.height = '';
+    if (M && phone && M.faces) {
+      /* all faces must stay on screen: if the faces box is wider than the cover crop, draw the picture smaller
+         (full faces box + a little air), centred on the faces, over a soft blurred copy of itself */
+      var iw0 = scene.naturalWidth || 1280, ih0 = scene.naturalHeight || 720, vw0 = window.innerWidth, vh0 = window.innerHeight;
+      var cover = Math.max(vw0 / iw0, vh0 / ih0), need = (M.faces.w + 8) / 100;
+      if (need * iw0 * cover > vw0) {
+        var sc = Math.max(vw0 / iw0, vw0 / (need * iw0)), dw0 = iw0 * sc, dh0 = ih0 * sc;
+        var fcx = (M.faces.x + M.faces.w / 2) / 100, ox0 = Math.min(0, Math.max(vw0 - dw0, vw0 / 2 - fcx * dw0));
+        var navTop = POGLED.bottomReserve ? vh0 - POGLED.bottomReserve() : vh0 - 60;
+        var oy0 = Math.max(58, Math.min(vh0 * 0.16, navTop - dh0 - 150));
+        var tmr = document.getElementById('timer');   /* open timer: leave room for it above the faces */
+        if (tmr && !tmr.classList.contains('hidden') && !tmr.classList.contains('joined')) oy0 = Math.max(oy0, 58 + tmr.offsetHeight + 20 - M.faces.y / 100 * dh0);
+        fitBox = { vw: vw0, vh: vh0, dw: dw0, dh: dh0, ox: ox0, oy: oy0 };
+        scene.classList.add('fit');
+        scene.style.left = ox0 + 'px'; scene.style.top = oy0 + 'px'; scene.style.width = dw0 + 'px'; scene.style.height = dh0 + 'px';
+      }
+    }
+    if (M && phone && !fitBox) {
+      var f0 = frame(0.5, 0.5);
+      var cx = (M.subject.x + M.subject.w / 2) / 100, cy = (M.subject.y + M.subject.h / 2) / 100;
+      if (f0.dw > f0.vw + 1) {
+        var ox1 = f0.vw / 2 - f0.dw * cx;                                    /* subject centred */
+        if (M.faces) {                                                       /* keep every face inside, 3 % air */
+          var fl = f0.dw * (M.faces.x - 3) / 100, fr = f0.dw * (M.faces.x + M.faces.w + 3) / 100;
+          ox1 = Math.min(ox1, -fl > 0 ? 0 : -fl); ox1 = Math.max(ox1, f0.vw - fr);
+        }
+        ox1 = Math.min(0, Math.max(f0.vw - f0.dw, ox1));
+        px = -ox1 / (f0.dw - f0.vw);
+      }
+      if (f0.dh > f0.vh + 1) py = Math.min(1, Math.max(0, (f0.dh * cy - f0.vh / 2) / (f0.dh - f0.vh)));
+    }
+    scene.style.objectPosition = (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
+    var f = frame(px, py), m = phone ? 12 : 16, iconsReserve = (POGLED.bottomReserve ? POGLED.bottomReserve() : 60);
+    var avoid = [];
+    if (M) {
+      avoid.push(toView(f, M.faces || M.subject));
+      if (!phone) avoid.push(toView(f, M.subject));
+      (M.keep || []).forEach(function (k) { avoid.push(toView(f, k)); });
+    }
+    var screenR = { l: 0, t: 0, r: f.vw, b: f.vh - iconsReserve };
+    var placed = null;
+    /* 2. passage panel */
+    if (!passage.classList.contains('full')) {
+      if (!userCollapsed) passage.classList.remove('collapsed');
+      if (passage.dataset.moved) {
+        var r0 = passage.getBoundingClientRect(); place(r0.left, r0.top);
+        placed = passage.getBoundingClientRect(); placed = { l: placed.left, t: placed.top, r: placed.right, b: placed.bottom };
+      } else {
+        var nat = naturalSize(passage), mode = POGLED.PANEL_POSITION;
+        if (mode === 'auto' && M) {
+          var minH = 150;
+          var zones = M.quiet.map(function (q) {
+            var zr = toView(f, q); zr.b = Math.min(zr.b, screenR.b); return { zr: zr, a: q.anchor || 'tl' };
+          });
+          for (var i = 0; i < zones.length && !placed; i++) {
+            var zr = zones[i].zr, zw = zr.r - zr.l - 2 * m, zh = zr.b - zr.t - 2 * m;
+            if (zw < Math.min(nat.w, 300) || zh < minH) continue;
+            var w = Math.min(nat.w, zw), h = Math.min(nat.h, zh);
+            var rr = inZone(zr, w, h, zones[i].a, m);
+            if (avoid.some(function (a) { return hit(rr, a); })) continue;
+            setBox(passage, rr.l, rr.t, w, zh); placed = rr;
+          }
+          if (!placed) {
+            /* no calm zone big enough (typical on phones): use the band above or below the faces */
+            var fr = toView(f, M.faces || M.subject);
+            var capH = phone ? f.vh * POGLED.PHONE_PANEL_MAX : f.vh;
+            var below = { l: 0, t: fr.b + m, r: f.vw, b: screenR.b - m }, above = { l: 0, t: m, r: f.vw, b: fr.t - m };
+            var band = (below.b - below.t) >= (above.b - above.t) ? below : above;
+            var w2 = Math.min(nat.w, f.vw - 2 * m), bh = band.b - band.t;
+            if (bh < minH) passage.classList.add('collapsed');
+            var h2 = Math.min(passage.classList.contains('collapsed') ? naturalSize(passage).h : nat.h, bh, capH);
+            var y2 = band === below ? band.b - h2 : band.t;
+            setBox(passage, (f.vw - w2) / 2, y2, w2, Math.min(bh, capH));
+            placed = { l: (f.vw - w2) / 2, t: y2, r: (f.vw + w2) / 2, b: y2 + h2 };
+          }
+        } else {
+          /* presets (and fallback when an image has no manifest) */
+          var w3 = nat.w, h3 = Math.min(nat.h, f.vh - 2 * m), x3 = m, y3 = m;
+          if (mode === 'top-centre') x3 = (f.vw - w3) / 2;
+          if (mode === 'bottom-left') y3 = f.vh - iconsReserve - h3;
+          setBox(passage, x3, y3, null, null);
+          placed = { l: x3, t: y3, r: x3 + w3, b: y3 + h3 };
+        }
+        var rp = passage.getBoundingClientRect();   // real size after limits
+        placed = { l: rp.left, t: rp.top, r: rp.right, b: rp.bottom };
+      }
+    }
+    /* 3. separate timer: next calm zone that is free of the passage, faces and kept areas */
+    if (!joined) {
+      var tw = timer.offsetWidth, th = timer.offsetHeight, tp = null;
+      var blockers = avoid.slice(); if (POGLED.navRect) blockers.push(POGLED.navRect());
+      { var ic = document.getElementById('icons').getBoundingClientRect(); if (ic.width) blockers.push({ l: ic.left - 6, t: ic.top - 6, r: ic.right + 6, b: ic.bottom + 6 }); } if (placed && !passage.classList.contains('hidden')) blockers.push(placed);
+      var ok = function (rr) { return rr.l >= 0 && rr.t >= 0 && rr.r <= f.vw && rr.b <= f.vh && !blockers.some(function (a) { return hit(rr, a); }); };
+      if (M && POGLED.PANEL_POSITION === 'auto') {
+        var cands = [];
+        M.quiet.slice().reverse().forEach(function (q) {
+          var zr = toView(f, q); zr.b = Math.min(zr.b, screenR.b);
+          ['br', 'bl', 'tr', 'tl'].forEach(function (a) { cands.push(inZone(zr, tw, th, a, m)); });
+        });
+        var fr2 = toView(f, M.faces || M.subject);
+        cands.push({ l: f.vw - m - tw, t: m, r: f.vw - m, b: m + th });                         /* strip above the faces */
+        if (placed) cands.push({ l: f.vw - m - tw, t: placed.t - m - th, r: f.vw - m, b: placed.t - m }); /* just above the passage */
+        for (var j = 0; j < cands.length && !tp; j++) if (ok(cands[j])) tp = cands[j];
+        if (placed) cands.push({ l: f.vw - m - tw, t: placed.b + m, r: f.vw - m, b: placed.b + m + th });   /* just below the passage */
+        cands.push({ l: m, t: m, r: m + tw, b: m + th }, { l: f.vw - m - tw, t: f.vh * 0.5 - th / 2, r: f.vw - m, b: f.vh * 0.5 + th / 2 });
+        var topIcons = phone ? 58 : 0;   /* phone: icons sit top right */
+        cands = cands.map(function (c) { return c.t < topIcons ? { l: c.l, t: topIcons, r: c.r, b: topIcons + th } : c; });
+        for (var j2 = 0; j2 < cands.length && !tp; j2++) if (ok(cands[j2])) tp = cands[j2];
+        if (!tp) {   /* last resort: the on-screen spot that covers the least face, never the passage */
+          var faceR = toView(f, M.faces || M.subject), best = null, bestA = 1e9;
+          for (var y3 = topIcons + m; y3 + th <= f.vh - m; y3 += 12) for (var side = 0; side < 2; side++) {
+            var x4 = side ? f.vw - m - tw : m, c3 = { l: x4, t: y3, r: x4 + tw, b: y3 + th };
+            if (placed && hit(c3, placed)) continue; if (POGLED.navRect && hit(c3, POGLED.navRect())) continue;
+            var ia = Math.max(0, Math.min(c3.r, faceR.r) - Math.max(c3.l, faceR.l)) * Math.max(0, Math.min(c3.b, faceR.b) - Math.max(c3.t, faceR.t));
+            if (ia < bestA) { bestA = ia; best = c3; }
+          }
+          tp = best || { l: f.vw - m - tw, t: Math.max(m, (placed ? placed.t : f.vh) - m - th) };
+        }
+      }
+      if (tp) setBox(timer, tp.l, tp.t, null, null);
+      else { timer.style.left = ''; timer.style.top = ''; timer.style.right = ''; timer.style.bottom = ''; }
+    }
+  }
+  POGLED.layout = layout;
+  if (scene.complete) layout(); else scene.addEventListener('load', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+  /* ---------- passage text size (A- / A+) ---------- */
+  var SIZES = [14, 16, 19, 22, 26], DEFAULT_SIZE = 16;
+  var sizeIdx = SIZES.indexOf(DEFAULT_SIZE);
+  var fontDown = document.getElementById('fontDown'), fontUp = document.getElementById('fontUp');
+  try {
+    var savedSize = parseInt(localStorage.getItem('pogled.passageSize'), 10);
+    if (SIZES.indexOf(savedSize) >= 0) sizeIdx = SIZES.indexOf(savedSize);
+  } catch (e) {}
+  function applySize(save) {
+    passage.style.setProperty('--passage-size', SIZES[sizeIdx] + 'px');
+    fontDown.disabled = sizeIdx === 0;
+    fontUp.disabled = sizeIdx === SIZES.length - 1;
+    if (save) { try { localStorage.setItem('pogled.passageSize', String(SIZES[sizeIdx])); } catch (e) {} }
+    if (typeof POGLED.layout === 'function') POGLED.layout();
+  }
+  fontDown.addEventListener('click', function () { if (sizeIdx > 0) { sizeIdx--; applySize(true); } });
+  fontUp.addEventListener('click', function () { if (sizeIdx < SIZES.length - 1) { sizeIdx++; applySize(true); } });
+  applySize(false);
+
+  /* ---------- dark / light panels ---------- */
+  var toggleTheme = document.getElementById('toggleTheme');
+  var root = document.documentElement;
+  function applyTheme(theme, save) {
+    theme = POGLED.setTheme(theme);
+    toggleTheme.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('pogled.theme', theme); } catch (e) {} }
+  }
+  toggleTheme.addEventListener('click', function () {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    showIcons(4000);
+  });
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
+  /* ---------- prayer timer ---------- */
+  var STEP = 5, MIN = 5, MAX = 90;
+  var minutes = 30;            // chosen length
+  var remaining = 30 * 60;     // seconds left
+  var state = 'idle';          // idle | running | paused | ended
+  var endAt = 0, tick = null;
+  var timeDisplay = document.getElementById('timeDisplay');
+  var up = document.getElementById('up'), down = document.getElementById('down');
+  var startBtn = document.getElementById('start'), pauseBtn = document.getElementById('pause'), resetBtn = document.getElementById('reset');
+  var steps = document.getElementById('steps'), endMsg = document.getElementById('endMsg');
+
+  function fmt(s) {
+    s = Math.max(0, Math.ceil(s));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function render() {
+    timeDisplay.textContent = fmt(remaining);
+    var adjustable = state === 'idle';
+    steps.style.visibility = adjustable ? 'visible' : 'hidden';
+    up.disabled = minutes >= MAX; down.disabled = minutes <= MIN;
+    if (state === 'idle') { startBtn.hidden = false; pauseBtn.hidden = true; }
+    else if (state === 'running') { startBtn.hidden = true; pauseBtn.hidden = false; pauseBtn.textContent = 'Pavza'; }
+    else if (state === 'paused') { startBtn.hidden = true; pauseBtn.hidden = false; pauseBtn.textContent = 'Nadaljuj'; }
+    else { startBtn.hidden = true; pauseBtn.hidden = true; }
+  }
+  function setMinutes(m) {
+    minutes = Math.min(MAX, Math.max(MIN, m));
+    remaining = minutes * 60;
+    render();
+  }
+  up.addEventListener('click', function () { if (state === 'idle') setMinutes(minutes + STEP); });
+  down.addEventListener('click', function () { if (state === 'idle') setMinutes(minutes - STEP); });
+
+  var audioCtx = null;
+  function unlockAudio() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+  }
+  function bell() {
+    if (!audioCtx) return;
+    var t0 = audioCtx.currentTime + 0.02;
+    // soft bell: fundamental + gentle partials, slow decay
+    [[1, 0.16], [2.0, 0.05], [2.76, 0.035], [5.4, 0.012]].forEach(function (p, i) {
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = 660 * p[0];
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(p[1], t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 4.5 / (1 + i * 0.6));
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0); o.stop(t0 + 5);
+    });
+  }
+  function notify() {
+    var shown = false;
+    try {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Čas molitve je potekel', { body: (POGLED.current ? POGLED.current.ref + ' · ' + POGLED.current.title : ''), silent: true });
+        shown = true;
+      }
+    } catch (e) {}
+    endMsg.textContent = 'Čas molitve je potekel. Pogovor: Izrazim Bogu, kar me je nagovorilo, z zahvalo, prošnjo, češčenjem ... Končam z očenašem.';
+  }
+  function finish() {
+    clearInterval(tick); tick = null;
+    state = 'ended'; remaining = 0;
+    bell(); notify(); render();
+    setTimerPanel(true);
+  }
+  function loop() {
+    remaining = (endAt - Date.now()) / 1000;
+    if (remaining <= 0) { finish(); return; }
+    render();
+  }
+  function run() {
+    endAt = Date.now() + remaining * 1000;
+    state = 'running';
+    clearInterval(tick); tick = setInterval(loop, 250);
+    render();
+  }
+  startBtn.addEventListener('click', function () {
+    unlockAudio();
+    try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
+    endMsg.textContent = '';
+    run();
+  });
+  pauseBtn.addEventListener('click', function () {
+    if (state === 'running') {
+      remaining = (endAt - Date.now()) / 1000;
+      clearInterval(tick); tick = null;
+      state = 'paused'; render();
+    } else if (state === 'paused') { unlockAudio(); run(); }
+  });
+  resetBtn.addEventListener('click', function () {
+    clearInterval(tick); tick = null;
+    state = 'idle'; endMsg.textContent = '';
+    remaining = minutes * 60;
+    render();
+  });
+  document.addEventListener('visibilitychange', function () { if (state === 'running') loop(); });
+
+  render();
+})();
+</script>
+
+<script>
+/* ===== DVŽ navigation (added for dvz_site) ===== */
+(function () {
+  var D = window.DVZ, S = D.sessions;
+  var scene = document.getElementById('scene'), passage = document.getElementById('passage');
+  var chips = document.getElementById('chips'), nav = document.getElementById('nav'), list = document.getElementById('list');
+  var prevS = document.getElementById('prevS'), nextS = document.getElementById('nextS'), openList = document.getElementById('openList');
+  var order = []; S.forEach(function (s) { s.passages.forEach(function (id) { order.push(id); }); });
+  var cur = { s: S.length - 1, p: 0 };
+  POGLED.navRect = function () { var r = nav.getBoundingClientRect(); return { l: r.left - 6, t: r.top - 6, r: r.right + 6, b: r.bottom + 6 }; };
+  POGLED.bottomReserve = function () { return window.innerHeight - nav.getBoundingClientRect().top + 8; };
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function find(id) { for (var i = 0; i < S.length; i++) { var j = S[i].passages.indexOf(id); if (j >= 0) return { s: i, p: j }; } return null; }
+  function show(si, pi, opts) {
+    opts = opts || {};
+    cur = { s: si, p: pi };
+    var s = S[si], id = s.passages[pi], P = D.passages[id];
+    POGLED.IMAGE_ID = P.img ? id : null;
+    POGLED.current = P;
+    document.getElementById('refLabel').textContent = P.ref;
+    var gr = (P.grace && P.grace.length) ? '<p class="grace" title="Prošnja za milost (p. Janez, ' + esc(s.label) + ')"><b>Prošnja za milost:</b>' + P.grace.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</p>' : '';
+    var pl = P.place ? '<p class="place"><b>Kraj:</b> ' + esc(P.place) + '</p>' : '';
+    document.getElementById('passageText').innerHTML = '<h2>' + esc(P.title) + '</h2>' + pl + gr + (P.note ? '<p class="note">' + esc(P.note) + '</p>' : '') + P.html
+      + '<p class="src">' + esc(s.label + ' · ' + s.date) + ' · SSP</p>';
+    var gEl = document.querySelector('#passageText .grace'); if (gEl) gEl.addEventListener('click', function () { gEl.classList.toggle('open'); });
+    document.getElementById('passageText').scrollTop = 0;
+    var nt = document.querySelector('#passageText .note');
+    if (nt) nt.addEventListener('click', function () { nt.classList.toggle('open'); });
+    delete passage.dataset.moved;              // each image gets its own calm-area placement
+    passage.classList.remove('collapsed');
+    var bg = document.getElementById('sceneBg'); if (bg && P.img && bg.getAttribute('src') !== P.img) bg.src = P.img;
+    if (P.img) { scene.style.visibility = ''; if (scene.getAttribute('src') !== P.img) scene.src = P.img; scene.alt = P.alt; }
+    else { scene.removeAttribute('src'); scene.style.visibility = 'hidden'; scene.alt = ''; }   /* neutral placeholder = page background */
+    chips.innerHTML = '';
+    s.passages.forEach(function (pid, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'tab');
+      b.textContent = D.passages[pid].ref; b.setAttribute('aria-current', k === pi ? 'true' : 'false'); b.setAttribute('aria-selected', k === pi ? 'true' : 'false');
+      b.setAttribute('aria-label', (k + 1) + '. odlomek od ' + s.passages.length + ': ' + D.passages[pid].ref + ', ' + D.passages[pid].title);
+      b.title = D.passages[pid].title;
+      b.addEventListener('click', function () { show(si, k); });
+      chips.appendChild(b);
+    });
+    var act = chips.querySelector('[aria-current="true"]'); if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+    document.getElementById('whenLabel').textContent = s.label + ' · ' + s.date;
+    document.getElementById('latestTag').hidden = si !== S.length - 1;
+    prevS.disabled = si === 0; nextS.disabled = si === S.length - 1;
+    if (!opts.noHash) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+    if (POGLED.layout) { if (scene.complete) POGLED.layout(); }
+  }
+  scene.addEventListener('load', function () { if (POGLED.layout) POGLED.layout(); });
+  prevS.addEventListener('click', function () { if (cur.s > 0) show(cur.s - 1, 0); });
+  nextS.addEventListener('click', function () { if (cur.s < S.length - 1) show(cur.s + 1, 0); });
+  function buildList() {
+    var h = '';
+    for (var i = S.length - 1; i >= 0; i--) {
+      h += '<h4>' + esc(S[i].label + ' · ' + S[i].date) + (i === S.length - 1 ? ' · najnovejše' : '') + '</h4>';
+      S[i].passages.forEach(function (pid, k) {
+        var P = D.passages[pid];
+        h += '<button type="button" data-s="' + i + '" data-p="' + k + '"' + (i === cur.s && k === cur.p ? ' aria-current="true"' : '') + '><span class="r">' + esc(P.ref) + '</span>' + esc(P.title) + '</button>';
+      });
+    }
+    list.innerHTML = h;
+  }
+  function setList(on) {
+    if (on) buildList();
+    list.hidden = !on; openList.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) { var c = list.querySelector('[aria-current="true"]'); if (c) { c.scrollIntoView({ block: 'center' }); try { c.focus({ preventScroll: true }); } catch (e) {} } }
+    else if (document.activeElement && list.contains(document.activeElement)) openList.focus();
+  }
+  openList.addEventListener('click', function (e) { e.stopPropagation(); setList(list.hidden); });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-s]'); if (!b) return;
+    show(+b.dataset.s, +b.dataset.p); setList(false);
+  });
+  document.addEventListener('pointerdown', function (e) { if (!list.hidden && !list.contains(e.target) && !openList.contains(e.target)) setList(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    var g = order.indexOf(S[cur.s].passages[cur.p]);
+    if (e.key === 'ArrowRight' && g < order.length - 1) { var n = find(order[g + 1]); show(n.s, n.p); }
+    else if (e.key === 'ArrowLeft' && g > 0) { var q = find(order[g - 1]); show(q.s, q.p); }
+    else if (e.key === 'Escape' && !list.hidden) setList(false);
+  });
+  /* simple swipe on the picture: left = next passage, right = previous */
+  var sx = null, sy = null;
+  scene.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  scene.addEventListener('touchend', function (e) {
+    if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) {
+      var g = order.indexOf(S[cur.s].passages[cur.p]);
+      var t = dx < 0 ? order[g + 1] : order[g - 1]; if (t) { var n = find(t); show(n.s, n.p); }
+    }
+  }, { passive: true });
+  /* the address always opens on the latest gradivo, unless a passage is named after # */
+  var start = location.hash ? find(location.hash.slice(1)) : null;
+  if (start) show(start.s, start.p, { noHash: true }); else show(S.length - 1, 0, { noHash: true });
+  window.addEventListener('resize', function () { if (POGLED.layout) POGLED.layout(); });
+  POGLED.show = show;
+})();
+</script>
+
+<script>
+/* ===== method panel ("Potek molitve") + onboarding tour (dvz_site extras) ===== */
+(function () {
+  var method = document.getElementById('method'), openM = document.getElementById('openMethod'), lastFocus = null;
+  function setMethod(on) {
+    method.hidden = !on; openM.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) { lastFocus = document.activeElement; method.scrollTop = 0; method.focus(); } else if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openM.addEventListener('click', function (e) { e.stopPropagation(); setMethod(method.hidden); });
+  document.getElementById('closeMethod').addEventListener('click', function () { setMethod(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !method.hidden) setMethod(false); });
+  document.addEventListener('pointerdown', function (e) { if (!method.hidden && !method.contains(e.target) && !openM.contains(e.target)) setMethod(false); });
+
+  var phone = window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)').matches;
+  var STEPS = [
+    { sel: null, t: 'Dobrodošli', x: 'Pogled v odlomek: ena slika in besedilo za vsak odlomek iz gradiva DVŽ. Kratek sprehod po gumbih, potem stran ne bo več spraševala.' },
+    { sel: '#passage', t: 'Odlomek', x: 'Besedilo odlomka s prošnjo za milost. Ploščo lahko premaknete; tap na sklic (npr. Lk 1,46–56) jo zloži.' },
+    { sel: '#passage .tools', t: 'Velikost črk', x: 'A− in A+ pomanjšata ali povečata besedilo. Stran si izbiro zapomni.' },
+    { sel: '#chips', t: 'Odlomki tega gradiva', x: 'Med odlomki istega gradiva preklopite tukaj. Za ponavljanje se lahko vedno vrnete na prejšnji odlomek.' + (phone ? ' Sliko lahko tudi podrsate levo ali desno.' : ' Puščici ← → na tipkovnici delujeta tudi.') },
+    { sel: '#nav .row', t: 'Gradiva', x: 'Puščici preklopita na starejše ali novejše gradivo, datum odpre seznam vseh odlomkov. Stran se vedno odpre na najnovejšem gradivu.' },
+    { sel: '#toggleTimer', t: 'Čas molitve', x: 'Ura odpre merilnik časa molitve (privzeto 30 minut). Teče naprej, tudi ko zamenjate odlomek.' },
+    { sel: '#openMethod', t: 'Potek molitve', x: 'Tu je potek kontemplacije iz gradiva p. Janeza: priprava, vstop, prošnja, središče, pogovor, refleksija in ponavljanje.' },
+    { sel: '#toggleTheme', t: 'Svetlo ali temno', x: 'Preklop med svetlimi in temnimi ploščami. Stran si izbiro zapomni.' }
+  ];
+  var KEY = 'pogled.tourSeen', i = 0;
+  var shade = document.getElementById('tourShade'), ring = document.getElementById('tourRing'), box = document.getElementById('tour');
+  var tt = document.getElementById('tourTitle'), tx = document.getElementById('tourText'), tc = document.getElementById('tourCount');
+  var next = document.getElementById('tourNext'), skip = document.getElementById('tourSkip');
+  function place() {
+    var st = STEPS[i], el = st.sel && document.querySelector(st.sel), vw = window.innerWidth, vh = window.innerHeight;
+    var bw = box.offsetWidth, bh = box.offsetHeight, m = 12;
+    if (!el || !el.getBoundingClientRect().width) {
+      ring.style.left = (vw / 2) + 'px'; ring.style.top = (vh / 2) + 'px'; ring.style.width = ring.style.height = '0px';
+      box.style.left = ((vw - bw) / 2) + 'px'; box.style.top = ((vh - bh) / 2) + 'px'; return;
+    }
+    var r = el.getBoundingClientRect(), pad = 6;
+    var rt = Math.max(2, r.top - pad), rb = Math.min(vh - 2, r.bottom + pad);
+    ring.style.left = (r.left - pad) + 'px'; ring.style.top = rt + 'px'; ring.style.width = (r.width + 2 * pad) + 'px'; ring.style.height = (rb - rt) + 'px';
+    var x = Math.min(vw - bw - m, Math.max(m, r.left + r.width / 2 - bw / 2)), y;
+    if (rb + m + bh <= vh - m) y = rb + m; else if (rt - m - bh >= m) y = rt - m - bh; else y = Math.max(m, (vh - bh) / 2);
+    if (y < rb && y + bh > rt && r.height > vh * 0.3) {   /* tall target (passage panel): put the card beside or over its lower part */
+      if (r.right + m + bw <= vw - m) x = r.right + m; else if (r.left - m - bw >= m) x = r.left - m - bw; else y = vh - bh - m - 110;
+    }
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  function show() {
+    var st = STEPS[i];
+    tt.textContent = st.t; tx.textContent = st.x; tc.textContent = (i + 1) + ' / ' + STEPS.length;
+    next.textContent = i === STEPS.length - 1 ? 'Začnimo' : 'Naprej';
+    skip.hidden = i === STEPS.length - 1;
+    requestAnimationFrame(place);
+  }
+  function start() {
+    i = 0; document.body.classList.add('touring', 'show-icons');
+    var p = document.getElementById('passage'); if (p.classList.contains('hidden')) document.getElementById('togglePassage').click();
+    shade.hidden = ring.hidden = box.hidden = false; show(); next.focus();
+  }
+  function end() {
+    shade.hidden = ring.hidden = box.hidden = true; document.body.classList.remove('touring', 'show-icons');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  next.addEventListener('click', function () { if (i < STEPS.length - 1) { i++; show(); } else end(); });
+  skip.addEventListener('click', end);
+  document.addEventListener('keydown', function (e) { if (!box.hidden && e.key === 'Escape') end(); }, true);
+  window.addEventListener('resize', function () { if (!box.hidden) place(); });
+  document.getElementById('replayTour').addEventListener('click', function () { setMethod(false); setTimeout(start, 150); });
+  POGLED.startTour = start;
+  /* the timer changes width when it starts (Pavza appears): re-place it so it never grows over a face or the icons */
+  if (window.ResizeObserver) { var lastW = 0; new ResizeObserver(function () { var t = document.getElementById('timer'); if (t.offsetWidth !== lastW) { lastW = t.offsetWidth; if (POGLED.layout) POGLED.layout(); } }).observe(document.getElementById('timer')); }
+  var seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (!seen) setTimeout(start, 900);
+})();
+</script>
+</body>
+</html>

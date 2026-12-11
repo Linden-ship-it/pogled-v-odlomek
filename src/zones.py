@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Hand-tagged manifest zones (percent of the 1280x720 image) -> /workspace/personal/dvz_site/manifest.json."""
+import json, pathlib
+def Z(x, y, w, h, a=None):
+    d = dict(x=x, y=y, w=w, h=h)
+    if a: d['anchor'] = a
+    return d
+IMG = {
+ 'ps-121': dict(alt='Romar na prašni poti v judejskih gričih dviga oči h goram', subject=Z(40,33,18,60), faces=Z(45,34,8,9), keep=[Z(38,22,22,14)], quiet=[Z(0,0,38,48,'tl'), Z(0,72,40,28,'bl'), Z(60,62,40,38,'br')]),
+ 'ps-126': dict(alt='Vesele družine se vračajo domov, mož nosi snop ječmena, potok v suhi strugi spet teče', subject=Z(39,20,48,78), faces=Z(40,20,46,42), keep=[], quiet=[Z(0,0,38,50,'tl'), Z(0,62,38,38,'bl')]),
+ 'ps-131': dict(alt='Mati na rogoznici na dvorišču, odstavljeni otrok mirno počiva v njenem naročju', subject=Z(24,22,45,76), faces=Z(43,26,18,32), keep=[], quiet=[Z(0,0,38,50,'tl'), Z(0,0,48,22,'tl')]),
+ 'ef-1-3-14': dict(alt='Hišna skupnost na dvorišču posluša branje pisma, zlata svetloba pada nanje', subject=Z(30,18,45,80), faces=Z(40,18,30,22), keep=[], quiet=[Z(0,0,46,40,'tl')]),
+ 'ef-3-14-21': dict(alt='Pavel kleči v molitvi v preprosti sobi, skozi odprtino se razpira širno nebo v mraku', subject=Z(29,21,28,70), faces=Z(36,22,10,15), keep=[], quiet=[Z(53,0,47,32,'tr'), Z(0,0,30,50,'tl'), Z(56,78,44,22,'br')]),
+ 'flp-3-7-16': dict(alt='Mož teče po prašni poti proti vzhajajočemu soncu, za seboj pušča plašč, usnjeno mošnjo in zvitke', subject=Z(32,10,32,84), faces=Z(52,12,10,13), keep=[Z(0,68,32,30)], quiet=[Z(0,0,32,36,'tl'), Z(62,58,38,42,'br')]),
+ 'kol-1-9-23': dict(alt='Skupnost v Kolosah pod figovcem posluša branje pisma, za njimi široka dolina reke Likos in beli skalni pragovi Hierapolisa', subject=Z(52,22,20,76), faces=Z(44,22,36,32), keep=[], quiet=[Z(0,0,46,40,'tl')]),
+ 'iz-6-1-8': dict(alt='Izaija kleči v svetišču, polnem dima; nad prestolom je samo svetloba, iz nje teče rob oblačila, nad njim serafa', subject=Z(33,50,30,46), faces=Z(40,54,10,10), keep=[Z(44,0,42,44)], quiet=[Z(0,0,33,52,'tl'), Z(0,58,32,42,'bl')]),
+ 'lk-9-57-62': dict(alt='Jezus hodi po poti z mladeničem in se obrne k njemu; v daljavi orač z volom, majhna lisica v skalah', subject=Z(25,26,31,72), faces=Z(32,27,17,13), keep=[Z(62,37,13,13), Z(67,81,7,8)], quiet=[Z(0,0,50,25,'tl'), Z(0,72,24,28,'bl'), Z(58,48,42,30,'tr')]),
+ 'lk-14-25-33': dict(alt='Jezus se na poti obrne k veliki množici; na griču stoji nedokončan stolp', subject=Z(36,28,28,72), faces=Z(47,30,10,14), keep=[Z(68,2,18,24)], quiet=[Z(0,0,62,24,'tl'), Z(0,75,36,25,'bl')]),
+ 'mt-1-1-17': dict(alt='Jožef drži novorojenega Jezusa, Marija ob njem; na večernem nebu bleda vrsta prednikov', subject=Z(40,32,46,68), faces=Z(54,35,24,22), keep=[Z(10,3,85,36)], quiet=[Z(0,44,30,30,'tl'), Z(0,70,40,30,'bl')]),
+ 'lk-1-5-25': dict(alt='Zaharija se v svetišču ob zlatem kadilnem oltarju prestraši angela; zunaj moli množica', subject=Z(29,8,71,92), faces=Z(41,10,44,28), keep=[Z(49,64,28,36), Z(12,40,16,33)], quiet=[Z(0,0,29,38,'tl'), Z(0,80,28,20,'bl')]),
+ 'lk-1-26-38': dict(alt='Marija kleči na rogoznici z volno in vretenom, angel Gabriel ji spregovori v preprosti hiši v Nazaretu', subject=Z(44,15,56,85), faces=Z(56,22,30,32), keep=[], quiet=[Z(0,0,40,66,'tl')]),
+ 'iz-7-10-14': dict(alt='Izaija govori kralju Ahazu ob vodovodu pred Jeruzalemom; kralj prekriža roke', subject=Z(10,15,80,85), faces=Z(20,17,58,26), keep=[Z(35,0,18,30)], quiet=[Z(0,0,34,22,'tl')]),
+ 'mt-1-18-25': dict(alt='Jožef spi na rogoznici, angel v sanjah; ob zori sprejme Marijo pri vratih', subject=Z(58,15,37,85), faces=Z(64,18,22,22), keep=[Z(8,52,14,20), Z(25,8,24,48)], quiet=[Z(0,0,26,50,'tl'), Z(49,0,16,24,'tl')]),
+ 'lk-1-39-45': dict(alt='Marija prihaja po prašni poti in objame Elizabeto pred hišo v Ajn Karemu', subject=Z(56,16,36,84), faces=Z(62,17,22,22), keep=[Z(29,19,27,20), Z(16,53,10,29)], quiet=[Z(0,0,30,52,'tl'), Z(0,0,54,19,'tl'), Z(27,40,27,30,'tl'), Z(0,80,46,20,'br')]),
+ 'lk-1-46-56': dict(alt='Marija z dvignjenimi rokami poje hvalnico, Elizabeta sedi ob njej, Zaharija gleda z vrat', subject=Z(36,17,56,83), faces=Z(47,17,42,28), keep=[Z(30,20,22,20)], quiet=[Z(0,0,30,40,'tl'), Z(0,0,50,18,'tl'), Z(0,75,34,25,'bl')]),
+ 'iz-11-1-9': dict(alt='Iz štora požene zelena mladika; deček vodi leva, volk leži z jagnjetom', subject=Z(38,8,30,75), faces=Z(53,9,10,14), keep=[Z(38,38,20,45), Z(16,44,26,28)], quiet=[Z(0,0,36,42,'tl'), Z(0,72,30,28,'bl')]),
+ 'lk-1-57-66': dict(alt='Elizabeta drži novorojenega Janeza, Zaharija drži prazno deščico in hvali Boga, sosedje se čudijo', subject=Z(34,20,52,80), faces=Z(46,22,28,30), keep=[], quiet=[Z(0,0,40,32,'tl')]),
+}
+REGEN = {'iz-6-1-8', 'kol-1-9-23', 'flp-3-7-16', 'lk-9-57-62', 'mt-1-18-25', 'lk-1-26-38', 'lk-1-57-66', 'ef-3-14-21', 'lk-1-5-25'}
+STATUS = {k: 'regenerated 11 Dec 2026 under Florian\'s decision method; original in img/originals/, see DECISIONS.md' for k in REGEN}
+STATUS['lk-1-46-56'] = 'local edit 11 Dec 2026 (large gecko replaced by wall, tiny faint gecko); original in img/originals/'
+STATUS['lk-1-39-45'] = 'rev3_animals_r2 (smaller hyrax and gecko) 11 Dec 2026; previous authorized merge rev2 in img/originals/'
+for k, v in IMG.items():
+    v['file'] = f'img/{k}.jpg'
+    v['status'] = STATUS.get(k, 'generated 11 Dec 2026; kept (no change needed or no better attempt), see DECISIONS.md')
+pathlib.Path(str(pathlib.Path(__file__).resolve().parent.parent / 'manifest.json')).write_text(json.dumps({'version': 1, 'image_size': [1280, 720], 'images': IMG}, ensure_ascii=False, indent=1))
+print(len(IMG))
