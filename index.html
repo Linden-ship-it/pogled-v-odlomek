@@ -588,7 +588,8 @@
   #icons { gap: 0 !important; pointer-events: none !important; justify-content: flex-start; }
   #icons > button, #moreItems > button { pointer-events: auto; flex: 0 0 auto; }
   #icons > * + * { margin-left: 6px; }
-  #moreItems { display: flex; overflow: hidden; max-width: 0; opacity: 0; visibility: hidden; margin-left: 0 !important;
+  #moreItems { flex: 0 0 auto; /* C21: the row keeps the old five-button width, so without this the slide-out shrank to ~2 buttons and clipped Pomoč */
+    display: flex; overflow: hidden; max-width: 0; opacity: 0; visibility: hidden; margin-left: 0 !important;
     transition: max-width .28s ease, opacity .2s ease, margin .28s ease, visibility 0s linear .28s; }
   #moreItems > * + * { margin-left: 6px; }
   #icons.more-open #moreItems { max-width: 220px; opacity: 1; visibility: visible; margin-left: 6px !important; transition: max-width .28s ease, opacity .2s ease .05s, margin .28s ease; }
