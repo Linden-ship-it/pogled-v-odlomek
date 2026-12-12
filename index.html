@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a1410">
+<meta name="theme-color" content="#f3e6c9" id="metaThemeColor">   <!-- C20: Safari bars follow the panel theme (was #1a1410 = black bars) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">   <!-- C20: solid status bar, never over the buttons -->
+<meta name="apple-mobile-web-app-title" content="Pogled">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="color-scheme" content="only light" id="metaColorScheme">
 <script src="data.js"></script>
 <script>
@@ -49,6 +55,8 @@
     root.style.colorScheme = t === 'dark' ? 'only dark' : 'only light';
     var m = document.getElementById('metaColorScheme');
     if (m) m.setAttribute('content', t === 'dark' ? 'only dark' : 'only light');
+    var tc = document.getElementById('metaThemeColor');   /* C20: warm parchment / deep brown browser bars */
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#221d19' : '#f3e6c9');
     return t;
   };
   POGLED.savedTheme = function () {
@@ -98,6 +106,8 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { overscroll-behavior-x: none; }   /* job 8b: a rightward pan must not trigger the browser's back-swipe */
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #1a1410; overflow: hidden; }
+  html[data-theme="light"], html[data-theme="light"] body { background: #f3e6c9; }   /* C20: page colour behind Safari's bars */
+  html[data-theme="dark"], html[data-theme="dark"] body { background: #221d19; }
   #scene { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; border: 0; user-select: none; -webkit-user-drag: none; }
 
   html[data-theme="light"] { color-scheme: only light; }
@@ -570,6 +580,55 @@
     border-radius: 14px; background: var(--parchment-strong); z-index: 40;
   }
   #passage.full #expand { display: inline-flex; }
+
+  /* ===== C20 (12 Dec 2026) ===== */
+  /* 1. top row = passage, timer, ⋯ ; ⋯ slides the other three out sideways. The row keeps its old five-button
+        footprint for the automatic layout (width set in JS), so every default panel/timer position is unchanged;
+        the empty part lets touches through to the timer or picture under it. */
+  #icons { gap: 0 !important; pointer-events: none !important; justify-content: flex-start; }
+  #icons > button, #moreItems > button { pointer-events: auto; flex: 0 0 auto; }
+  #icons > * + * { margin-left: 6px; }
+  #moreItems { display: flex; overflow: hidden; max-width: 0; opacity: 0; visibility: hidden; margin-left: 0 !important;
+    transition: max-width .28s ease, opacity .2s ease, margin .28s ease, visibility 0s linear .28s; }
+  #moreItems > * + * { margin-left: 6px; }
+  #icons.more-open #moreItems { max-width: 220px; opacity: 1; visibility: visible; margin-left: 6px !important; transition: max-width .28s ease, opacity .2s ease .05s, margin .28s ease; }
+  #moreBtn svg { fill: currentColor; stroke: none; }
+  #icons.more-open #moreBtn { opacity: .95; }
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+    #icons { justify-content: flex-end; right: calc(var(--ui-gap) + env(safe-area-inset-right)); }
+    #icons.icons-low { justify-content: center; }
+  }
+  #icons { left: calc(var(--ui-gap) + env(safe-area-inset-left)); }
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) { #icons { left: auto; } }
+  #timer { right: calc(var(--ui-gap) + env(safe-area-inset-right)); }
+  /* 4. bell / mute at the top LEFT of the card (the + arrow covered it at the top right on iPhone) */
+  #timer .bellmute { left: 8px; right: auto; }
+  #timer.dock-mini.mini-open .msg:not(:empty) { display: block; }
+  #timer.dock-mini:not(.mini-open) { width: auto; }   /* the pill is only as wide as its time and 🙏 (also sideways) */
+  /* 4. the phone card used width:auto, so near the right edge the browser shrank it to the space left (Pavza wrapped
+        away). Now it always has its natural width; the position is clamped instead. The note never widens the card. */
+  #timer .msg { width: 0; min-width: 100%; }
+  @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+    #timer:not(.joined) { width: max-content; max-width: calc(100vw - 2 * var(--ui-gap)); }
+  }
+  /* 5. end of the timer: a clearly visible pulse (card glow + blinking time + stronger edge glow) */
+  @keyframes endGlow2 {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232,184,104,0), 0 6px 22px rgba(30,18,8,.18); border-color: var(--edge); }
+    50% { box-shadow: 0 0 0 5px rgba(240,186,92,.85), 0 0 46px 16px rgba(240,180,90,.8); border-color: rgba(240,186,92,1); }
+  }
+  @keyframes endBlink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  @keyframes vignetteBreath2 { 0%, 100% { opacity: .18; } 50% { opacity: .62; } }
+  #timer.end-alert { animation: endGlow2 1.2s ease-in-out infinite; }
+  #timer.end-alert .time { animation: endBlink 1.2s ease-in-out infinite; color: #8a4f10; }
+  html[data-theme="dark"] #timer.end-alert .time { color: #f2c477; }
+  #endVignette.on { animation: vignetteBreath2 1.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    #endVignette.on { animation: none; opacity: .4; }
+    #timer.end-alert { animation: none; box-shadow: 0 0 0 5px rgba(240,186,92,.85), 0 0 40px 14px rgba(240,180,90,.7); }
+    #timer.end-alert .time { animation: none; }
+  }
+  #method .tip { margin: .8em 0 0; font-size: .85em; font-style: italic; color: var(--ink-soft); }
+  #timer[data-state="ringing"] #reset, #timer[data-state="acknowledged"] #reset { opacity: 1; background: var(--glass-strong, rgba(255,250,240,.85)); color: inherit; font-weight: 600; box-shadow: 0 0 0 1.5px currentColor; }
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
@@ -658,6 +717,7 @@
   <p>Refleksijo kratko zapišem v svoj duhovni dnevnik. Refleksija posameznih molitev je glavna tema pogovora s tistim, ki daje duhovne vaje (oz. z duhovnim spremljevalcem/ko).</p>
   <h3>Ponavljanje odlomka</h3>
   <p>Pri ponavljanju je pomembno, da se ustavim tam, kjer sem v prejšnji vaji čutil/a večje duhovno okušanje (tolažbo, potrtost ali kakšen drug duhovni vzgib, npr. veselje, hvaležnost, upanje, odpor, strah, dvom in podobno). Ker „duše ne nasiti in ne zadovolji obilnost znanja, temveč notranje čutenje in okušanje stvari“ (Dv 2), je ponavljanje najboljše sredstvo poglabljanja tega čutenja in okušanja.</p>
+  <p class="tip">Nasvet za iPhone: v Safariju tapnite Deli in nato Dodaj na začetni zaslon. Z nove ikone se stran odpre čez cel zaslon, brez vrstic brskalnika, kar je lepše za molitev.</p>
   <p class="credit" style="margin:1.2em 0 0; font-size:.75em; color:var(--ink-soft);">Svetopisemska besedila: Slovenski standardni prevod (SSP), © Svetopisemska družba Slovenije.</p>
   <div class="row2"><button class="pill" id="replayTour" type="button">Kako deluje stran</button><button class="pill primary" id="closeMethod" type="button">Zapri</button></div>
 </div>
@@ -679,15 +739,20 @@
   <button id="toggleTimer" type="button" class="on" aria-label="Prikaži ali skrij čas molitve" title="Čas molitve">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M10 3h4M12 3v3"/></svg>
   </button>
-  <button id="openMethod" type="button" aria-label="Potek molitve" title="Potek molitve" aria-haspopup="dialog">
+  <div id="moreItems" aria-hidden="true">
+    <button id="openMethod" type="button" aria-label="Potek molitve" title="Potek molitve" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>
   </button>
-  <button id="toggleTheme" type="button" aria-label="Temni ali svetli paneli" title="Temni / svetli paneli">
+    <button id="toggleTheme" type="button" aria-label="Temni ali svetli paneli" title="Temni / svetli paneli">
     <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
   </button>
-  <button id="helpBtn" type="button" aria-label="Pomoč: kako deluje stran" title="Pomoč: kako deluje stran">
+    <button id="helpBtn" type="button" aria-label="Pomoč: kako deluje stran" title="Pomoč: kako deluje stran">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2-2.4 3.6"/><path d="M12 17h.01"/></svg>
+  </button>
+  </div>
+  <button id="moreBtn" type="button" aria-expanded="false" aria-controls="moreItems" aria-label="Več: potek molitve, svetle ali temne plošče, pomoč" title="Več">
+    <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>
   </button>
 </div>
 
@@ -711,6 +776,7 @@
   }
   function hideIcons() { clearTimeout(hideIconsTimer); body.classList.remove('show-icons'); }
   var icons = document.getElementById('icons');
+  (function () { var b = document.getElementById('togglePassage'); if (b && b.offsetWidth) icons.style.width = (5 * b.offsetWidth + 4 * 6) + 'px'; })();   /* C20: old five-button footprint */
   var iconsHovered = false;
   icons.addEventListener('pointerenter', function () { iconsHovered = true; });
   icons.addEventListener('pointerleave', function () { iconsHovered = false; if (finePointer.matches) hideIcons(); });
@@ -875,7 +941,7 @@
   if (joined) { timer.classList.add('joined'); timer.classList.remove('frost'); passage.appendChild(timer); }
   function manifest() { return (POGLED.MANIFEST || {})[POGLED.IMAGE_ID] || null; }
   /* where the image is drawn (object-fit: cover) for a given object-position */
-  var fitBox = null;   /* phone picture box (C7: always cover size, set in layout; panned with translate3d) */
+  var fitBox = null, lastFitKey = null;   /* C20: same picture + same screen -> a re-layout keeps the user's pan */   /* phone picture box (C7: always cover size, set in layout; panned with translate3d) */
   function frame(px, py) {
     if (fitBox) return fitBox;
     var iw = scene.naturalWidth || 1280, ih = scene.naturalHeight || 720;
@@ -911,6 +977,7 @@
     var M = manifest(), phone = phoneMQ.matches;
     /* 1. phone: centre the subject horizontally (and vertically if the image is cropped that way) */
     var px = 0.5, py = 0.5;
+    var keepT = scene.style.transform;   /* C20: the user's pan (translate3d), kept unless the picture or the screen changed */
     fitBox = null; scene.classList.remove('fit');
     scene.style.left = scene.style.top = scene.style.width = scene.style.height = ''; scene.style.transform = '';   /* B2: fit-mode pan offset */
     /* C7 (11 Dec 2026, Florian): every phone picture fills the whole screen - no smaller picture over blurred bars.
@@ -936,7 +1003,10 @@
       fitBox = { vw: vw0, vh: vh0, dw: dw0, dh: dh0, ox: ox0, oy: oy0 };
       scene.classList.add('fit');
       scene.style.left = ox0 + 'px'; scene.style.top = oy0 + 'px'; scene.style.width = dw0 + 'px'; scene.style.height = dh0 + 'px';
-    }
+      var fk = POGLED.IMAGE_ID + '|' + vw0 + 'x' + vh0 + '|' + Math.round(ox0) + '|' + Math.round(oy0);
+      if (keepT && fk === lastFitKey) scene.style.transform = keepT;
+      lastFitKey = fk;
+    } else lastFitKey = null;
     /* C1 (11 Dec 2026): wide screens (browser bars make the viewport wider than 16:9) crop the picture at the top and
        bottom. Instead of a centre crop, keep the top of every face and kept area (seraph, vision, tower ...) inside with
        2 % air, then the bottom of the faces; an optional manifest "focusY" (0 top .. 1 bottom) overrides. */
@@ -1360,7 +1430,9 @@
   var STEP = 5, MIN = 5, MAX = 90;
   var minutes = 30;            // chosen length
   var remaining = 30 * 60;     // seconds left
-  var state = 'idle';          // idle | running | paused | ended
+  /* C20: explicit states. idle -> running (<-> paused) -> ringing (00:00, bowl + pulse) -> acknowledged (one tap; the
+     reflection note shows and stays) -> idle (only Ponastavi). Nothing but running -> ringing starts the ringing. */
+  var state = 'idle';          // idle | running | paused | ringing | acknowledged
   var endAt = 0, tick = null;
   var timeDisplay = document.getElementById('timeDisplay');
   var up = document.getElementById('up'), down = document.getElementById('down');
@@ -1381,7 +1453,10 @@
     else if (state === 'running') { startBtn.hidden = true; pauseBtn.hidden = false; pauseBtn.textContent = 'Pavza'; }
     else if (state === 'paused') { startBtn.hidden = true; pauseBtn.hidden = false; pauseBtn.textContent = 'Nadaljuj'; }
     else { startBtn.hidden = true; pauseBtn.hidden = true; }
+    timer.setAttribute('data-state', state);
+    document.body.classList.toggle('timer-ended', state === 'ringing' || state === 'acknowledged');
   }
+  POGLED.timerState = function () { return state; };
   function setMinutes(m) {
     minutes = Math.min(MAX, Math.max(MIN, m));
     remaining = minutes * 60;
@@ -1420,16 +1495,28 @@
         shown = true;
       }
     } catch (e) {}
-    endMsg.textContent = 'Čas molitve je potekel. Pogovor: Izrazim Bogu, kar me je nagovorilo, z zahvalo, prošnjo, češčenjem ... Končam z očenašem.';
   }
+  var NOTE = 'Čas molitve je potekel. Pogovor: Izrazim Bogu, kar me je nagovorilo, z zahvalo, prošnjo, češčenjem ... Končam z očenašem.';   /* wording unchanged */
   function finish() {
     clearInterval(tick); tick = null;
-    state = 'ended'; remaining = 0;
+    if (state !== 'running') return;   /* C20: the only way into ringing */
+    state = 'ringing'; remaining = 0;
     if (!POGLED.endAlert) bell();   /* U19: the new singing-bowl alert replaces the old end bell (no double sound) */
     notify(); render();
     setTimerPanel(true);
-    if (POGLED.endAlert) POGLED.endAlert.start();
+    if (POGLED.endAlert) POGLED.endAlert.start(); else acknowledge();
   }
+  /* C20: one tap while ringing (anywhere), or the end of the rings: stop the sound and pulse, show the note */
+  function acknowledge() {
+    if (state !== 'ringing') return;
+    state = 'acknowledged';
+    if (POGLED.endAlert) { POGLED.endAlert.stop(); POGLED.endAlert.wake(false); }
+    endMsg.textContent = NOTE;
+    render();
+    if (timer.classList.contains('dock-mini')) timer.classList.add('mini-open');   /* a folded pill unfolds so the note is seen */
+    if (POGLED.layout) POGLED.layout({ noAnim: true });
+  }
+  POGLED.timerAck = acknowledge;
   function loop() {
     remaining = (endAt - Date.now()) / 1000;
     if (remaining <= 0) { finish(); return; }
@@ -1443,6 +1530,7 @@
     render();
   }
   startBtn.addEventListener('click', function () {
+    if (state !== 'idle') return;
     unlockAudio();
     if (POGLED.endAlert) POGLED.endAlert.prime(audioCtx);
     try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
@@ -1459,10 +1547,11 @@
   });
   resetBtn.addEventListener('click', function () {
     clearInterval(tick); tick = null;
-    state = 'idle'; endMsg.textContent = '';
+    state = 'idle'; endMsg.textContent = '';   /* C20: the only way out of 00:00 and the note */
     if (POGLED.endAlert) { POGLED.endAlert.stop(); POGLED.endAlert.wake(false); }
     remaining = minutes * 60;
     render();
+    if (POGLED.layout) POGLED.layout({ noAnim: true });
   });
   document.addEventListener('visibilitychange', function () { if (state === 'running') loop(); });
 
@@ -1594,6 +1683,7 @@
   scene.addEventListener('touchend', function (e) {
     if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)').matches) return;   /* job 8: on phones the pan/flick handler below decides */
+    if (window.matchMedia('(pointer: coarse) and (orientation: landscape) and (max-height: 600px)').matches) return;   /* C20: phone landscape: no passage swipe; prev/next stay on the buttons */
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) {
       var g = order.indexOf(S[cur.s].passages[cur.p]);
       var t = dx < 0 ? order[g + 1] : order[g - 1]; if (t) { var n = find(t); show(n.s, n.p); }
@@ -1626,10 +1716,15 @@
     { sel: null, t: 'Dobrodošli', x: 'Za vsak odlomek je ena slika in besedilo, da si prizor v molitvi lažje predstavljate. Šest kratkih korakov, potem ste na vrsti vi.' },
     { sel: '#passage', t: 'Odlomek', x: 'Besedilo odlomka, nad njim prošnja za milost. Dotik na sklic (npr. Lk 1,46–56) ploščo zloži na naslov in jo spet razpre. Ploščo lahko povlečete za naslovno vrstico, s trakom spodaj ji spremenite velikost, A− in A+ pa spremenita črke.' + (phone ? ' Dotik na besedilo ga odpre čez cel zaslon.' : '') },
     { sel: '#nav', t: 'Odlomki', x: 'Spodaj preklopite med odlomki istega gradiva' + (phone ? '' : ' (tudi s tipkama ← in →)') + '. Puščici ob datumu odpreta starejše ali novejše gradivo, datum pa seznam vseh odlomkov.' + (phone ? ' Sliko lahko podrsate levo ali desno, da vidite več prizora.' : '') },
-    { sel: '#timer', t: 'Čas molitve', x: 'Merilnik je nastavljen na 30 minut. S puščicama ▲ ▼ čas spremenite (po 5 minut, preden ga zaženete), 🙏 začne odštevanje. Zvonček v kotu izklopi mehki zvok ob koncu.' + (phone ? ' Če je ura zložena v majhno ploščico, jo dotik razpre.' : '') },
-    { sel: '#openMethod', t: 'Priprava in potek molitve', x: 'Tu je potek kontemplacije iz gradiva p. Janeza: priprava (kraj, drža, prošnja, ki jo goji srce), vstop, središče molitve, pogovor, refleksija in ponavljanje. Dobro ga je prebrati pred prvo molitvijo.' },
-    { sel: '#icons', t: 'Gumbi', x: 'Z gumbi ' + (phone ? 'zgoraj desno' : 'spodaj levo') + ' skrijete ali pokažete odlomek in uro, preklopite svetle in temne plošče ali znova odprete ta vodič.' }
+    { sel: '#timer', t: 'Čas molitve', x: 'Merilnik je nastavljen na 30 minut. S puščicama ▲ ▼ čas spremenite (po 5 minut, preden ga zaženete), 🙏 začne odštevanje. Zvonček zgoraj levo izklopi mehki zvok ob koncu. Ob koncu zvon tiho zazvoni; en dotik ga ustavi, Ponastavi pa uro vrne na začetek.' + (phone ? ' Uro lahko povlečete kamor koli, tudi gor ob gumbe. Če je zložena v majhno ploščico, jo dotik razpre.' : '') },
+    /* C20: the row is now passage, timer and ⋯; the step opens the ⋯ row so all buttons it names are visible */
+    { sel: '#icons', open: true, t: 'Gumbi', x: 'S prvima gumboma ' + (phone ? 'zgoraj desno' : 'spodaj levo') + ' skrijete ali pokažete odlomek in uro. Gumb ⋯ odpre še tri: potek molitve iz gradiva p. Janeza (priprava, vstop, središče molitve, pogovor, refleksija in ponavljanje; dobro ga je prebrati pred prvo molitvijo), svetle ali temne plošče in ta vodič. Ko enega izberete ali tapnete drugam, se spet zložijo.' }
   ];
+  /* C20: home-screen tip, only on phones/tablets in the browser (not when already opened from the home screen) */
+  var standalone = false; try { standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+  if (window.matchMedia('(pointer: coarse)').matches && !standalone)
+    STEPS.push({ sel: null, t: 'Molitev čez cel zaslon', x: 'Na iPhonu v Safariju tapnite Deli (kvadrat s puščico) in nato Dodaj na začetni zaslon. Ko stran odprete z nove ikone, je čez cel zaslon, brez vrstic brskalnika.' });
+  STEPS[0].x = STEPS[0].x.replace('Šest kratkih korakov', ({ 5: 'Pet', 6: 'Šest', 7: 'Sedem' })[STEPS.length - 1] + ' kratkih korakov');
   var KEY = 'pogled.tourSeen', i = 0;
   var shade = document.getElementById('tourShade'), ring = document.getElementById('tourRing'), box = document.getElementById('tour');
   var tt = document.getElementById('tourTitle'), tx = document.getElementById('tourText'), tc = document.getElementById('tourCount');
@@ -1637,6 +1732,11 @@
   function place() {
     var st = STEPS[i], el = st.sel && document.querySelector(st.sel), vw = window.innerWidth, vh = window.innerHeight;
     var bw = box.offsetWidth, bh = box.offsetHeight, m = 12;
+    if (el && el.id === 'icons') {   /* C20: ring the visible buttons, not the row's wider layout footprint */
+      var u = null; Array.prototype.forEach.call(el.querySelectorAll('button'), function (b) { var q = b.getBoundingClientRect(); if (q.width < 2 || getComputedStyle(b.parentNode).visibility === 'hidden') return;
+        u = u ? { left: Math.min(u.left, q.left), top: Math.min(u.top, q.top), right: Math.max(u.right, q.right), bottom: Math.max(u.bottom, q.bottom) } : { left: q.left, top: q.top, right: q.right, bottom: q.bottom }; });
+      if (u) { u.width = u.right - u.left; u.height = u.bottom - u.top; el = { getBoundingClientRect: function () { return u; } }; }
+    }
     if (!el || !el.getBoundingClientRect().width) {
       ring.style.left = (vw / 2) + 'px'; ring.style.top = (vh / 2) + 'px'; ring.style.width = ring.style.height = '0px';
       box.style.left = ((vw - bw) / 2) + 'px'; box.style.top = ((vh - bh) / 2) + 'px'; return;
@@ -1656,7 +1756,8 @@
     tt.textContent = st.t; tx.textContent = st.x; tc.textContent = (i + 1) + ' / ' + STEPS.length;
     next.textContent = i === STEPS.length - 1 ? 'Začnimo' : 'Naprej';
     skip.hidden = i === STEPS.length - 1;
-    requestAnimationFrame(place);
+    if (POGLED.setMore) POGLED.setMore(!!st.open);
+    requestAnimationFrame(st.open ? function () { setTimeout(place, 320); } : place);   /* C20: wait for the ⋯ row to slide open */
   }
   function start() {
     i = 0; document.body.classList.add('touring', 'show-icons');
@@ -1665,6 +1766,7 @@
   }
   function end() {
     shade.hidden = ring.hidden = box.hidden = true; document.body.classList.remove('touring', 'show-icons');
+    if (POGLED.setMore) POGLED.setMore(false);
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
     if (POGLED.layout) POGLED.layout({ noAnim: true });   /* C17: settle panel and timer again once the tour card is gone */
   }
@@ -1996,8 +2098,18 @@
     el.style.right = 'auto'; el.style.bottom = 'auto';
     return true;
   }
+  /* C20: phone, a timer the user dragged: keep its form (card or pill) and its spot; only clamp it inside the screen
+     (safe areas included). No snapping to a "valid" spot, no automatic switch to the pill. It may sit in the free part
+     of the top row beside the buttons. */
+  U.clampTimer = function (animate) {
+    var g = U.gap(), vw = window.innerWidth, vh = window.innerHeight, r = timer.getBoundingClientRect();
+    var minL = g + U.safe('left'), maxL = vw - g - U.safe('right') - r.width, minT = g + U.safe('top'), maxT = vh - g - U.safe('bottom') - r.height;
+    var l = Math.min(Math.max(minL, r.left), Math.max(minL, maxL)), t = Math.min(Math.max(minT, r.top), Math.max(minT, maxT));
+    moveTo(timer, l, t, animate);
+  };
   U.settle = function (el, animate) {
     if (!vis(el) || el.classList.contains('full')) return;
+    if (el === timer && phone() && timer.classList.contains('user-placed')) { U.clampTimer(animate); return; }
     var r = el.getBoundingClientRect();
     if (valid(el, r.left, r.top, r.width, r.height)) return;
     var p = U.nearest(el, r.left, r.top);
@@ -2012,12 +2124,14 @@
   function setMini(on) {
     timer.classList.toggle('dock-mini', !!on);
     if (!on) timer.classList.remove('mini-open');
+    else if (POGLED.timerState && POGLED.timerState() === 'acknowledged') timer.classList.add('mini-open');   /* C20: the note stays readable */
   }
   U.setMini = setMini;
   /* U17: timer docked at the top edge, just right of the passage panel */
   U.dockTimer = function (animate) {
     if (timer.classList.contains('joined') || !vis(timer)) return;
     if (timer.classList.contains('user-placed')) {   /* settled on release / layout; mini only if it had no valid spot */
+      if (phone()) { U.clampTimer(false); return; }   /* C20: phone keeps the user's card/pill as it is */
       if (timer.classList.contains('dock-mini')) { if (!U.miniFallback(false)) setMini(false); }
       return;
     }   /* a timer the user dragged keeps its place (still settled) */
@@ -2060,7 +2174,9 @@
       var n = U.nearest(timer, vw - g - tw, top);
       if (valid(timer, n[0], n[1], tw, th) && faceFree(n[0], n[1], tw, th)) pick = { l: n[0], t: n[1], why: 'nearest free spot to the top-right corner' };
     }
-    if (!pick && phone()) {
+    var shortLand = window.matchMedia('(pointer: coarse) and (orientation: landscape) and (max-height: 500px)').matches;   /* C20: phone held sideways */
+    if (!pick && (phone() || shortLand)) {
+      /* C20: also on a phone held sideways (844x390): the full card had no free spot and landed on the passage title bar */
       /* U17b phone, full-height panel: no rectangle fits the full timer. Use a small pill in the free top strip,
          left of the icon row (or top-left if the icons moved down), inset by the shared gap. */
       setMini(true);
@@ -2272,6 +2388,7 @@
   });
   document.addEventListener('pointerdown', function (e) {
     if (!timer.classList.contains('mini-open') || timer.contains(e.target)) return;
+    if (POGLED.timerState && POGLED.timerState() === 'acknowledged') return;   /* C20: the note stays open until Ponastavi */
     timer.classList.remove('mini-open');
     setTimeout(function () { U.dockTimer(true); }, 0);
   }, true);
@@ -2279,6 +2396,42 @@
     if (e.key === 'Escape' && timer.classList.contains('mini-open')) { timer.classList.remove('mini-open'); U.dockTimer(true); }
   });
   setTimeout(function () { POGLED.layout(); }, 0);
+})();
+</script>
+<script>
+/* ===== C20 (12 Dec 2026): ⋯ button. The top row shows passage, timer and ⋯; ⋯ slides out Potek molitve,
+   svetle/temne plošče and Pomoč. They fold back after one is chosen or after a tap elsewhere. The row element keeps
+   the old five-button width as its layout footprint, so automatic panel and timer positions are unchanged. ===== */
+(function () {
+  var icons = document.getElementById('icons'), more = document.getElementById('moreBtn'), items = document.getElementById('moreItems');
+  if (!icons || !more || !items) return;
+  function setMore(on) {
+    icons.classList.toggle('more-open', !!on);
+    more.setAttribute('aria-expanded', on ? 'true' : 'false');
+    items.setAttribute('aria-hidden', on ? 'false' : 'true');
+    Array.prototype.forEach.call(items.querySelectorAll('button'), function (b) { b.tabIndex = on ? 0 : -1; });
+  }
+  POGLED.setMore = setMore;
+  POGLED.moreOpen = function () { return icons.classList.contains('more-open'); };
+  setMore(false);
+  more.addEventListener('click', function (e) { e.stopPropagation(); setMore(!icons.classList.contains('more-open')); });
+  /* fold after a choice (capture: the help button stops propagation) */
+  items.addEventListener('click', function () { setTimeout(function () { if (!document.body.classList.contains('touring')) setMore(false); }, 0); }, true);
+  document.addEventListener('pointerdown', function (e) {
+    if (!icons.classList.contains('more-open') || document.body.classList.contains('touring')) return;
+    if (more.contains(e.target) || items.contains(e.target)) return;
+    setMore(false);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && icons.classList.contains('more-open')) { setMore(false); more.focus(); } });
+  /* layout footprint = the old five-button row (passage, timer, potek, tema, pomoč) */
+  function footprint() {
+    var b = document.getElementById('togglePassage'); if (!b) return;
+    var w = b.offsetWidth; if (!w) return;
+    icons.style.width = (5 * w + 4 * 6) + 'px';
+  }
+  POGLED.iconsFootprint = footprint;
+  footprint();
+  window.addEventListener('resize', footprint, true);
 })();
 </script>
 <script>
@@ -2291,7 +2444,8 @@
   var muteBtn = document.getElementById('bellMute');
   var KEY = 'pogled.bellMuted';
   var ctx = null, active = false, count = 0, tid = null, lock = null, wantLock = false;
-  var TOTAL = 6, EVERY = 10000;   /* Florian 19:22: every 10 s, 6 rings = about 1 minute */
+  var TOTAL = 10, EVERY = 12000;   /* C20 (Florian): every 12 s, 10 rings (about 2 minutes) */
+  var LEVELS = [0.35, 0.65];      /* C20: crescendo: ring 1 about 35 %, ring 2 about 65 %, rings 3-10 at 100 % (the old volume) */
   function muted() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
   function showMute() {
     if (!muteBtn) return;
@@ -2308,8 +2462,9 @@
     });
     showMute();
   }
-  function bowl() {
+  function bowl(level) {
     if (muted() || !ctx) return;
+    var v = level == null ? 1 : level;
     try {
       if (ctx.state === 'suspended') ctx.resume();
       var t0 = ctx.currentTime + 0.03;
@@ -2318,7 +2473,7 @@
         var o = ctx.createOscillator(), g = ctx.createGain();
         o.type = 'sine'; o.frequency.value = f * p[0];
         g.gain.setValueAtTime(0.0001, t0);
-        g.gain.exponentialRampToValueAtTime(p[1], t0 + 0.08);        /* soft attack, no strike click */
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, p[1] * v), t0 + 0.08);        /* soft attack, no strike click */
         g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[2]);
         o.connect(g); g.connect(ctx.destination);
         o.start(t0); o.stop(t0 + p[2] + 0.1);
@@ -2329,9 +2484,9 @@
   function ring() {
     if (!active) return;
     count++;
-    bowl(); buzz();
+    bowl(count <= LEVELS.length ? LEVELS[count - 1] : 1); buzz();
     if (count < TOTAL) tid = setTimeout(ring, EVERY);
-    else tid = setTimeout(function () { if (active) { stop(); wake(false); } }, EVERY);   /* glow ends with the last interval (~1 min) */
+    else tid = setTimeout(function () { if (active) { if (POGLED.timerAck) POGLED.timerAck(); else { stop(); wake(false); } } }, EVERY);   /* pulse ends with the last interval; C20: then the note shows */
   }
   function stop() {
     active = false; count = 0;
@@ -2341,6 +2496,7 @@
     try { if ('vibrate' in navigator) navigator.vibrate(0); } catch (e) {}
   }
   function start() {
+    if (active) return;   /* C20: never restart a ringing alert */
     stop();
     active = true;
     timer.classList.add('end-alert');
@@ -2366,7 +2522,7 @@
   function wake(on) { wantLock = !!on; if (on) acquire(); else release(); }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && wantLock) acquire(); });
   /* any tap dismisses the glow and the sound */
-  document.addEventListener('pointerdown', function () { if (active) { stop(); wake(false); } }, true);
+  document.addEventListener('pointerdown', function () { if (active) { if (POGLED.timerAck) POGLED.timerAck(); else { stop(); wake(false); } } }, true);   /* C20: tap = acknowledged */
   POGLED.endAlert = { start: start, stop: stop, prime: prime, wake: wake, isActive: function () { return active; }, rings: function () { return count; } };
 })();
 </script>
