@@ -730,9 +730,27 @@
   }
   togglePassage.addEventListener('click', function () { setPassage(passage.classList.contains('hidden')); layout(); showIcons(4000); });
   /* tap the reference (Lk 1,39–45) to fold the panel to its title, tap again to open */
-  passage.querySelector('.ref').addEventListener('click', function () {
-    passage.classList.toggle('collapsed'); userCollapsed = passage.classList.contains('collapsed'); layout();
-  });
+  /* C17: with a mouse the title bar starts a drag and captures the pointer, so the click never reached the reference and
+     the tap did nothing on PC. The fold is now triggered from the panel's own click handler (a press that barely moved
+     that began on the reference), and from the keyboard (Enter / Space on the reference). */
+  function toggleFold() {
+    passage.classList.toggle('collapsed'); userCollapsed = passage.classList.contains('collapsed');
+    passage.querySelector('.ref').setAttribute('aria-expanded', userCollapsed ? 'false' : 'true');
+    if (POGLED.layout) POGLED.layout({ noAnim: true }); else layout();
+  }
+  POGLED.toggleFold = toggleFold;
+  (function () {
+    var ref = passage.querySelector('.ref'), down = null;
+    ref.setAttribute('role', 'button'); ref.setAttribute('tabindex', '0'); ref.setAttribute('aria-expanded', 'true');
+    ref.setAttribute('title', 'Dotik zloži ali razpre ploščo');
+    passage.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, onRef: !!(e.target.closest && e.target.closest('.ref')) }; }, true);
+    passage.addEventListener('click', function (e) {
+      if (passage.classList.contains('full')) return;
+      if (e.detail === 0) { if (e.target.closest && e.target.closest('.ref')) toggleFold(); return; }   /* keyboard-triggered click */
+      if (down && down.onRef && Math.hypot(e.clientX - down.x, e.clientY - down.y) <= 8) { down = null; toggleFold(); }
+    });
+    ref.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFold(); } });
+  })();
   document.getElementById('closePassage').addEventListener('click', function () { setPassage(false); });
 
   /* ---------- timer panel show / hide ---------- */
@@ -758,6 +776,7 @@
       if (!phoneMQ.matches || passage.classList.contains('full')) return;
       if (!tapStart || Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 8) return;
       if (e.target.closest('button, a, .ref, .grace, .note, .rsz, input, select')) return;
+      if (tapStart.t && tapStart.t.closest && tapStart.t.closest('.ref')) return;   /* C17: with a mouse the press on the reference is captured by the panel; it folds, it does not open full screen */
       var sel = window.getSelection && window.getSelection(); if (sel && String(sel).length > 0) return;
       expand.click();
     });
@@ -977,9 +996,17 @@
             var zr = zones[i].zr, zw = zr.r - zr.l - 2 * m, zh = zr.b - zr.t - 2 * m;
             if (zw < Math.min(nat.w, 300) || zh < minH) continue;
             var w = Math.min(nat.w, zw), h = Math.min(nat.h, zh);
-            var rr = inZone(zr, w, h, zones[i].a, m);
-            if (avoid.some(function (a) { return hit(rr, a); })) continue;
-            setBox(passage, rr.l, rr.t, w, zh); placed = rr;
+            var rr = inZone(zr, w, h, zones[i].a, m), zmax = zh;
+            if (avoid.some(function (a) { return hit(rr, a); })) {
+              /* C17: a top-anchored panel that only clips something BELOW it (e.g. a person in a doorway) is made shorter
+                 instead of being thrown into the middle of the picture by the band fallback. */
+              var hs = h;
+              if (zones[i].a.indexOf('b') < 0) avoid.forEach(function (a) { if (hit(rr, a) && a.t > rr.t + 1) hs = Math.min(hs, a.t - m - rr.t); });
+              var r2 = hs >= minH && hs < h ? inZone(zr, w, hs, zones[i].a, m) : null;
+              if (!r2 || avoid.some(function (a) { return hit(r2, a); })) continue;
+              rr = r2; h = hs; zmax = hs;
+            }
+            setBox(passage, rr.l, rr.t, w, zmax); placed = rr;
           }
           if (!placed) {
             /* no calm zone big enough (typical on phones): use the band above or below the faces */
@@ -991,8 +1018,12 @@
             if (bh < minH) passage.classList.add('collapsed');
             var h2 = Math.min(passage.classList.contains('collapsed') ? naturalSize(passage).h : nat.h, bh, capH);
             var y2 = band === below ? band.b - h2 : band.t;
-            setBox(passage, (f.vw - w2) / 2, y2, w2, Math.min(bh, capH));
-            placed = { l: (f.vw - w2) / 2, t: y2, r: (f.vw + w2) / 2, b: y2 + h2 };
+            /* C17: on PC the band fallback used to centre the panel, which put it over the middle of the picture (Lk 1,46-56 in a
+               private tab). Start at the left edge like every other automatic spot; U.clearFaces moves it to the far side if needed.
+               Phones keep the centred panel. */
+            var x2 = phone ? (f.vw - w2) / 2 : m;
+            setBox(passage, x2, y2, w2, Math.min(bh, capH));
+            placed = { l: x2, t: y2, r: x2 + w2, b: y2 + h2 };
           }
         } else {
           /* presets (and fallback when an image has no manifest) */
@@ -1590,15 +1621,14 @@
   document.addEventListener('pointerdown', function (e) { if (!method.hidden && !method.contains(e.target) && !openM.contains(e.target)) setMethod(false); });
 
   var phone = window.matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait)').matches;
+  /* C17 (12 Dec 2026): tour rewritten for people who pray with the page; every sentence checked by clicking it (DECISIONS.md C17) */
   var STEPS = [
-    { sel: null, t: 'Dobrodošli', x: 'Pogled v odlomek: ena slika in besedilo za vsak odlomek iz gradiva DVŽ. Kratek sprehod po gumbih, potem stran ne bo več spraševala.' },
-    { sel: '#passage', t: 'Odlomek', x: 'Besedilo odlomka s prošnjo za milost. Ploščo lahko premaknete; tap na sklic (npr. Lk 1,46–56) jo zloži.' },
-    { sel: '#passage .tools', t: 'Velikost črk', x: 'A− in A+ pomanjšata ali povečata besedilo. Stran si izbiro zapomni.' },
-    { sel: '#chips', t: 'Odlomki tega gradiva', x: 'Med odlomki istega gradiva preklopite tukaj. Za ponavljanje se lahko vedno vrnete na prejšnji odlomek.' + (phone ? ' Sliko lahko tudi podrsate levo ali desno.' : ' Puščici ← → na tipkovnici delujeta tudi.') },
-    { sel: '#nav .row', t: 'Gradiva', x: 'Puščici preklopita na starejše ali novejše gradivo, datum odpre seznam vseh odlomkov. Stran se vedno odpre na najnovejšem gradivu.' },
-    { sel: '#toggleTimer', t: 'Čas molitve', x: 'Ura odpre merilnik časa molitve (privzeto 30 minut). Teče naprej, tudi ko zamenjate odlomek.' },
-    { sel: '#openMethod', t: 'Potek molitve', x: 'Tu je potek kontemplacije iz gradiva p. Janeza: priprava, vstop, prošnja, središče, pogovor, refleksija in ponavljanje.' },
-    { sel: '#toggleTheme', t: 'Svetlo ali temno', x: 'Preklop med svetlimi in temnimi ploščami. Stran si izbiro zapomni.' }
+    { sel: null, t: 'Dobrodošli', x: 'Za vsak odlomek je ena slika in besedilo, da si prizor v molitvi lažje predstavljate. Šest kratkih korakov, potem ste na vrsti vi.' },
+    { sel: '#passage', t: 'Odlomek', x: 'Besedilo odlomka, nad njim prošnja za milost. Dotik na sklic (npr. Lk 1,46–56) ploščo zloži na naslov in jo spet razpre. Ploščo lahko povlečete za naslovno vrstico, s trakom spodaj ji spremenite velikost, A− in A+ pa spremenita črke.' + (phone ? ' Dotik na besedilo ga odpre čez cel zaslon.' : '') },
+    { sel: '#nav', t: 'Odlomki', x: 'Spodaj preklopite med odlomki istega gradiva' + (phone ? '' : ' (tudi s tipkama ← in →)') + '. Puščici ob datumu odpreta starejše ali novejše gradivo, datum pa seznam vseh odlomkov.' + (phone ? ' Sliko lahko podrsate levo ali desno, da vidite več prizora.' : '') },
+    { sel: '#timer', t: 'Čas molitve', x: 'Merilnik je nastavljen na 30 minut. S puščicama ▲ ▼ čas spremenite (po 5 minut, preden ga zaženete), 🙏 začne odštevanje. Zvonček v kotu izklopi mehki zvok ob koncu.' + (phone ? ' Če je ura zložena v majhno ploščico, jo dotik razpre.' : '') },
+    { sel: '#openMethod', t: 'Priprava in potek molitve', x: 'Tu je potek kontemplacije iz gradiva p. Janeza: priprava (kraj, drža, prošnja, ki jo goji srce), vstop, središče molitve, pogovor, refleksija in ponavljanje. Dobro ga je prebrati pred prvo molitvijo.' },
+    { sel: '#icons', t: 'Gumbi', x: 'Z gumbi ' + (phone ? 'zgoraj desno' : 'spodaj levo') + ' skrijete ali pokažete odlomek in uro, preklopite svetle in temne plošče ali znova odprete ta vodič.' }
   ];
   var KEY = 'pogled.tourSeen', i = 0;
   var shade = document.getElementById('tourShade'), ring = document.getElementById('tourRing'), box = document.getElementById('tour');
@@ -1636,6 +1666,7 @@
   function end() {
     shade.hidden = ring.hidden = box.hidden = true; document.body.classList.remove('touring', 'show-icons');
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    if (POGLED.layout) POGLED.layout({ noAnim: true });   /* C17: settle panel and timer again once the tour card is gone */
   }
   next.addEventListener('click', function () { if (i < STEPS.length - 1) { i++; show(); } else end(); });
   skip.addEventListener('click', end);
@@ -2041,6 +2072,8 @@
       }
       mc.push({ l: g + U.safe('left'), t: top, why: 'mini pill, top-left corner' });
       mc.push({ l: vw - g - U.safe('right') - mw, t: top, why: 'mini pill, top-right corner' });
+      /* C17: 390 px phones: the icon row (now with the help button) is wider than the free strip, so the pill goes just below it */
+      if (vis(icons) && !icons.classList.contains('icons-low')) { var ib2 = icons.getBoundingClientRect().bottom + g; mc.push({ l: g + U.safe('left'), t: ib2, why: 'mini pill, below the icon row (left)' }, { l: vw - g - U.safe('right') - mw, t: ib2, why: 'mini pill, below the icon row (right)' }); }
       /* B2: panel at the top -> the pill goes just below it, or just above the bottom buttons */
       if (pVisible) { mc.push({ l: vw - g - U.safe('right') - mw, t: p.b + g, why: 'mini pill, below the passage panel (right)' }, { l: g + U.safe('left'), t: p.b + g, why: 'mini pill, below the passage panel (left)' }); }
       mc.push({ l: vw - g - U.safe('right') - mw, t: U.bottomLimit() - mh, why: 'mini pill, above the bottom buttons (right)' }, { l: g + U.safe('left'), t: U.bottomLimit() - mh, why: 'mini pill, above the bottom buttons (left)' });
