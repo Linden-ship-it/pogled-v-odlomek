@@ -86,10 +86,7 @@
    ],
    "file": "img/ps-126.jpg",
    "status": "batch 3b, 11 Dec 2026: whole scene regenerated from scratch with one detailed prompt + current picture as reference (new method, 1 try); sheaf, hand and neck complete; previous version in img/originals/<id>_pre-batch3b_2026-12-11.jpg, see DECISIONS.md C8+",
-   "main": {
-    "x": 62,
-    "w": 34
-   }
+   "main": {"x": 31, "w": 17}
   },
   "ps-131": {
    "alt": "Mati na rogoznici na dvorišču, odstavljeni otrok mirno počiva v njenem naročju",
