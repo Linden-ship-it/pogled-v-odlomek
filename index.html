@@ -2108,6 +2108,92 @@
     timer.style.left = Math.round(pick.l) + 'px'; timer.style.top = Math.round(pick.t) + 'px';
     timer.style.right = 'auto'; timer.style.bottom = 'auto';
   };
+
+  /* C16 (12 Dec 2026): mid-width windows (about 600-1200 px). When the passage panel is enlarged it grows upward from its
+     bottom spot and, if the automatic spot is the centre, covers the main subject. Also the timer could land on faces.
+     Fix: keep the panel and timer clear of the faces box by (1) moving the panel sideways to the edge farther from the faces,
+     and (2) shifting the picture sideways (only as far as the cover crop allows) so the faces sit in the free side.
+     Only when something overlaps; the default layout is otherwise unchanged. Not on phones, not for a panel the user dragged. */
+  U.clearFaces = function () {
+    try {
+      if (phone() || !vis(passage) || passage.classList.contains('full') || passage.classList.contains('hidden')) return;
+      if (passage.dataset.moved) return;
+      var M = (POGLED.MANIFEST || {})[POGLED.IMAGE_ID]; if (!M) return;
+      var F = M.faces || M.subject; if (!F) return;
+      var vw = window.innerWidth, vh = window.innerHeight, g = U.gap();
+      var iw = scene.naturalWidth || 1280, ih = scene.naturalHeight || 720;
+      var sc = Math.max(vw / iw, vh / ih), dw = iw * sc, dh = ih * sc;
+      var base = POGLED.panBase || { px: 0.5, py: 0.5 };
+      var ox0 = (vw - dw) * base.px, oy = (vh - dh) * base.py;
+      var oxMin = Math.min(0, vw - dw), oxMax = Math.max(0, vw - dw);
+      /* C16b: measure against the part of the faces box that is on screen (same as the visible faces) */
+      var faceAt = function (ox) { return { l: Math.max(0, ox + F.x / 100 * dw), t: Math.max(0, oy + F.y / 100 * dh), r: Math.min(vw, ox + (F.x + F.w) / 100 * dw), b: Math.min(vh, oy + (F.y + F.h) / 100 * dh) }; };
+      var area = function (a, b) { return Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t)); };
+      /* C16b: the timer glides (dock-anim transition), so its bounding rect lags behind its target spot. Use the target. */
+      var rectOf = function (el) { var sl = parseFloat(el.style.left), st = parseFloat(el.style.top);
+        if (!isNaN(sl) && !isNaN(st) && el.style.right === 'auto') return { l: sl, t: st, r: sl + el.offsetWidth, b: st + el.offsetHeight };
+        var r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+      var pOn = vis(passage), tOn = vis(timer) && !timer.classList.contains('hidden') && !timer.classList.contains('joined');
+      var P = rectOf(passage), T = rectOf(timer), f0 = faceAt(ox0);
+      var fa = Math.max(1, (f0.r - f0.l) * (f0.b - f0.t));
+      var bad0 = (pOn ? area(P, f0) : 0) + (tOn && !timer.classList.contains('user-placed') ? area(T, f0) : 0);
+      if (bad0 <= 0.02 * fa) return;
+      var pw = P.r - P.l, tw = T.r - T.l, th = T.b - T.t;
+      var pCands = [P.l];
+      if (pOn) { pCands.push(g + U.safe('left')); pCands.push(vw - g - U.safe('right') - pw); }
+      var best = null;
+      var stepN = 24;
+      for (var pi = 0; pi < pCands.length; pi++) {
+        var pl = pCands[pi], PR = { l: pl, t: P.t, r: pl + pw, b: P.b };
+        for (var si = 0; si <= stepN; si++) {
+          var ox = oxMin + (oxMax - oxMin) * si / stepN;
+          if (oxMax - oxMin < 1) ox = ox0;
+          var f = faceAt(ox);
+          var cost = (pOn ? area(PR, f) : 0) / fa;
+          /* timer candidates: keep, sides, corners */
+          var tBest = null, tBestC = 1e9;
+          if (tOn && !timer.classList.contains('user-placed')) {
+            var tc = [[T.l, T.t], [g + U.safe('left'), g + U.safe('top')], [vw - g - U.safe('right') - tw, g + U.safe('top')],
+                      [g + U.safe('left'), T.t], [vw - g - U.safe('right') - tw, T.t]];
+            tc.push([g + U.safe('left'), f.b + g]); tc.push([vw - g - U.safe('right') - tw, f.b + g]);   /* just below the faces */
+            tc.push([vw - g - U.safe('right') - tw, f.t - g - th]); tc.push([g + U.safe('left'), f.t - g - th]);   /* just above the faces */
+            var tb = vh - U.safe('bottom') - g - th; tc.push([g + U.safe('left'), tb]); tc.push([vw - g - U.safe('right') - tw, tb]);   /* C16b: bottom corners */
+            if (pOn) { tc.push([PR.l, PR.b + g]); tc.push([PR.r - tw, PR.b + g]); tc.push([PR.r + g, g + U.safe('top')]); tc.push([PR.l - g - tw, g + U.safe('top')]); }
+            for (var ci = 0; ci < tc.length; ci++) {
+              var tl = tc[ci][0], tt = tc[ci][1];
+              if (tl < g - 0.5 || tl + tw > vw - g + 0.5 || tt < g - 0.5) continue;
+              var TR = { l: tl, t: tt, r: tl + tw, b: tt + th };
+              if (pOn && TR.l < PR.r + g - 1 && PR.l < TR.r + g - 1 && TR.t < PR.b + g - 1 && PR.t < TR.b + g - 1) continue;   /* overlaps() takes rectangles {l,t,w,h}; compare edges directly */
+              if (tl < g + U.safe('left') - 0.5 || tl + tw > vw - g - U.safe('right') + 0.5 || tt < g + U.safe('top') - 0.5) continue;
+              if (tt + th > vh - U.safe('bottom') - g + 0.5) continue;
+              var TRW = { l: tl, t: tt, w: tw, h: th }, hitOther = false;
+              [nav, icons].forEach(function (el) { if (vis(el) && overlaps(TRW, R(el), g)) hitOther = true; });
+              if (hitOther) continue;   /* the panel is checked above at its NEW position, not its old one */
+              var c = area(TR, f) / fa + (ci === 0 ? 0 : 0.0005) + Math.abs(tt - T.t) / vh * 0.0002;
+              if (c < tBestC) { tBestC = c; tBest = { l: tl, t: tt }; }
+            }
+            if (!tBest) { var oldHit = pOn && T.l < PR.r + g - 1 && PR.l < T.r + g - 1 && T.t < PR.b + g - 1 && PR.t < T.b + g - 1; tBest = { l: T.l, t: T.t }; tBestC = area(T, f) / fa + (oldHit ? 5 : 0); }
+            cost += tBestC;
+          } else if (tOn) cost += area(T, f) / fa;
+          cost += Math.abs(ox - ox0) / Math.max(1, dw) * 0.02 + Math.abs(pl - P.l) / vw * 0.01;
+          if (!best || cost < best.cost - 1e-6) best = { cost: cost, pl: pl, ox: ox, t: tBest };
+          if (oxMax - oxMin < 1) break;
+        }
+      }
+      if (!best) return;
+      if (pOn && Math.abs(best.pl - P.l) > 0.5) { passage.style.left = Math.round(best.pl) + 'px'; passage.style.right = 'auto'; }
+      if (Math.abs(best.ox - ox0) > 0.5 && dw > vw + 1) {
+        var px = best.ox / (vw - dw);
+        scene.style.objectPosition = (px * 100).toFixed(2) + '% ' + (base.py * 100).toFixed(2) + '%';
+        POGLED.panBase = { px: px, py: base.py };
+        POGLED.faceRect = faceAt(best.ox);
+      }
+      if (best.t && tOn && !timer.classList.contains('user-placed')) {
+        timer.style.left = Math.round(best.t.l) + 'px'; timer.style.top = Math.round(best.t.t) + 'px'; timer.style.right = 'auto'; timer.style.bottom = 'auto';
+      }
+      U.midFix = best;
+    } catch (e) { U.midFixErr = String(e); }
+  };
   var prevLayout = POGLED.layout;
   var busy = false, lastVp = '';
   POGLED.layout = function (opts) {
@@ -2126,10 +2212,14 @@
       if (vis(passage) && passage.dataset.moved) U.settle(passage, false);
       if (timer.classList.contains('user-placed')) U.settle(timer, false);
       U.dockTimer(true);
+      U.clearFaces();
       if (POGLED.afterLayout) POGLED.afterLayout();
     } catch (e) {}
     busy = false;
   };
+  /* C16: the timer is re-docked on its own (during a resize, after a snap, on release). Re-check the faces after every dock. */
+  var dockOrig = U.dockTimer;
+  U.dockTimer = function (animate) { dockOrig(animate); if (!busy && U.clearFaces) U.clearFaces(); };
   /* while the panel is dragged or resized, the timer follows */
   var follow = function () { try { U.dockTimer(true); } catch (e) {} };
   passage.addEventListener('pointermove', function () { if (passage.classList.contains('resizing')) follow(); });   /* B2: dragging follows inside the drag frame */
