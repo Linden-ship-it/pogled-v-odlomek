@@ -233,3 +233,30 @@ Florian (15:44): the "?" button is missing when ⋯ is open on his iPhone; it wa
 - **Cause:** C20 keeps the button row (#icons) at the old five-button width (JS footprint, 244 px with 44 px buttons). The slide-out #moreItems is a flex child with the default flex-shrink 1, and its overflow:hidden lets it shrink below its content, so it was squeezed to 94 px (it needs 144 px). That fits only the book and moon buttons, and the "?" was clipped. Same on PC: measured 94 px vs 144 px needed.
 - **Fix:** `#moreItems { flex: 0 0 auto; }`, one declaration. The 220 px max-width was never the problem. The row's invisible footprint and all default positions stay as in C20. When ⋯ is open on a phone, the row grows to the left (passage and timer shift left by 50 px while it is open) and returns when it folds.
 - **Check (headless Chrome):** 390x844 and 375x667 (touch) and PC 1366x768 and 1440x900. Closed: slide-out width 0. Open: slide-out 144 px, all six buttons in order (passage, timer, book, moon, ?, ⋯), and the point in the middle of "?" hits #helpBtn. No console errors. Screenshots: /workspace/personal/screens/c21/.
+
+
+## 2026-12-23 — DVŽ 2 - 6 (tiskani list s srečanja, 23. 12. 2026)
+
+1. **Handout reference typo `Lk 2,41-25` -> `Lk 2,41-52`** (*Deček Jezus v templju*):
+   - *Alternatives:* keep literal typo `Lk 2,41-25` vs. correct to `Lk 2,41-52`.
+   - *Decision & reason:* Corrected to `Lk 2,41-52` (the full pericope of the Boy Jesus in the Temple, matching the handout title and reflection). Keeping `41-25` would be an invalid verse range and confuse prayer.
+
+2. **Handout text typos (`Stvarniki` -> `Stvarnik`, `naša naša najgloblja` -> `naša najgloblja`)**:
+   - *Decision & reason:* Fixed both obvious printing typos so the prayer text reads smoothly without distraction.
+
+3. **Exact SSP Bible text source**:
+   - *Decision & reason:* `biblija.net` returned HTTP 403 (Cloudflare) to automated fetches, so all 6 passages were fetched verbatim from the official Slovenian Standard Translation (SSP, © 1996, 2023 Društvo Svetopisemska družba Slovenije) on YouVersion (`bible.com/bible/2319/LUK.2.SSP`, `MAT.2.SSP`, `MAT.3.SSP`), stripping translator footnotes to match existing `src/sources/texts/*.txt` files.
+
+4. **Biblical fidelity in `mt-2-1-12` (Obisk modrih)**:
+   - *Alternatives:* depict the Magi at the stable/manger with newborn Jesus vs. inside a Bethlehem house with toddler Jesus (`christ_child`).
+   - *Decision & reason:* Followed Matthew 2:11 literally ("Stopili so v hišo in zagledali dete z Marijo, njegovo materjo") using `christ_child` (~1.5–2 years old) in a simple Bethlehem limestone house, with Eastern Parthian scholar garments (no medieval European crowns). Deepens contemplative authenticity.
+
+5. **New `christ_boy` persona for `lk-2-41-52` (Deček Jezus v templju)**:
+   - *Decision & reason:* Added `christ_boy` (age 12) bridging `christ_child` and `christ_adult`, generated with both portraits as reference so Jesus looks unmistakably like the same person across every stage of his life.
+
+6. **Image regeneration for `lk-2-1-7` (Jezusovo rojstvo)**:
+   - *Issue on try 1:* The lit clay oil lamp sat directly on dry straw inside the stone manger while Mary held baby Jesus.
+   - *Fix on try 2:* Regenerated whole scene with try 1 + character portraits as reference, moving the oil lamp safely onto a recessed stone wall ledge and laying swaddled newborn Jesus peacefully on the straw inside the manger. Archived try 1 at `img/originals/lk-2-1-7_try1_2026-12-23.jpg`.
+
+7. **Site update without overwriting `index.html`**:
+   - *Decision & reason:* Per the warning at the top of `src/build.py`, updated `data.js`, `manifest.json`, `src/sources/sessions.json`, `src/sources/passages.json`, `src/sources/texts/*.txt`, and `img/*.{jpg,webp}` directly without re-running `src/build.py`, preserving all hand-edited UI/mobile/a11y improvements in `index.html`.

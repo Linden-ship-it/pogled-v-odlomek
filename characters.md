@@ -273,3 +273,31 @@ The newborn John: a tiny newborn baby with fine dark hair and warm olive skin, w
 - iz-7-10-14.jpg: the vision mother and child.
 
 ---
+
+
+## Added for DVŽ 2 - 6 (23 Dec 2026)
+
+### Christ as a 12-year-old boy / Kristus kot dvanajstletni deček (`christ_boy`)
+- **Appears in:** lk-2-41-52
+- **Age:** 12 years old
+- **Prompt block:** Christ as a 12-year-old Jewish boy (persona christ_boy): lean boyish build entering adolescence, warm olive-brown skin, expressive dark eyes and brows bridging christ_child and christ_adult, dark brown loose S-wavy hair with a soft slightly off-centre part reaching his jaw and collar; wearing an undyed oatmeal-cream calf-length wool tunic with a simple woven brown sash and leather sandals, bareheaded.
+
+### Simeon / Simeon (`simeon`)
+- **Appears in:** lk-2-22-38
+- **Age:** about 75-80
+- **Prompt block:** Simeon, a devout elderly Jewish man of about 75-80: thin, gentle, deeply lined face with luminous dark eyes filled with quiet awe and peace, long narrow nose, full silver-white trimmed beard reaching the upper chest, wispy white hair under a simple muted grey-brown woven head-cloth (distinct from Zechariah's priestly white turban-cap), lean slightly stooped build; wearing an undyed oatmeal wool tunic under a worn muted indigo-grey wool mantle, brown leather sandals.
+
+### Prophetess Anna / Prerokinja Ana (`anna`)
+- **Appears in:** lk-2-22-38
+- **Age:** 84 years old
+- **Prompt block:** Prophetess Anna, a very elderly Jewish widow of 84: small, frail, slightly stooped build, deeply weathered olive skin with fine wrinkles and bright radiant dark eyes, silver-white hair tucked completely beneath a simple muted russet-brown headscarf and dark earth-brown shawl draped over a plain grey-brown wool dress; no ornaments.
+
+### The Magi from the East / Modri z Vzhoda (`magi`)
+- **Appears in:** mt-2-1-12
+- **Age:** three men: about 60, 40, and 28
+- **Prompt block:** Three dignified 1st-century Eastern scholar-astrologers (Magi from Persia/Babylon: one older man about 60 with silver-streaked beard, one middle-aged about 40 with neat dark beard, one younger about 28 with short beard), olive to warm bronze skin; wearing historically plausible Parthian travelling garments — belted long-sleeved tunics and draped cloaks in deep dyed indigo, muted crimson-madder, and warm saffron-ochre wool with subtle woven geometric borders and soft folded Persian headwraps (no European medieval crowns), bearing simple wooden and bronze caskets of gold, frankincense, and myrrh.
+
+### John the Baptist / Janez Krstnik (`john_baptist`)
+- **Appears in:** mt-3-13-17
+- **Age:** about 30
+- **Prompt block:** John the Baptist, a Jewish prophet of about 30: lean, wiry, sun-weathered build, deeply tanned olive-brown skin, intense dark eyes with humble reverence, shaggy dark brown hair to the shoulders and a full untrimmed dark brown beard (distinct from adult Christ's neat S-waves and serene oval face); wearing a rough, coarse woven camel-hair garment in raw earth-brown and dun tones belted with a wide worn dark-brown leather belt around his waist, barefoot in the river.

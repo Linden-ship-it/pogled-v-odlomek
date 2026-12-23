@@ -505,3 +505,9 @@ Backups in `/workspace/personal/backups/`, suffix `.bak-2026-12-11n`: `character
   - Joseph signature: "Brown sleeveless outer garment over a blue-grey tunic, curly hair, wrapped brown cloth sash with fringed hanging ends" (json signature updated to match).
   - All 10 prompt blocks in json appear verbatim in md. No other "square" mention remains in characters.md except unrelated words ("squarer" face in the Zechariah table).
 - `_grid.jpg` and `_costume_update_2x2.jpg` rebuilt; sheet files, log, portraits, grids and the archive mirrored to `/workspace/personal/dvz_site/`.
+
+
+## 2026-12-23 — DVŽ 2 - 6
+- Reused canonical character blocks and portraits for Mary, Joseph, Christ (infant, child, adult), and Angel Gabriel.
+- Added new named characters to `characters.json` and `characters.md`: `christ_boy` (12-year-old Jesus, Lk 2,41-52), `simeon` and `anna` (Lk 2,22-38), `magi` (Mt 2,1-12), and `john_baptist` (Mt 3,13-17).
+- Kept `img/originals/lk-2-1-7_try1_2026-12-23.jpg` alongside the regenerated `img/lk-2-1-7.jpg`.

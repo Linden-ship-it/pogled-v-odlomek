@@ -14,7 +14,11 @@
         "mt-1-18-25",
         "mt-1-1-17",
         "lk-1-46-56",
-        "iz-7-10-14 (vision of the mother and child)"
+        "iz-7-10-14 (vision of the mother and child)",
+        "lk-2-1-7",
+        "lk-2-22-38",
+        "mt-2-1-12",
+        "lk-2-41-52"
       ],
       "age": "late teens, about 17-18, \"a bit older than 15-16\"; not a small child",
       "hair": "dark brown, long, softly wavy, loose under the veil, over the shoulders",
@@ -94,7 +98,11 @@
       "name_sl": "Jožef",
       "appears_in": [
         "mt-1-18-25",
-        "mt-1-1-17"
+        "mt-1-1-17",
+        "lk-2-1-7",
+        "lk-2-22-38",
+        "mt-2-1-12",
+        "lk-2-41-52"
       ],
       "age": "about 25-30",
       "hair": "dark brown, curly, short to medium, full on top",
@@ -141,7 +149,8 @@
       "appears_in": [
         "lk-1-5-25",
         "lk-1-26-38",
-        "mt-1-18-25 (unnamed angel of the Lord)"
+        "mt-1-18-25 (unnamed angel of the Lord)",
+        "lk-2-8-20 (angel of the Lord)"
       ],
       "age": "appears about 20-25",
       "hair": "light brown / honey-brown, softly wavy, chin to collar length",
@@ -162,7 +171,9 @@
       "name_en": "Christ as a baby or newborn",
       "name_sl": "Kristus kot dojenček / novorojenček",
       "appears_in": [
-        "mt-1-1-17"
+        "mt-1-1-17",
+        "lk-2-1-7",
+        "lk-2-22-38"
       ],
       "age": "newborn",
       "hair": "fine, dark, softly wavy wisps at the forehead and crown (aged down from the adult's dark-brown loose waves)",
@@ -185,7 +196,9 @@
       "name_sl": "Kristus kot malček / majhen otrok",
       "persona_of": "christ",
       "status": "defined, not yet used",
-      "appears_in": [],
+      "appears_in": [
+        "mt-2-1-12"
+      ],
       "age": "toddler or young child, about 2-5",
       "hair": "the same dark-brown loose S-waves and the same soft, slightly off-centre part as the adult, only shorter (ear to jaw length) and a touch lighter; not frizzy or tight curls sticking out",
       "face": "the adult's eye shape, brows and nose line, softened into child roundness: round, soft child face with full cheeks",
@@ -203,7 +216,8 @@
       "name_sl": "Kristus kot odrasel",
       "appears_in": [
         "lk-9-57-62",
-        "lk-14-25-33"
+        "lk-14-25-33",
+        "mt-3-13-17"
       ],
       "age": "about 30",
       "hair": "dark brown, medium-thick, loose natural S-shaped waves and soft curls, fuller toward the ends; soft slightly off-centre part; falls on both sides covering the tops of the ears and frames the face with loose waves beside the temples and cheeks; at the sides the ends reach the jawline to the base of the neck, at the back they rest on the nape and end just above the shoulders, never touching or passing the shoulders (in the style of Jesus, played by Jonathan Roumie, in \"The Chosen\", slightly shorter)",
@@ -244,6 +258,56 @@
       ],
       "prompt_block": "The newborn John: a tiny newborn baby with fine dark hair and warm olive skin, wrapped in an off-white linen cloth.",
       "palette": "off-white linen cloth (kept)"
+    },
+    {
+      "id": "christ_boy",
+      "name_en": "Christ as a 12-year-old boy",
+      "name_sl": "Kristus kot dvanajstletni deček",
+      "appears_in": [
+        "lk-2-41-52"
+      ],
+      "age": "12 years old",
+      "prompt_block": "Christ as a 12-year-old Jewish boy (persona christ_boy): lean boyish build entering adolescence, warm olive-brown skin, expressive dark eyes and brows bridging christ_child and christ_adult, dark brown loose S-wavy hair with a soft slightly off-centre part reaching his jaw and collar; wearing an undyed oatmeal-cream calf-length wool tunic with a simple woven brown sash and leather sandals, bareheaded."
+    },
+    {
+      "id": "simeon",
+      "name_en": "Simeon",
+      "name_sl": "Simeon",
+      "appears_in": [
+        "lk-2-22-38"
+      ],
+      "age": "about 75-80",
+      "prompt_block": "Simeon, a devout elderly Jewish man of about 75-80: thin, gentle, deeply lined face with luminous dark eyes filled with quiet awe and peace, long narrow nose, full silver-white trimmed beard reaching the upper chest, wispy white hair under a simple muted grey-brown woven head-cloth (distinct from Zechariah's priestly white turban-cap), lean slightly stooped build; wearing an undyed oatmeal wool tunic under a worn muted indigo-grey wool mantle, brown leather sandals."
+    },
+    {
+      "id": "anna",
+      "name_en": "Prophetess Anna",
+      "name_sl": "Prerokinja Ana",
+      "appears_in": [
+        "lk-2-22-38"
+      ],
+      "age": "84 years old",
+      "prompt_block": "Prophetess Anna, a very elderly Jewish widow of 84: small, frail, slightly stooped build, deeply weathered olive skin with fine wrinkles and bright radiant dark eyes, silver-white hair tucked completely beneath a simple muted russet-brown headscarf and dark earth-brown shawl draped over a plain grey-brown wool dress; no ornaments."
+    },
+    {
+      "id": "magi",
+      "name_en": "The Magi from the East",
+      "name_sl": "Modri z Vzhoda",
+      "appears_in": [
+        "mt-2-1-12"
+      ],
+      "age": "three men: about 60, 40, and 28",
+      "prompt_block": "Three dignified 1st-century Eastern scholar-astrologers (Magi from Persia/Babylon: one older man about 60 with silver-streaked beard, one middle-aged about 40 with neat dark beard, one younger about 28 with short beard), olive to warm bronze skin; wearing historically plausible Parthian travelling garments — belted long-sleeved tunics and draped cloaks in deep dyed indigo, muted crimson-madder, and warm saffron-ochre wool with subtle woven geometric borders and soft folded Persian headwraps (no European medieval crowns), bearing simple wooden and bronze caskets of gold, frankincense, and myrrh."
+    },
+    {
+      "id": "john_baptist",
+      "name_en": "John the Baptist",
+      "name_sl": "Janez Krstnik",
+      "appears_in": [
+        "mt-3-13-17"
+      ],
+      "age": "about 30",
+      "prompt_block": "John the Baptist, a Jewish prophet of about 30: lean, wiry, sun-weathered build, deeply tanned olive-brown skin, intense dark eyes with humble reverence, shaggy dark brown hair to the shoulders and a full untrimmed dark brown beard (distinct from adult Christ's neat S-waves and serene oval face); wearing a rough, coarse woven camel-hair garment in raw earth-brown and dun tones belted with a wide worn dark-brown leather belt around his waist, barefoot in the river."
     }
   ],
   "audit": [
@@ -415,6 +479,7 @@
     "ids": [
       "christ_infant",
       "christ_child",
+      "christ_boy",
       "christ_adult"
     ],
     "rule": "Christ has three separate personas: christ_infant (baby or newborn), christ_child (toddler or young child, about 2-5) and christ_adult (about 30). They look different and must never be mixed. Every future prompt reuses, word for word, the persona block matching his age in that passage.",
@@ -456,6 +521,6 @@
       "lk-1-57-66.jpg"
     ]
   },
-  "updated": "2026-12-11",
+  "updated": "2026-12-23",
   "recognizable_detail_rule": "Each main character gets ONE recognizable detail (a fixed costume detail that makes them recognizable at a glance). Keep every flourish restrained. Secondary male figures should vary slightly in tunic length, fabric weight or trim, instead of all wearing identical robes."
 }
